@@ -157,6 +157,8 @@ footer a{font-weight:560}footer a svg{margin-left:4px}footer div{display:flex;ga
 .lab-actions button:not(:disabled):hover,.windowbar button:hover,.counter:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
 .intro{font-size:15px;line-height:1.55;max-width:89ch;margin:8px 0 17px;text-wrap:pretty}
 .intro b{font-weight:625}
+.flow{display:flex;flex-wrap:wrap;gap:4px 9px;margin:-7px 0 17px;padding:0;list-style:none;font-size:13px;color:var(--faint)}.flow code{font:600 12px var(--mono);color:var(--ink)}
+.flow li+li:before{content:"→" / "";margin-right:9px;color:var(--web)}
 .livepair{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);align-items:start;gap:22px}
 .source,.live-side{min-width:0}
 .source{border-radius:var(--corner);background:color-mix(in srgb,var(--ink) 4%,var(--paper));padding:16px;align-self:stretch}
@@ -890,8 +892,9 @@ const stages=[
     button.addEventListener("click", start);
   }},
  {js:"Abort signals",web:"Cancel button",title:"How do you stop work that has started?",
-  intro:"A promise has no cancel button, so you build one. An <b>AbortController</b> is the button, and its <b>signal</b> is the wire you connect to the work. <b>abort()</b> presses the button. That only sends a message: the work has to listen for it and stop itself.",
-  note:"When you click Cancel, <code>getGreeting()</code> gets the message, stops its timer and rejects with an <code>AbortError</code>. <code>await</code> throws that error, and <code>catch</code> shows “Cancelled”. Any other error is a real failure, so it’s thrown again.",
+  intro:"Clicking Cancel can’t stop a promise directly. Instead, the click calls <b>abort()</b> on an <b>AbortController</b>. We gave the controller’s <b>signal</b> to <b>getGreeting()</b> when it started, so it hears the request and stops its own timer.",
+  flow:["Cancel click","<code>controller.abort()</code>","<code>signal</code>","<code>getGreeting()</code> stops"],
+  note:"After a cancel, the promise rejects with an <code>AbortError</code>. <code>await</code> throws it, and <code>catch</code> shows “Cancelled”. Any other error is a real failure, so it’s thrown again.",
   tip:"Click Greet, then Cancel within two seconds. Click Greet again and let it finish.",
   read:[["fetch-abort","Abort"],["promise-error-handling","Promise errors"],["settimeout-setinterval","Timers"]],
   check:["Why make a new controller for every click?","A signal can be aborted only once, and it stays aborted. Reusing it would mean the next greeting starts with a signal that has already been cancelled. fetch accepts the same kind of signal, so this pattern works for real requests too."],
@@ -1068,7 +1071,7 @@ function renderLab(){
  const s=stages[stage];
  ladder();
  $("#workshop").innerHTML=`<div class="lab-actions"><span class="mono">Step ${stage+1} of ${stages.length}</span><div><button data-prev ${stage===0?"disabled":""} aria-label="Previous step">${icon("M17 10H3M9 4L3 10 9 16",16)}</button><button data-next>${stage===stages.length-1?"Next: Fetch data project":"Next step"} ${right}</button></div></div>
- <h2>${s.title}</h2><p class="intro">${s.intro}</p>
+ <h2>${s.title}</h2><p class="intro">${s.intro}</p>${s.flow?`<ol class="flow">${s.flow.map(x=>`<li>${x}</li>`).join("")}</ol>`:""}
  <div class="livepair">${exampleSource(stage)}
  <div class="live-side"><div id="sandbox"></div><p class="hint">${s.tip}</p>
  <ol class="trace" aria-label="What happens in order">${s.trace.map((label,k)=>`<li><i></i>${esc(label)}</li>`).join("")}</ol>
