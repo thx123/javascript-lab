@@ -1,0 +1,1293 @@
+<!doctype html>
+<html lang="en" class="standalone">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScript.info | Learning map</title>
+<style>
+:root {color-scheme:light dark; --paper:var(--background,light-dark(#fbfaf6,#17191e)); --ink:var(--foreground,light-dark(#192438,#e9edf6)); --panel:var(--card,light-dark(#fff,#1e212a)); --faint:color-mix(in srgb,var(--ink) 66%,var(--paper)); --line:color-mix(in srgb,var(--ink) 15%,transparent); --rail:color-mix(in srgb,var(--ink) 28%,var(--paper)); --grid:color-mix(in srgb,var(--ink) 10%,transparent); --sans:var(--font-sans,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif); --mono:var(--font-mono,ui-monospace,"SF Mono",Menlo,monospace); --lang:light-dark(#3755cc,#98acff); --web:light-dark(#007c6b,#53cfb8); --more:light-dark(#bd511e,#ffa472); --corner:var(--radius,14px)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+#atlas {max-width:1360px;margin:auto}
+a,button,input{font:inherit;color:inherit} button,summary{cursor:pointer} button{display:inline-flex;align-items:center;justify-content:center;text-align:left;border:0;padding:0;background:transparent} a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:3px}svg{vertical-align:middle;flex:none}p,h1,h2,h3,ul,ol,figure,pre{margin:0}h1,h2,h3{line-height:1.18;letter-spacing:-.03em}h1{font-size:23px;font-weight:680}h2{font-size:24px;font-weight:690}h3{font-size:17px}ol,ul{list-style:none;padding:0}[hidden]{display:none!important} .sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+[data-part="0"]{--tone:var(--lang)}[data-part="1"]{--tone:var(--web)}[data-part="2"]{--tone:var(--more)}
+header,.brand,.viewbar,.tabs,.legend,.stat,.brow,.meta,.tally,.project-head,footer,.partkey,.lookup,.lessonrow,.project-links{display:flex;align-items:center}
+header,.viewbar,.brow,.project-head,footer{justify-content:space-between;gap:12px}
+.brand{gap:13px}.js{background:#f6da3a;color:#14191f;display:flex;align-items:end;justify-content:end;height:39px;width:39px;line-height:1;font:bold 21px/1 Arial,sans-serif;letter-spacing:-1px;padding:0 4px 3px 0;border-radius:8px}
+.brand a{font-size:14px;font-weight:600;letter-spacing:-.02em}.brand a svg{margin-left:2px}.brand .slash{font:21px var(--mono);color:var(--rail)}
+.tally{gap:18px;font-size:13px;color:var(--faint)}.tally b{color:var(--ink);font-weight:630}.tally span+span:before{content:"";border-left:1px solid var(--line);margin-right:18px}
+header{padding:22px 0;border-bottom:1px solid var(--line);margin-bottom:18px}
+.viewbar{margin-bottom:14px;flex-wrap:wrap}
+.tabs{gap:5px}.tabs button{font-weight:560;gap:7px;padding:8px 13px;color:var(--faint);font-size:14px;border-radius:9px;white-space:nowrap;min-height:39px}
+.tabs [aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.tabs button:not([aria-pressed=true]):hover,.morelink:hover,.pick:hover,.suggestions button:hover,.step:not([aria-pressed=true]):hover{background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)}
+.lookup{width:clamp(245px,31%,345px);border:1px solid var(--line);gap:9px;border-radius:10px;padding:0 11px;min-height:40px;color:var(--faint);background:var(--panel)}.lookup:focus-within{border-color:var(--lang)}
+.lookup input{flex:1;min-width:0;border:0;padding:7px 0;font-size:14px;background:transparent;color:var(--ink)}input::placeholder{color:var(--faint);opacity:1} kbd{font:12px var(--mono);border:1px solid var(--line);padding:1px 5px;border-radius:4px}.lookup:has(input:not(:placeholder-shown)) kbd{display:none}
+#explore{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(343px,1fr);gap:22px;align-items:start}
+.canvas{min-width:0;position:sticky;top:14px}
+#rails{position:relative;isolation:isolate;background:radial-gradient(circle,var(--grid) .8px,transparent .94px) center/18px 18px;padding:18px 14px 20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:5px;row-gap:22px}
+#edges{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.stop{height:var(--unit);display:flex;align-items:center;position:relative;padding-left:calc(var(--level,0) * var(--indent))}
+#rails{--unit:clamp(49px,4.25vw,62px);--indent:clamp(17px,1.5vw,24px)}
+.stop button{display:flex;justify-content:start;text-align:left;gap:10px;min-height:36px;max-width:100%;font-size:clamp(14px,1.11vw,16px);font-weight:515;letter-spacing:-.016em;line-height:1.17;border-radius:10px;padding:6px 10px 6px 8px}
+.stop button:before{content:"";position:absolute;inset:4px 0;pointer-events:none}
+.stop button:hover{background:color-mix(in srgb,var(--tone) 8%,transparent)}
+.stop.trunk button,.stop.hub button{font-weight:660}
+.node{height:14px;width:14px;border:2.5px solid var(--tone);display:block;border-radius:50%;flex:none;background:var(--panel);position:relative}
+.node:after{content:"";position:absolute;border-radius:50%;inset:2px}
+.onpath .node:after,.hub .node:after,.trunk .node:after{background:var(--tone)}
+.onpath button{font-weight:650}
+.stop button[aria-pressed=true]{background:var(--tone);color:var(--paper);box-shadow:0 2px 5px color-mix(in srgb,var(--tone) 20%,transparent);font-weight:650}
+.stop button[aria-pressed=true] .node{background:var(--tone);border-color:var(--paper)}
+.stop button[aria-pressed=true] .node:after{background:var(--paper)}
+.stop button[aria-pressed=true] svg{height:13px;width:13px;margin-left:1px}
+.branch{min-width:0}
+.legend{gap:10px 20px;flex-wrap:wrap;font-size:12px;color:var(--faint);padding:14px 16px;border-top:1px solid var(--line)}
+.partkey{gap:7px;white-space:nowrap}.partkey i{width:9px;height:9px;border-radius:50%;background:var(--tone)}.partkey:last-child{margin-left:auto}
+.keyline{width:22px;height:3px;border-radius:8px;background:var(--lang)}#routes{display:none}
+.caption{font-size:13px;color:var(--faint);text-align:center;margin-top:14px}
+.sheet{min-width:0;padding:20px 22px;border:1px solid var(--line);background:var(--panel);border-radius:var(--corner)}
+.brow,.mono{font:600 11px/1.4 var(--mono);letter-spacing:.065em;text-transform:uppercase;color:var(--tone,var(--faint))}
+.brow{margin-bottom:10px}.brow button{display:none;text-transform:none;letter-spacing:0;gap:5px;color:var(--faint);font:500 12px var(--sans)}
+#detail h2 a svg{color:var(--tone);margin-left:7px;vertical-align:0}
+.explain{font-size:14px;line-height:1.55;margin-top:10px;color:color-mix(in srgb,var(--ink) 87%,var(--panel));text-wrap:pretty}
+.explain a,.suggestions a,.project-links a{color:var(--tone,var(--lang));font-weight:560;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 43%,transparent);text-underline-offset:3px}
+.explain a:hover,.suggestions a:hover,.project-links a:hover{text-decoration-color:currentColor}
+.related{display:flex;align-items:center;gap:5px 8px;flex-wrap:wrap;margin:15px 0 20px}
+.related span{font-size:12px;color:var(--faint)}
+.morelink,.pick{padding:4px 8px;gap:6px;border-radius:7px;background:color-mix(in srgb,var(--tone) 8%,transparent);font-size:12px;font-weight:570;color:var(--tone)}
+.meta{justify-content:space-between;gap:8px;font-size:13px;font-weight:620;padding:0 0 9px}.meta small{font:400 12px var(--sans);color:var(--faint)}
+.lessonrow{justify-content:space-between;gap:8px;min-height:40px;border-top:1px solid var(--line)}
+.lessonrow>a{display:flex;flex:1;align-items:baseline;gap:10px;font-size:14px;line-height:1.3;font-weight:485;padding:10px 0}
+.idx{font:11px var(--mono);color:var(--faint);flex:none}
+.lessonrow>a svg,.tasklist a svg,.result a svg,.steps a svg{color:var(--faint);margin-left:4px;vertical-align:baseline}
+.tasktoggle{font-size:12px;font-variant-numeric:tabular-nums;color:var(--faint);border-radius:6px;gap:5px;min-height:30px;min-width:56px;padding:3px 5px}
+.tasktoggle:hover,.tasktoggle[aria-expanded=true]{color:var(--tone);background:color-mix(in srgb,var(--tone) 8%,transparent)}.tasktoggle[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
+.tasklist{margin:0 0 9px 6px;border-left:2px solid color-mix(in srgb,var(--tone) 40%,transparent);padding-left:16px}
+.tasklist a{display:block;width:fit-content;color:var(--tone);font-size:13px;line-height:1.35;padding:6px 0}
+footer{font-size:12px;color:var(--faint);border-top:1px solid var(--line);margin-top:22px;padding-block:14px;flex-wrap:wrap}
+footer a{font-weight:560}footer a svg{margin-left:4px}footer div{display:flex;gap:16px}
+#matches{max-width:920px;margin:auto;padding:14px 0}.result{border-top:1px solid var(--line);padding:11px 0;display:flex;align-items:center;gap:12px;justify-content:space-between}.result a{font-size:15px;font-weight:560}.result .pick{flex:none}
+#matches h2{font-size:19px}.suggestions{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.suggestions button{font-size:14px;border:1px solid var(--line);border-radius:9px;padding:7px 12px;font-weight:550}.suggestions button[aria-pressed=true]{border-color:var(--lang);color:var(--lang);background:color-mix(in srgb,var(--lang) 9%,transparent)}
+.reset{font-size:13px;gap:4px;padding:8px}.result small{line-height:1.4;color:var(--faint);font-size:12px;display:block;margin-top:3px}.result .mono{font-size:10px;margin-right:10px}
+#paths{padding-top:6px}
+.project-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:24px;align-items:start}
+#project h2{font-size:22px;margin-bottom:6px}.goal{font-size:14px;color:var(--faint);margin-bottom:16px;max-width:65ch}
+.step{position:relative;display:block;padding:12px 12px 12px 47px;width:100%;border-radius:10px;min-height:65px;line-height:1.4}
+.step[aria-pressed=true]{background:color-mix(in srgb,var(--tone) 9%,transparent)}
+.step:before{position:absolute;content:"";width:2px;left:20px;top:0;bottom:0;background:var(--rail)}
+.steps li:first-child .step:before{top:24px}.steps li:last-child .step:before{height:24px}
+.step b{position:absolute;left:9px;top:12px;display:grid;place-items:center;background:var(--panel);font:600 12px var(--mono);color:var(--tone);border:2px solid var(--tone);border-radius:50%;width:24px;height:24px}
+.step[aria-pressed=true] b{background:var(--tone);color:var(--paper)}
+.step strong{display:block;font-size:15px}.step span{display:block;font-size:13px;color:var(--faint);margin-top:3px}
+.demo{min-width:0}.example{overflow:hidden;border-radius:var(--corner);border:1px solid var(--line);background:var(--panel)}
+.example figcaption{font-size:13px;font-weight:590;display:flex;gap:8px;align-items:center;justify-content:space-between;padding:12px 15px;border-bottom:1px solid var(--line)}
+.example figcaption span{font-weight:430;color:var(--faint);font-size:12px}
+.code{padding:13px 0;display:block;font:13px/1.8 var(--mono);tab-size:2}
+.code div{white-space:pre-wrap;overflow-wrap:anywhere;padding:0 11px 0 39px;position:relative;border-left:3px solid transparent}
+.code div.active{background:color-mix(in srgb,var(--tone) 10%,transparent);border-color:var(--tone)}
+.code i{position:absolute;left:0;width:28px;font:11px/2.1 var(--mono);color:var(--faint);text-align:right;user-select:none}
+.code em{color:var(--lang);font-style:normal}.code strong{color:var(--web);font-weight:510}
+.project-links{padding:13px 15px;border-top:1px solid var(--line);gap:12px;justify-content:space-between;flex-wrap:wrap;font-size:14px}
+.try{font-size:14px;margin:14px 0 0;display:flex;align-items:baseline;gap:10px}.try a{font-weight:560;color:var(--lang)}.try .mono{flex:none}
+@media(min-width:1010px){
+  html.standalone{background:var(--paper)}.standalone #atlas{padding:8px clamp(22px,3.4vw,54px) 24px}
+  .standalone .plot{border:1px solid var(--line);background:var(--panel);border-radius:var(--corner);overflow:hidden}
+}
+@media(max-width:1100px) and (min-width:1010px){#explore{grid-template-columns:minmax(0,1fr) 320px;gap:16px}.sheet{padding:18px 16px}.stop button{font-size:13px;gap:7px}#rails{padding-inline:8px;--indent:15px}}
+@media(max-width:1009px){
+  .standalone #atlas{padding:0 20px 20px}
+  #explore{grid-template-columns:minmax(0,1fr);gap:14px}
+  .canvas{position:relative;top:0}.caption{display:none}
+  #rails{--unit:46px;--indent:18px;row-gap:21px;padding:5px 5px 12px}
+  .legend{padding:11px 5px}.brow button{display:flex}.sheet{padding:18px}
+  #detail .lessons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:25px}
+  .related{margin-block:10px 14px}
+  .project-grid{gap:15px;grid-template-columns:1fr 1.25fr}.code{font-size:12px}
+  .tally span+span:before{margin-right:8px}.tally{gap:8px}
+}
+@media(max-width:760px){
+  .tally{display:none}#rails{padding-inline:0;--indent:15px}.stop button{font-size:13px;gap:7px;padding-right:7px}
+  .viewbar{gap:9px;margin-bottom:10px}.legend{gap:6px 14px}.lookup{width:235px}.sheet{padding:15px}
+  .step{padding:9px 8px 9px 39px}.step b{left:6px;top:8px}.step:before{left:17px}
+  .project-grid{gap:10px}.step strong{font-size:14px}
+}
+@media(max-width:615px) {
+  .standalone #atlas{padding:0 12px 16px}
+  .standalone header{margin:0 0 12px;padding:14px 0}.brand{gap:8px}.brand h1{font-size:18px}.brand .js{width:30px;height:30px;font-size:17px}.brand a{font-size:13px}
+  .tabs{gap:4px}.tabs button{font-size:13px;min-height:37px;padding:7px 10px}.lookup{width:100%;min-height:39px}.lookup input{font-size:16px}.lookup kbd{display:none}
+  #rails{grid-template-columns:repeat(3,minmax(0,1fr));--unit:42px;--indent:24px;row-gap:9px;column-gap:1px;padding:4px 0}
+  .stop.trunk{height:55px;justify-content:center}.trunk button{flex-direction:column-reverse;gap:6px;font-size:12px;text-align:center;letter-spacing:-.025em;padding:6px 3px;width:100%}
+  .branch{grid-column:1/-1;margin-left:6px}.branch:not(.current){display:none}
+  .branch .stop button{font-size:14px;padding-right:12px;gap:10px}
+  #routes{display:grid;grid-template-columns:repeat(3,1fr);grid-column:1/-1;gap:5px;padding:3px 0;margin-top:4px}
+  #routes button{font-size:13px;font-weight:550;border:1px solid var(--line);background:var(--panel);border-radius:8px;min-height:39px}#routes button[aria-pressed=true]{color:var(--lang);border-color:var(--lang);background:color-mix(in srgb,var(--lang) 8%,var(--paper))}
+  #detail .lessons{display:block}.sheet{padding:15px}.partkey:last-child{display:none}.legend{padding:10px 0 3px;justify-content:space-around;font-size:11px;gap:5px}.partkey{gap:4px}
+  .tasktoggle{min-height:40px}.lessonrow{min-height:45px}#detail h2{font-size:21px}.result{gap:6px;flex-wrap:wrap}.project-grid{grid-template-columns:minmax(0,1fr);gap:14px}.suggestions{gap:6px}.suggestions button{padding:7px 9px;font-size:13px}
+  .result .pick{padding:6px 8px}.code{font-size:12px}.step{padding-left:43px}.example figcaption{flex-wrap:wrap}
+}
+@media(pointer:coarse){.lookup input{font-size:16px}.stop button{min-height:42px}.tasklist a{min-height:40px;padding-top:10px}.morelink,.pick,.tasktoggle{min-height:39px}.tabs button,#routes button,.suggestions button{min-height:43px}#rails{--unit:46px}}
+#lab{max-width:1020px;margin:0 auto}
+#ladder{display:grid;grid-template-columns:100px repeat(var(--steps),minmax(0,1fr));align-items:stretch;position:relative;isolation:isolate;background:radial-gradient(circle,var(--grid) .75px,transparent .85px) center/16px 16px;margin:8px 0 13px;padding:10px 0}
+#ladder button,.axes{display:grid;grid-template-rows:36px 64px 36px;align-items:center;position:relative}
+#ladder button{font-size:14px;line-height:1.2;text-align:center;font-weight:560;justify-content:stretch;border-radius:12px;letter-spacing:-.015em}
+#ladder button:before{position:absolute;inset:-3px 4px;content:"";border-radius:12px;z-index:-1;border:1px solid transparent}
+#ladder button:hover:before{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+#ladder button[aria-pressed=true]:before{background:linear-gradient(180deg,color-mix(in srgb,var(--lang) 12%,var(--paper)),color-mix(in srgb,var(--web) 11%,var(--paper)));border-color:color-mix(in srgb,var(--lang) 33%,transparent)}
+#ladder button[aria-pressed=true]{font-weight:680}
+#ladder button[aria-pressed=true]>span:first-child{color:var(--lang)}#ladder button[aria-pressed=true]>span:last-child{color:var(--web)}
+.axes{font-size:13px;color:var(--lang);font-weight:620;grid-template-rows:1fr 1fr;padding:14px 0}
+.axes span:last-child{color:var(--web)}.axes span:before{content:"";width:7px;height:7px;display:inline-block;background:currentColor;border-radius:50%;margin-right:6px;vertical-align:2px}
+.rungs{display:flex;align-items:center;justify-content:space-between;flex-direction:column;position:relative;height:100%;isolation:isolate}
+.rungs i{border-radius:50%;background:var(--paper);border:2.5px solid var(--lang);width:13px;height:13px;position:relative}
+.rungs i:last-child{border-color:var(--web)}
+[aria-pressed=true] .rungs i{background:var(--lang);box-shadow:inset 0 0 0 2px var(--paper)}
+[aria-pressed=true] .rungs i:last-child{background:var(--web)}
+.rungs:before{content:"";position:absolute;top:5px;bottom:5px;left:0;right:0;border-top:3px solid var(--lang);border-bottom:3px solid var(--web);z-index:-1}
+.rungs:after{content:"";position:absolute;top:7px;bottom:7px;left:50%;border-left:2px dashed var(--rail);transform:translateX(-50%);z-index:-1}
+[aria-pressed=true] .rungs:after{background:linear-gradient(var(--lang),var(--web));width:3px;border:0}
+#ladder button:first-of-type .rungs:before{left:50%} #ladder button:last-child .rungs:before{right:50%}
+.rungs b{border-radius:50%;width:23px;height:23px;border:1px solid var(--line);background:var(--paper);font:600 11px var(--mono);color:var(--faint);display:grid;place-items:center}
+[aria-pressed=true] .rungs b{color:var(--paper);background:var(--ink);border-color:var(--ink)}
+.lab-actions,.lab-actions>div,.sources,.windowbar,.windowbar span,.windowbar button,.windowbody,.source-head{display:flex;align-items:center}
+.lab-actions{justify-content:space-between;border-top:1px solid var(--line);padding-top:13px;margin-bottom:9px}
+.lab-actions span{font-size:12px;color:var(--lang)}.lab-actions>div{gap:7px}.lab-actions button{gap:7px;min-height:34px;padding:5px 11px;border:1px solid var(--line);border-radius:8px;font-weight:560;font-size:13px}
+.lab-actions button:disabled{opacity:.35;cursor:default}
+.lab-actions button:not(:disabled):hover,.windowbar button:hover,.counter:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.intro{font-size:15px;line-height:1.55;max-width:89ch;margin:8px 0 17px;text-wrap:pretty}
+.intro b{font-weight:625}
+.livepair{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);align-items:start;gap:22px}
+.source,.live-side{min-width:0}
+.source{border-radius:var(--corner);background:color-mix(in srgb,var(--ink) 4%,var(--paper));padding:16px;align-self:stretch}
+.source-head,.sources>span:first-child{font:600 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.source-head{gap:8px;color:var(--web);margin-bottom:8px}.source-head.js-head{color:var(--lang);margin-top:13px;border-top:1px solid var(--line);padding-top:13px}
+.source pre{font:13px/1.65 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;letter-spacing:-.025em}
+.source pre em{color:var(--lang);font-style:normal}.source pre strong{color:var(--web);font-weight:500}
+.source details{font-size:13px;color:var(--faint);padding-bottom:8px}.source details pre{margin:8px 0;color:var(--ink)}summary:hover{text-decoration:underline;text-underline-offset:3px}
+#sandbox{border-radius:var(--corner);background:var(--panel);border:1px solid var(--line);overflow:hidden}
+.windowbar{justify-content:space-between;gap:6px;font-size:12px;font-weight:540;color:var(--faint);border-bottom:1px solid var(--line);padding:5px 12px}.windowbar span{gap:4px;width:52px}
+.windowbar span i{width:7px;height:7px;border-radius:50%;background:var(--rail)}.windowbar button{font-weight:460;min-height:25px;gap:4px;border-radius:5px}
+.windowbody{padding:13px 10px 16px;justify-content:center;gap:9px;flex-wrap:wrap}
+#message{min-height:1.5em;font-size:24px;font-weight:650;letter-spacing:-.04em;width:100%;text-align:center}
+.act,.counter{padding:8px 14px;min-height:39px;border-radius:8px;gap:7px;font-size:14px;font-weight:550}.act{background:var(--lang);color:var(--paper)}.act:hover{filter:brightness(1.08)}.act:disabled{opacity:.5;cursor:wait}.counter{border:1px solid var(--line)}.counter:disabled{opacity:.5;cursor:default}
+.hint{font-size:13px;line-height:1.5;color:var(--faint);margin:11px 0}
+.trace{display:grid;grid-template-columns:1fr 1fr;gap:7px 10px;font-size:12px}
+.trace li{display:flex;align-items:center;gap:6px;color:var(--faint);font-variant-numeric:tabular-nums}
+.trace i{width:10px;height:10px;border:1.5px solid var(--rail);border-radius:50%;flex:none}
+.trace .now i,.trace .passed i{background:var(--web);border-color:var(--web)}.trace .now i{box-shadow:0 0 0 3px color-mix(in srgb,var(--web) 16%,transparent)}.trace .now{color:var(--web);font-weight:610}
+.quiz{margin-top:18px;padding:13px 0;border-block:1px solid var(--line);font-size:14px}.quiz summary{font-weight:580}.quiz p{line-height:1.55;margin:9px 0 0;color:var(--faint);max-width:80ch}
+.sources{gap:8px 20px;flex-wrap:wrap;font-size:14px;margin-top:15px}.sources a{color:var(--tone);font-weight:570}
+.toLab{margin-top:14px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;font-weight:570;gap:6px;color:var(--lang);width:100%;justify-content:start}
+#atlas header{display:none}.standalone #atlas header{display:flex}
+@media(max-width:1009px){
+  #ladder{grid-template-columns:86px repeat(var(--steps),minmax(0,1fr))}
+  #ladder button{font-size:13px}.axes{font-size:12px}.livepair{gap:16px}
+  .intro{font-size:14px}.source pre{font-size:12.5px}.source{padding:14px}.trace{gap:6px;font-size:11.5px}
+  .lookup{width:200px}.tabs button{padding-inline:10px;font-size:13px}
+}
+@media(max-width:805px){
+ #ladder button{font-size:12px}
+ .viewbar{gap:8px}.tabs{gap:1px}.lookup{flex:1;min-width:170px;max-width:225px}.lookup input{font-size:13px}.lookup kbd{display:none}
+ .source pre{font-size:12px}.sources{gap:7px 12px}
+}
+@media(max-width:680px){
+ .lookup{width:100%;max-width:none;flex:auto}.tabs{justify-content:space-between;width:100%;gap:0}.tabs button{padding:8px 7px;font-size:13px;gap:5px}
+ .source pre{font-size:12px}.livepair{grid-template-columns:minmax(0,1fr)}.live-side{max-width:none}.trace{font-size:12px}
+ #ladder{display:flex;flex-direction:column;margin:0 0 9px;padding:0 0 5px}
+ #ladder button,#ladder .axes{display:grid;grid-template-columns:1fr 64px 1fr;grid-template-rows:auto;padding:0;min-height:38px}
+ #ladder .axes{min-height:27px;justify-items:center}.axes span:last-child{grid-column:3}
+ #ladder button:before{inset:0 2px}
+ .rungs{height:100%;width:100%;flex-direction:row}
+ .rungs:before{inset:0 5px;border:none;border-left:3px solid var(--lang);border-right:3px solid var(--web)}
+ .rungs:after{left:7px;right:7px;top:50%;bottom:auto;transform:translateY(-50%);border:0;border-top:2px dashed var(--rail)}
+ [aria-pressed=true] .rungs:after{height:3px;width:auto;background:linear-gradient(90deg,var(--lang),var(--web))}
+ #ladder button:first-of-type .rungs:before{top:50%;left:5px}#ladder button:last-child .rungs:before{right:5px;bottom:50%}
+ #workshop h2{font-size:21px}.intro{margin-bottom:12px}.lab-actions{padding-top:9px}
+ .sources>span:first-child{width:100%}.hint{font-size:14px}
+}
+@media(max-width:450px){.tabs button{font-size:12px;padding:7px}.tabs button svg{display:none}#ladder button{font-size:12.5px}.lookup input{font-size:16px}.trace{font-size:11.5px}.source{padding:12px}.livepair{gap:11px}}
+@media(pointer:coarse){#ladder button,.lab-actions button,.act,.counter{min-height:44px}}
+
+
+html[data-theme="dark"]{color-scheme:dark;--background:#141820;--foreground:#e7ecf4;--card:#1c222e;--lang:#9eafff;--web:#66d9bd;--more:#ffad79}
+html[data-theme="light"]{color-scheme:light;--background:#fbfaf7;--foreground:#192438;--card:#fff;--lang:#334fc6;--web:#007364;--more:#af481a}
+html.standalone{background:var(--paper)}
+.tools{display:flex;gap:9px;align-items:center;min-width:0;justify-content:flex-end}
+.lookup{width:clamp(190px,25vw,335px);flex:1 1 auto;min-width:0}
+.appearance{position:relative;display:flex;align-items:center;gap:6px;font-size:13px;background:var(--panel);border-radius:10px;color:var(--ink)}
+.appearance select{border-radius:10px;border:1px solid var(--line);appearance:none;min-height:40px;background:transparent;color:inherit;cursor:pointer;padding:6px 24px 6px 32px;font:inherit;width:100%}
+.appearance select option{background:var(--panel);color:var(--ink)}
+.appearance>svg,.appearance>span{position:absolute;pointer-events:none}
+.appearance>span{left:10px;display:flex}.appearance>svg{right:8px}
+.pairing{background:color-mix(in srgb,var(--ink) 4%,var(--panel));border-radius:10px;padding:12px 14px;margin:0 0 16px}
+.pair-title,.pair-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pair-title{justify-content:space-between;margin-bottom:6px}.pair-title button{gap:4px;color:var(--lang);font-weight:590;font-size:12px}
+.pair-title button:hover{text-decoration:underline}.pair-title .mono{color:var(--faint);font-size:10.5px}
+.pair-links a{font-size:14px;color:var(--tone);font-weight:590}.pair-links i{font-style:normal;color:var(--faint)}
+.pairing p{font-size:13px;margin-top:4px;line-height:1.45}
+.stop.paired button{background:color-mix(in srgb,var(--tone) 9%,var(--paper));color:var(--tone);font-weight:640}
+.stop.paired .node:after{background:var(--tone)}
+.stop.paired button:hover{background:color-mix(in srgb,var(--tone) 16%,var(--paper))}
+.stop.paired .node{box-shadow:0 0 0 3px color-mix(in srgb,var(--tone) 22%,transparent)}
+.keypair{display:block;border-radius:50%;width:10px;height:10px;border:2px solid var(--faint);box-shadow:0 0 0 3px var(--line)}
+.legend .partkey:last-child{margin-left:0}.legend .partkey:nth-child(4){margin-left:auto}
+.notation{font-size:13px;line-height:1.5;color:var(--faint);margin-top:16px;padding-top:11px;border-top:1px solid var(--line)}
+.notation code{font:600 12px var(--mono);color:var(--ink)}
+.trace{counter-reset:step}
+.trace li{counter-increment:step;align-items:baseline;gap:6px}
+.trace li i{display:inline-grid;place-content:center;width:16px;height:16px;font:500 10px var(--mono);border:1px solid var(--rail);color:var(--faint)}
+.trace li i:before{content:counter(step)}
+.trace .passed i,.trace .now i{color:var(--paper)}
+.trace .passed i:before{content:"✓"}
+.live-side .hint{margin-block:12px}
+.source pre{tab-size:2}
+button.jumpPair{padding:9px 0;display:flex;gap:7px;color:var(--lang);font-size:14px;font-weight:550;margin-bottom:6px}
+button.jumpPair:hover{text-decoration:underline}
+@media(max-width:1009px){.tools{flex:1;gap:6px}.lookup{max-width:235px}.appearance{flex:none}.tabs button{padding-inline:8px}.lookup kbd{display:none}
+ .legend{gap:6px 14px}.pairing{margin:0 0 16px}.pairing p{font-size:14px}
+}
+@media(min-width:681px) and (max-width:805px){
+ .tools{max-width:309px}.lookup{padding:0 8px;gap:5px}.appearance{width:104px}.trace{font-size:11.2px}
+}
+@media(min-width:681px) and (max-width:712px){
+ .appearance{width:39px}.appearance select{padding:5px 0;color:transparent}.appearance span{left:11px}.appearance>svg{display:none}
+ .trace{font-size:11.2px}
+}
+@media(max-width:680px){.tools{width:100%;flex-basis:100%}.lookup{max-width:none}.appearance{width:109px}.tabs{gap:3px}.legend{gap:8px 12px}.legend .partkey:nth-child(4){margin-left:0}.legend .partkey:last-child{display:inline-flex}
+ .legend{justify-content:center}.lookup input{font-size:16px}.lookup{padding:0 8px;gap:5px}
+}
+@media(max-width:375px){
+  .appearance{width:39px}.appearance select{color:transparent;padding:5px 0}.appearance>span{left:11px}.appearance>svg{display:none}
+}
+@media(pointer:coarse){.appearance select{min-height:44px}.pair-title button{min-height:34px}.sources a{display:inline-flex;align-items:center;min-height:35px}}
+
+
+</style>
+</head>
+<body>
+<main id="atlas">
+<header>
+  <div class="brand"><span class="js" aria-hidden="true">JS</span><a href="https://javascript.info/" target="_blank" rel="noopener">JavaScript.info ↗</a><span class="slash">/</span><h1>Learning map</h1></div>
+  <div class="tally"><span><b>27</b> topics</span><span><b>175</b> lessons</span><span><b>251</b> exercises</span></div>
+</header>
+<div class="viewbar">
+  <nav class="tabs" aria-label="Explore the tutorial">
+    <button data-view="lab" aria-pressed="true"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6v8m12-8v8M5 4h10M5 16h10"/><circle cx="4" cy="4" r="2.3"/><circle cx="16" cy="4" r="2.3"/><circle cx="4" cy="16" r="2.3"/><circle cx="16" cy="16" r="2.3"/></svg>Learn together</button>
+    <button data-view="map" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65"><rect x="7.5" y="1.5" width="5" height="5" rx="1"/><rect x="1.5" y="13.5" width="5" height="5" rx="1"/><rect x="13.5" y="13.5" width="5" height="5" rx="1"/><path d="M10 6.5V10M4 13.5V10H16V13.5"/></svg>Topic map</button>
+    <button data-view="paths" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="m6 5-5 5 5 5m8-10 5 5-5 5M12 2 8 18"/></svg>Project paths</button>
+  </nav>
+  <div class="tools"><label class="lookup"><svg width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.8" fill="none"><circle cx="8" cy="8" r="6"/><path d="m12.5 12.5 5 5" stroke-linecap="round"/></svg><input aria-label="Search topics, lessons and exercises" id="q" type="search" placeholder="Search lessons" autocomplete="off" spellcheck="false"><kbd>/</kbd></label><label class="appearance"><span id="themeIcon" aria-hidden="true"></span><select id="appearance" aria-label="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7 10 13 16 7"/></svg></label></div>
+</div>
+<section id="lab" aria-label="Learn JavaScript and the browser together"><div id="ladder" role="group" aria-label="Choose a pair of concepts"></div><div id="workshop"></div></section>
+<section hidden id="explore" aria-label="Suggested reading paths">
+  <div class="canvas">
+    <div class="plot">
+      <div id="rails" role="group" aria-label="Select a topic to see its lessons"><svg id="edges" aria-hidden="true"></svg></div>
+      <div class="legend">
+        <span class="partkey" data-part="0"><i></i>Language</span>
+        <span class="partkey" data-part="1"><i></i>Browser</span>
+        <span class="partkey" data-part="2"><i></i>Additional topics</span>
+        <span class="partkey"><b class="keyline"></b>Suggested path</span><span class="partkey"><b class="keypair"></b>Study together</span>
+      </div>
+    </div>
+    <p class="caption">Select a topic to see what it builds on, then open a lesson or practice exercise.</p>
+  </div>
+  <article class="sheet" id="detail"></article>
+</section>
+<section id="paths" aria-label="Learn by building" hidden>
+  <div class="suggestions" aria-label="Choose a project" id="choices"></div>
+  <div id="project"></div>
+</section>
+<section id="matches" aria-label="Search results" hidden></section>
+<div class="sr" aria-live="polite" id="live"></div>
+<footer>
+  <span>Paths are suggestions. Lessons and exercises come from the <a href="https://javascript.info/tutorial/map" target="_blank" rel="noopener">official index ↗</a></span>
+  <div><a href="https://javascript.info/" target="_blank" rel="noopener">JavaScript.info ↗</a></div>
+</footer>
+</main>
+<script>
+"use strict";
+(() => {
+// Lesson and exercise links from https://javascript.info/tutorial/map
+const catalog = [
+  ["getting-started", "An introduction", [
+    ["intro","An Introduction to JavaScript",[]],
+    ["manuals-specifications","Manuals and specifications",[]],
+    ["code-editors","Code editors",[]],
+    ["devtools","Developer console",[]]
+  ]],
+  ["first-steps", "JavaScript Fundamentals", [
+    ["hello-world","Hello, world!",[["task/hello-alert","Show an alert"],["task/hello-alert-ext","Show an alert with an external script"]]],
+    ["structure","Code structure",[]],
+    ["strict-mode","The modern mode, \"use strict\"",[]],
+    ["variables","Variables",[["task/hello-variables","Working with variables"],["task/declare-variables","Giving the right name"],["task/uppercast-constant","Uppercase const?"]]],
+    ["types","Data types",[["task/string-quotes","String quotes"]]],
+    ["alert-prompt-confirm","Interaction: alert, prompt, confirm",[["task/simple-page","A simple page"]]],
+    ["type-conversions","Type Conversions",[]],
+    ["operators","Basic operators, maths",[["task/increment-order","The postfix and prefix forms"],["task/assignment-result","Assignment result"],["task/primitive-conversions-questions","Type conversions"],["task/fix-prompt","Fix the addition"]]],
+    ["comparison","Comparisons",[["task/comparison-questions","Comparisons"]]],
+    ["ifelse","Conditional branching: if, '?'",[["task/if-zero-string","if (a string with zero)"],["task/check-standard","The name of JavaScript"],["task/sign","Show the sign"],["task/rewrite-if-question","Rewrite 'if' into '?'"],["task/rewrite-if-else-question","Rewrite 'if..else' into '?'"]]],
+    ["logical-operators","Logical operators",[["task/alert-null-2-undefined","What's the result of OR?"],["task/alert-or","What's the result of OR'ed alerts?"],["task/alert-1-null-2","What is the result of AND?"],["task/alert-and","What is the result of AND'ed alerts?"],["task/alert-and-or","The result of OR AND OR"],["task/check-if-in-range","Check the range between"],["task/check-if-out-range","Check the range outside"],["task/if-question","A question about \"if\""],["task/check-login","Check the login"]]],
+    ["nullish-coalescing-operator","Nullish coalescing operator '??'",[]],
+    ["while-for","Loops: while and for",[["task/loop-last-value","Last loop value"],["task/which-value-while","Which values does the while loop show?"],["task/which-value-for","Which values get shown by the \"for\" loop?"],["task/for-even","Output even numbers in the loop"],["task/replace-for-while","Replace \"for\" with \"while\""],["task/repeat-until-correct","Repeat until the input is correct"],["task/list-primes","Output prime numbers"]]],
+    ["switch","The \"switch\" statement",[["task/rewrite-switch-if-else","Rewrite the \"switch\" into an \"if\""],["task/rewrite-if-switch","Rewrite \"if\" into \"switch\""]]],
+    ["function-basics","Functions",[["task/if-else-required","Is \"else\" required?"],["task/rewrite-function-question-or","Rewrite the function using '?' or '||'"],["task/min","Function min(a, b)"],["task/pow","Function pow(x,n)"]]],
+    ["function-expressions","Function expressions",[]],
+    ["arrow-functions-basics","Arrow functions, the basics",[["task/rewrite-arrow","Rewrite with arrow functions"]]],
+    ["javascript-specials","JavaScript specials",[]]
+  ]],
+  ["code-quality", "Code quality", [
+    ["debugging-chrome","Debugging in the browser",[]],
+    ["coding-style","Coding Style",[["task/style-errors","Bad style"]]],
+    ["comments","Comments",[]],
+    ["ninja-code","Ninja code",[]],
+    ["testing-mocha","Automated testing with Mocha",[["task/pow-test-wrong","What's wrong in the test?"]]],
+    ["polyfills","Polyfills and transpilers",[]]
+  ]],
+  ["object-basics", "Objects: the basics", [
+    ["object","Objects",[["task/hello-object","Hello, object"],["task/is-empty","Check for emptiness"],["task/sum-object","Sum object properties"],["task/multiply-numeric","Multiply numeric property values by 2"]]],
+    ["object-copy","Object references and copying",[]],
+    ["garbage-collection","Garbage collection",[]],
+    ["object-methods","Object methods, \"this\"",[["task/object-property-this","Using \"this\" in object literal"],["task/calculator","Create a calculator"],["task/chain-calls","Chaining"]]],
+    ["constructor-new","Constructor, operator \"new\"",[["task/two-functions-one-object","Two functions – one object"],["task/calculator-constructor","Create new Calculator"],["task/accumulator","Create new Accumulator"]]],
+    ["optional-chaining","Optional chaining '?.'",[]],
+    ["symbol","Symbol type",[]],
+    ["object-toprimitive","Object to primitive conversion",[]]
+  ]],
+  ["data-types", "Data types", [
+    ["primitives-methods","Methods of primitives",[["task/string-new-property","Can I add a string property?"]]],
+    ["number","Numbers",[["task/sum-interface","Sum numbers from the visitor"],["task/why-rounded-down","Why 6.35.toFixed(1) == 6.3?"],["task/repeat-until-number","Repeat until the input is a number"],["task/endless-loop-error","An occasional infinite loop"],["task/random-min-max","A random number from min to max"],["task/random-int-min-max","A random integer from min to max"]]],
+    ["string","Strings",[["task/ucfirst","Uppercase the first character"],["task/check-spam","Check for spam"],["task/truncate","Truncate the text"],["task/extract-currency","Extract the money"]]],
+    ["array","Arrays",[["task/item-value","Is array copied?"],["task/create-array","Array operations."],["task/call-array-this","Calling in an array context"],["task/array-input-sum","Sum input numbers"],["task/maximal-subarray","A maximal subarray"]]],
+    ["array-methods","Array methods",[["task/camelcase","Translate border-left-width to borderLeftWidth"],["task/filter-range","Filter range"],["task/filter-range-in-place","Filter range \"in place\""],["task/sort-back","Sort in decreasing order"],["task/copy-sort-array","Copy and sort array"],["task/calculator-extendable","Create an extendable calculator"],["task/array-get-names","Map to names"],["task/map-objects","Map to objects"],["task/sort-objects","Sort users by age"],["task/shuffle","Shuffle an array"],["task/average-age","Get average age"],["task/array-unique","Filter unique array members"],["task/reduce-object","Create keyed object from array"]]],
+    ["iterable","Iterables",[]],
+    ["map-set","Map and Set",[["task/array-unique-map","Filter unique array members"],["task/filter-anagrams","Filter anagrams"],["task/iterable-keys","Iterable keys"]]],
+    ["weakmap-weakset","WeakMap and WeakSet",[["task/recipients-read","Store \"unread\" flags"],["task/recipients-when-read","Store read dates"]]],
+    ["keys-values-entries","Object.keys, values, entries",[["task/sum-salaries","Sum the properties"],["task/count-properties","Count properties"]]],
+    ["destructuring-assignment","Destructuring assignment",[["task/destruct-user","Destructuring assignment"],["task/max-salary","The maximal salary"]]],
+    ["date","Date and time",[["task/new-date","Create a date"],["task/get-week-day","Show a weekday"],["task/weekday","European weekday"],["task/get-date-ago","Which day of month was many days ago?"],["task/last-day-of-month","Last day of month?"],["task/get-seconds-today","How many seconds have passed today?"],["task/get-seconds-to-tomorrow","How many seconds till tomorrow?"],["task/format-date-relative","Format the relative date"]]],
+    ["json","JSON methods, toJSON",[["task/serialize-object","Turn the object into JSON and back"],["task/serialize-event-circular","Exclude backreferences"]]]
+  ]],
+  ["advanced-functions", "Advanced working with functions", [
+    ["recursion","Recursion and stack",[["task/sum-to","Sum all numbers till the given one"],["task/factorial","Calculate factorial"],["task/fibonacci-numbers","Fibonacci numbers"],["task/output-single-linked-list","Output a single-linked list"],["task/output-single-linked-list-reverse","Output a single-linked list in the reverse order"]]],
+    ["rest-parameters-spread","Rest parameters and spread syntax",[]],
+    ["closure","Variable scope, closure",[["task/closure-latest-changes","Does a function pickup latest changes?"],["task/closure-variable-access","Which variables are available?"],["task/counter-independent","Are counters independent?"],["task/counter-object-independent","Counter object"],["task/function-in-if","Function in if"],["task/closure-sum","Sum with closures"],["task/let-scope","Is variable visible?"],["task/filter-through-function","Filter through function"],["task/sort-by-field","Sort by field"],["task/make-army","Army of functions"]]],
+    ["var","The old \"var\"",[]],
+    ["global-object","Global object",[]],
+    ["function-object","Function object, NFE",[["task/counter-inc-dec","Set and decrease for counter"],["task/sum-many-brackets","Sum with an arbitrary amount of brackets"]]],
+    ["new-function","The \"new Function\" syntax",[]],
+    ["settimeout-setinterval","Scheduling: setTimeout and setInterval",[["task/output-numbers-100ms","Output every second"],["task/settimeout-result","What will setTimeout show?"]]],
+    ["call-apply-decorators","Decorators and forwarding, call/apply",[["task/spy-decorator","Spy decorator"],["task/delay","Delaying decorator"],["task/debounce","Debounce decorator"],["task/throttle","Throttle decorator"]]],
+    ["bind","Function binding",[["task/write-to-object-after-bind","Bound function as a method"],["task/second-bind","Second bind"],["task/function-property-after-bind","Function property after bind"],["task/question-use-bind","Fix a function that loses \"this\""],["task/ask-partial","Partial application for login"]]],
+    ["arrow-functions","Arrow functions revisited",[]]
+  ]],
+  ["object-properties", "Object properties configuration", [
+    ["property-descriptors","Property flags and descriptors",[]],
+    ["property-accessors","Property getters and setters",[]]
+  ]],
+  ["prototypes", "Prototypes, inheritance", [
+    ["prototype-inheritance","Prototypal inheritance",[["task/property-after-delete","Working with prototype"],["task/search-algorithm","Searching algorithm"],["task/proto-and-this","Where does it write?"],["task/hamster-proto","Why are both hamsters full?"]]],
+    ["function-prototype","F.prototype",[["task/changing-prototype","Changing \"prototype\""],["task/new-object-same-constructor","Create an object with the same constructor"]]],
+    ["native-prototypes","Native prototypes",[["task/defer-to-prototype","Add method \"f.defer(ms)\" to functions"],["task/defer-to-prototype-extended","Add the decorating \"defer()\" to functions"]]],
+    ["prototype-methods","Prototype methods, objects without __proto__",[["task/dictionary-tostring","Add toString to the dictionary"],["task/compare-calls","The difference between calls"]]]
+  ]],
+  ["classes", "Classes", [
+    ["class","Class basic syntax",[["task/rewrite-to-class","Rewrite to class"]]],
+    ["class-inheritance","Class inheritance",[["task/class-constructor-error","Error creating an instance"],["task/clock-class-extended","Extended clock"]]],
+    ["static-properties-methods","Static properties and methods",[["task/class-extend-object","Class extends Object?"]]],
+    ["private-protected-properties-methods","Private and protected properties and methods",[]],
+    ["extend-natives","Extending built-in classes",[]],
+    ["instanceof","Class checking: \"instanceof\"",[["task/strange-instanceof","Strange instanceof"]]],
+    ["mixins","Mixins",[]]
+  ]],
+  ["error-handling", "Error handling", [
+    ["try-catch","Error handling, \"try...catch\"",[["task/finally-or-code-after","Finally or just the code?"]]],
+    ["custom-errors","Custom errors, extending Error",[["task/format-error","Inherit from SyntaxError"]]]
+  ]],
+  ["async", "Promises, async/await", [
+    ["callbacks","Introduction: callbacks",[]],
+    ["promise-basics","Promise",[["task/re-resolve","Re-resolve a promise?"],["task/delay-promise","Delay with a promise"],["task/animate-circle-promise","Animated circle with promise"]]],
+    ["promise-chaining","Promises chaining",[["task/then-vs-catch","Promise: then versus catch"]]],
+    ["promise-error-handling","Error handling with promises",[["task/error-async","Error in setTimeout"]]],
+    ["promise-api","Promise API",[]],
+    ["promisify","Promisification",[]],
+    ["microtask-queue","Microtasks",[]],
+    ["async-await","Async/await",[["task/rewrite-async","Rewrite using async/await"],["task/rewrite-async-2","Rewrite \"rethrow\" with async/await"],["task/async-from-regular","Call async from non-async"],["task/promise-all-failure","Dangerous Promise.all"]]]
+  ]],
+  ["generators-iterators", "Generators, advanced iteration", [
+    ["generators","Generators",[["task/pseudo-random-generator","Pseudo-random generator"]]],
+    ["async-iterators-generators","Async iteration and generators",[]]
+  ]],
+  ["modules", "Modules", [
+    ["modules-intro","Modules, introduction",[]],
+    ["import-export","Export and Import",[]],
+    ["modules-dynamic-imports","Dynamic imports",[]]
+  ]],
+  ["js-misc", "Miscellaneous", [
+    ["proxy","Proxy and Reflect",[["task/error-nonexisting","Error on reading non-existent property"],["task/array-negative","Accessing array[-1]"],["task/observable","Observable"]]],
+    ["eval","Eval: run a code string",[["task/eval-calculator","Eval-calculator"]]],
+    ["currying-partials","Currying",[]],
+    ["reference-type","Reference Type",[["task/check-syntax","Syntax check"],["task/why-this","Explain the value of \"this\""]]],
+    ["bigint","BigInt",[]],
+    ["unicode","Unicode, String internals",[]],
+    ["weakref-finalizationregistry","WeakRef and FinalizationRegistry",[]]
+  ]],
+  ["document", "Document", [
+    ["browser-environment","Browser environment, specs",[]],
+    ["dom-nodes","DOM tree",[]],
+    ["dom-navigation","Walking the DOM",[["task/dom-children","DOM children"],["task/navigation-links-which-null","The sibling question"],["task/select-diagonal-cells","Select all diagonal cells"]]],
+    ["searching-elements-dom","Searching: getElement*, querySelector*",[["task/find-elements","Search for elements"]]],
+    ["basic-dom-node-properties","Node properties: type, tag and contents",[["task/tree-info","Count descendants"],["task/lastchild-nodetype-inline","What's in the nodeType?"],["task/tag-in-comment","Tag in comment"],["task/where-document-in-hierarchy","Where's the \"document\" in the hierarchy?"]]],
+    ["dom-attributes-and-properties","Attributes and properties",[["task/get-user-attribute","Get the attribute"],["task/yellow-links","Make external links orange"]]],
+    ["modifying-document","Modifying the document",[["task/createtextnode-vs-innerhtml","createTextNode vs innerHTML vs textContent"],["task/clear-elem","Clear the element"],["task/why-aaa","Why does \"aaa\" remain?"],["task/create-list","Create a list"],["task/create-object-tree","Create a tree from the object"],["task/tree-count","Show descendants in a tree"],["task/calendar-table","Create a calendar"],["task/clock-setinterval","Colored clock with setInterval"],["task/append-to-list","Insert the HTML in the list"],["task/sort-table","Sort the table"]]],
+    ["styles-and-classes","Styles and classes",[["task/create-notification","Create a notification"]]],
+    ["size-and-scroll","Element size and scrolling",[["task/get-scroll-height-bottom","What's the scroll from the bottom?"],["task/scrollbar-width","What is the scrollbar width?"],["task/put-ball-in-center","Place the ball in the field center"],["task/width-vs-clientwidth","The difference: CSS width versus clientWidth"]]],
+    ["size-and-scroll-window","Window sizes and scrolling",[]],
+    ["coordinates","Coordinates",[["task/find-point-coordinates","Find window coordinates of the field"],["task/position-at","Show a note near the element"],["task/position-at-absolute","Show a note near the element (absolute)"],["task/position-inside-absolute","Position the note inside (absolute)"]]]
+  ]],
+  ["events", "Introduction to Events", [
+    ["introduction-browser-events","Introduction to browser events",[["task/hide-other","Hide on click"],["task/hide-self-onclick","Hide self"],["task/which-handlers-run","Which handlers run?"],["task/move-ball-field","Move the ball across the field"],["task/sliding-menu","Create a sliding menu"],["task/hide-message","Add a closing button"],["task/carousel","Carousel"]]],
+    ["bubbling-and-capturing","Bubbling and capturing",[]],
+    ["event-delegation","Event delegation",[["task/hide-message-delegate","Hide messages with delegation"],["task/sliding-tree","Tree menu"],["task/sortable-table","Sortable table"],["task/behavior-tooltip","Tooltip behavior"]]],
+    ["default-browser-action","Browser default actions",[["task/why-return-false-fails","Why \"return false\" doesn't work?"],["task/catch-link-navigation","Catch links in the element"],["task/image-gallery","Image gallery"]]],
+    ["dispatch-events","Dispatching custom events",[]]
+  ]],
+  ["event-details", "UI Events", [
+    ["mouse-events-basics","Mouse events",[["task/selectable-list","Selectable list"]]],
+    ["mousemove-mouseover-mouseout-mouseenter-mouseleave","Moving the mouse: mouseover/out, mouseenter/leave",[["task/behavior-nested-tooltip","Improved tooltip behavior"],["task/hoverintent","\"Smart\" tooltip"]]],
+    ["mouse-drag-and-drop","Drag'n'Drop with mouse events",[["task/slider","Slider"],["task/drag-heroes","Drag superheroes around the field"]]],
+    ["pointer-events","Pointer events",[]],
+    ["keyboard-events","Keyboard: keydown and keyup",[["task/check-sync-keydown","Extended hotkeys"]]],
+    ["onscroll","Scrolling",[["task/endless-page","Endless page"],["task/updown-button","Up/down button"],["task/load-visible-img","Load visible images"]]]
+  ]],
+  ["forms-controls", "Forms, controls", [
+    ["form-elements","Form properties and methods",[["task/add-select-option","Add an option to select"]]],
+    ["focus-blur","Focusing: focus/blur",[["task/editable-div","Editable div"],["task/edit-td-click","Edit TD on click"],["task/keyboard-mouse","Keyboard-driven mouse"]]],
+    ["events-change-input","Events: change, input, cut, copy, paste",[["task/deposit-calculator","Deposit calculator"]]],
+    ["forms-submit","Forms: event and method submit",[["task/modal-dialog","Modal form"]]]
+  ]],
+  ["loading", "Document and resource loading", [
+    ["onload-ondomcontentloaded","Page: DOMContentLoaded, load, beforeunload, unload",[]],
+    ["script-async-defer","Scripts: async, defer",[]],
+    ["onload-onerror","Resource loading: onload and onerror",[["task/load-img-callback","Load images with a callback"]]]
+  ]],
+  ["ui-misc", "Miscellaneous", [
+    ["mutation-observer","Mutation observer",[]],
+    ["selection-range","Selection and Range",[]],
+    ["event-loop","Event loop: microtasks and macrotasks",[["task/micro-macro-queue","What will be the output of this code?"]]]
+  ]],
+  ["frames-and-windows", "Frames and windows", [
+    ["popup-windows","Popups and window methods",[]],
+    ["cross-window-communication","Cross-window communication",[]],
+    ["clickjacking","The clickjacking attack",[]]
+  ]],
+  ["binary", "Binary data, files", [
+    ["arraybuffer-binary-arrays","ArrayBuffer, binary arrays",[["task/concat","Concatenate typed arrays"]]],
+    ["text-decoder","TextDecoder and TextEncoder",[]],
+    ["blob","Blob",[]],
+    ["file","File and FileReader",[]]
+  ]],
+  ["network", "Network requests", [
+    ["fetch","Fetch",[["task/fetch-users","Fetch users from GitHub"]]],
+    ["formdata","FormData",[]],
+    ["fetch-progress","Fetch: Download progress",[]],
+    ["fetch-abort","Fetch: Abort",[]],
+    ["fetch-crossorigin","Fetch: Cross-Origin Requests",[["task/do-we-need-origin","Why do we need Origin?"]]],
+    ["fetch-api","Fetch API",[]],
+    ["url","URL objects",[]],
+    ["xmlhttprequest","XMLHttpRequest",[]],
+    ["resume-upload","Resumable file upload",[]],
+    ["long-polling","Long polling",[]],
+    ["websocket","WebSocket",[]],
+    ["server-sent-events","Server Sent Events",[]]
+  ]],
+  ["data-storage", "Storing data in the browser", [
+    ["cookie","Cookies, document.cookie",[]],
+    ["localstorage","LocalStorage, sessionStorage",[["task/form-autosave","Autosave a form field"]]],
+    ["indexeddb","IndexedDB",[]]
+  ]],
+  ["animation", "Animation", [
+    ["bezier-curve","Bezier curve",[]],
+    ["css-animations","CSS-animations",[["task/animate-logo-css","Animate a plane (CSS)"],["task/animate-logo-bezier-css","Animate the flying plane (CSS)"],["task/animate-circle","Animated circle"],["task/animate-circle-callback","Animated circle with callback"]]],
+    ["js-animation","JavaScript animations",[["task/animate-ball","Animate the bouncing ball"],["task/animate-ball-hops","Animate the ball bouncing to the right"]]]
+  ]],
+  ["web-components", "Web components", [
+    ["webcomponents-intro","From the orbital height",[]],
+    ["custom-elements","Custom elements",[["task/live-timer","Live timer element"]]],
+    ["shadow-dom","Shadow DOM",[]],
+    ["template-element","Template element",[]],
+    ["slots-composition","Shadow DOM slots, composition",[]],
+    ["shadow-dom-style","Shadow DOM styling",[]],
+    ["shadow-dom-events","Shadow DOM and events",[]]
+  ]],
+  ["regular-expressions", "Regular expressions", [
+    ["regexp-introduction","Patterns and flags",[]],
+    ["regexp-character-classes","Character classes",[]],
+    ["regexp-unicode","Unicode: flag \"u\" and class \\p{...}",[]],
+    ["regexp-anchors","Anchors: string start ^ and end $",[["task/start-end","Regexp ^$"]]],
+    ["regexp-multiline-mode","Multiline mode of anchors ^ $, flag \"m\"",[]],
+    ["regexp-boundary","Word boundary: \\b",[["task/find-time-hh-mm","Find the time"]]],
+    ["regexp-escaping","Escaping, special characters",[]],
+    ["regexp-character-sets-and-ranges","Sets and ranges [...]",[["task/find-range-1","Java[^script]"],["task/find-time-2-formats","Find the time as hh:mm or hh-mm"]]],
+    ["regexp-quantifiers","Quantifiers +, *, ? and {n}",[["task/find-text-manydots","How to find an ellipsis \"...\" ?"],["task/find-html-colors-6hex","Regexp for HTML colors"]]],
+    ["regexp-greedy-and-lazy","Greedy and lazy quantifiers",[["task/lazy-greedy","A match for /d+? d+?/"],["task/find-html-comments","Find HTML comments"],["task/find-html-tags-greedy-lazy","Find HTML tags"]]],
+    ["regexp-groups","Capturing groups",[["task/test-mac","Check MAC-address"],["task/find-webcolor-3-or-6","Find color in the format #abc or #abcdef"],["task/find-decimal-numbers","Find all numbers"],["task/parse-expression","Parse an expression"]]],
+    ["regexp-backreferences","Backreferences in pattern: \\N and \\k\u003cname>",[]],
+    ["regexp-alternation","Alternation (OR) |",[["task/find-programming-language","Find programming languages"],["task/find-matching-bbtags","Find bbtag pairs"],["task/match-quoted-string","Find quoted strings"],["task/match-exact-tag","Find the full tag"]]],
+    ["regexp-lookahead-lookbehind","Lookahead and lookbehind",[["task/find-non-negative-integers","Find non-negative integers"],["task/insert-after-head","Insert After Head"]]],
+    ["regexp-catastrophic-backtracking","Catastrophic backtracking",[]],
+    ["regexp-sticky","Sticky flag \"y\", searching at position",[]],
+    ["regexp-methods","Methods of RegExp and String",[]]
+  ]]
+];
+
+// Display label, suggested starting point, connections, other useful topics.
+const guide = [
+  ["Introduction",null,"Open the [developer console|devtools] and run a line of JavaScript. Keep it open for your [first script|hello-world] so you can see values and errors as you go.",[1,2]],
+  ["Fundamentals",0,"[Variables|variables] hold values. [Conditions|ifelse] decide what happens, loops repeat it, and [functions|function-basics] give the whole procedure a name. From here you can work with data or change a page.",[3,5,14]],
+  ["Code quality",1,"Step through a [function|function-basics] in the [debugger|debugging-chrome] to find a bug. Then write a [test|testing-mocha] that fails if the bug returns.",[9,12]],
+  ["Objects",1,"An object groups related values under names. Put a function on it and you have a [method|object-methods]. That same idea explains why a page element has both properties and actions.",[4,7,14]],
+  ["Data types",3,"[Arrays|array] keep values in order. [Maps|map-set] look them up by key. Use [JSON|json] to turn suitable data into text for storage or a network request.",[23,22,11]],
+  ["Functions & scope",1,"A [closure|closure] lets a function remember the variables around it. That’s why [a timer|settimeout-setinterval] or an [event handler|introduction-browser-events] can still use a value after the outer function returns.",[10,15,12]],
+  ["Properties",3,"[Property descriptors|property-descriptors] control whether a value can change or appear in a loop. A [getter|property-accessors] goes further and computes the value each time you read it.",[7,8]],
+  ["Prototypes",3,"When a property is missing, JavaScript [looks up the prototype chain|prototype-inheritance]. This is how instances of a [class|class] can share a method without copying it onto every object.",[8,6]],
+  ["Classes",7,"A [class|class] sets up instances and shared methods. [Inheritance|class-inheritance] adds behavior to an existing type, like extending HTMLElement to make a [custom element|custom-elements].",[25,9]],
+  ["Error handling",5,"A thrown error interrupts a function. [try…catch|try-catch] gives you a place to recover. It also handles a rejected promise when you [await it|async-await] inside the try block.",[10,22]],
+  ["Promises & async",5,"A [promise|promise-basics] represents a result you’ll get later. [fetch()|fetch] returns one for the response. Use [await|async-await] to read it and [try…catch|try-catch] to handle a rejection.",[22,19,9]],
+  ["Generators",10,"A [generator|generators] produces values on demand through the [iteration protocol|iterable]. An [async generator|async-iterators-generators] can wait for each new page of results before yielding more values.",[4,22]],
+  ["Modules",5,"Each [module|modules-intro] has its own scope. [Export|import-export] the functions other files need. When you load code on demand with [import()|modules-dynamic-imports], you get a promise.",[10,18]],
+  ["Language extras",5,"Use [currying|currying-partials] to specialize a function or a [Proxy|proxy] to intercept an object’s operations. The other lessons cover independent topics like [Unicode|unicode] and [BigInt|bigint].",[3,4]],
+  ["Document & DOM",1,"The browser represents HTML as a [tree of objects|dom-nodes]. [Find an element|searching-elements-dom] first. Then you can [change its content|modifying-document] or attach an event handler.",[15,3,18]],
+  ["Browser events",14,"A [handler|introduction-browser-events] is a function attached to an event target. Many events [bubble|bubbling-and-capturing] up the DOM tree, so one parent can [handle clicks for its children|event-delegation].",[16,17,5]],
+  ["UI events",15,"[Pointer events|pointer-events] cover mouse, touch and pen input. Combine them with [element coordinates|coordinates] for dragging, or listen for [keyboard events|keyboard-events] to offer another way to interact.",[24,17]],
+  ["Forms & controls",15,"Use [input events|events-change-input] to react while someone types. On [submit|forms-submit], you can prevent navigation and pass a [FormData|formdata] object to fetch.",[22,23]],
+  ["Page loading",14,"A script can run before its target element exists. Compare [defer and async|script-async-defer] with [DOMContentLoaded|onload-ondomcontentloaded] to decide when it’s safe to query the DOM.",[12,15]],
+  ["Event loop & DOM",10,"The [event loop|event-loop] runs queued [promise callbacks|microtask-queue] before the next task. This also helps explain when a [MutationObserver|mutation-observer] reports changes to the page.",[14,15,24]],
+  ["Frames & windows",15,"A [popup|popup-windows] has its own window and document. [postMessage|cross-window-communication] lets it communicate with another window using message events.",[14,22]],
+  ["Binary data & files",4,"[Typed arrays|arraybuffer-binary-arrays] expose bytes. A [Blob|blob] groups binary data, and a [File|file] adds a name and metadata. You can upload these with a network request.",[22,17]],
+  ["Network requests",10,"[Fetch|fetch] returns a promise for a response. Reading the body as JSON is a second asynchronous step. For an ongoing stream of updates, compare [WebSocket|websocket] with [server-sent events|server-sent-events].",[10,21,17]],
+  ["Browser storage",4,"[Web Storage|localstorage] stores strings. Convert a list or object with [JSON.stringify|json] and read it back with JSON.parse. [IndexedDB|indexeddb] can store structured data directly.",[17,22]],
+  ["Animation",15,"Change a [CSS class|styles-and-classes] in an event handler to start a [transition|css-animations]. Use [requestAnimationFrame|js-animation] when JavaScript needs to calculate each frame.",[16,19]],
+  ["Web components",15,"A [custom element|custom-elements] extends a browser class. Its [shadow DOM|shadow-dom] can keep markup and styles local, while [events|shadow-dom-events] let it communicate with the page.",[8,14,12]],
+  ["Regular expressions",4,"Start with a [string|string] and a [pattern|regexp-introduction]. [Capture groups|regexp-groups] extract parts of a match, while [string methods|regexp-methods] let you search or replace the text.",[17,13]]
+];
+// Each branch has a main line and indented side topics.
+const branches = [
+  [[3,0],[6,1],[7,1],[8,2],[4,0],[26,1],[21,1],[23,1]],
+  [[5,0],[12,1],[13,1],[9,1],[10,0],[19,1],[11,1],[22,1]],
+  [[14,0],[18,1],[15,0],[16,1],[17,1],[20,1],[24,1],[25,1]]
+];
+const projects = [
+ {name:"Fetch data", title:"Show a name from an API", goal:"The first await gives you the response. The second reads the JSON. This example assumes /api/me returns a user with a name.",
+ bridge:"In Learn together, a timer stood in for the server. Here, fetch makes the request. The await and catch work the same way.",
+ code:`async function showName(output) {
+  try {
+    const res = await fetch("/api/me");
+    if (!res.ok) throw Error(res.status);
+    const user = await res.json();
+    output.textContent = user.name;
+  } catch (error) {
+    output.textContent = error.message;
+  }
+}`,
+ steps:[
+ ["async-await","Start an async function","Make it possible to wait for a result without blocking the page.",[1]],
+ ["fetch","Request the profile","Wait for the response headers. The body may still be arriving.",[3]],
+ ["try-catch","Handle a failed request","A 404 still produces a response. Throw on a bad status so the catch block can display it.",[2,4,7,8,9]],
+ ["json","Read the response body","The second await waits for the body to be read and parsed as JSON.",[5]],
+ ["basic-dom-node-properties","Display the name","Read a property from the resulting object and write it to a DOM node.",[6]]
+ ],task:"fetch-users"},
+ {name:"Filter a list",title:"Filter a list as you type",goal:"Wire an input, a list of names and a result element together. The handler remembers all three between keystrokes.",
+ code:`function wire(input, names, result) {
+  input.addEventListener("input", () => {
+    const query = input.value.toLowerCase();
+    const hits = names.filter(name =>
+      name.toLowerCase().includes(query)
+    );
+    result.textContent = hits.join(", ");
+  });
+}`,
+ steps:[
+ ["closure","Keep the list in scope","The listener still has access to the outer function’s arguments after wire returns.",[1,2,8]],
+ ["events-change-input","Listen for edits","Run the handler on every input event, including paste.",[2,3]],
+ ["string","Match text consistently","Lowercase both strings before looking for the query inside each name.",[3,5]],
+ ["array-methods","Keep only matches","filter creates a new array, so clearing the search can show the full list again.",[4,5,6]],
+ ["basic-dom-node-properties","Render the matches","Join the names into one string and update the result element.",[7]]
+ ],task:"filter-range"},
+ {name:"Save a draft",title:"Restore a draft after a reload",goal:"Keep a note in this browser. Use a text area with the ID draft on a page where local storage is available.",
+ code:`const box = document.querySelector("#draft");
+const key = "note";
+box.value = localStorage.getItem(key) ?? "";
+box.addEventListener("input", () => {
+  localStorage.setItem(key, box.value);
+});`,
+ steps:[
+ ["searching-elements-dom","Find the text area","Use a CSS selector once and keep the element for later edits.",[1]],
+ ["localstorage","Read the last draft","Look up the value under the same key each time the page opens.",[2,3]],
+ ["nullish-coalescing-operator","Handle the first visit","getItem returns null for a missing key. Use an empty string in that case.",[3]],
+ ["events-change-input","Save each change","The input handler writes the latest text to the same storage key.",[4,5,6]]
+ ],task:"form-autosave"},
+ {name:"Live messages",title:"Append messages as they arrive",goal:"Start with a WebSocket URL that sends JSON messages with a text field. Pass in a list element for the feed.",
+ code:`function connect(url, list) {
+  const socket = new WebSocket(url);
+  socket.addEventListener("message", event => {
+    const message = JSON.parse(event.data);
+    const row = document.createElement("li");
+    row.textContent = message.text;
+    list.append(row);
+  });
+  return socket;
+}`,
+ steps:[
+ ["websocket","Open a connection","One connection can deliver many messages. Keep the socket so you can close it later.",[2,9]],
+ ["introduction-browser-events","Listen for messages","A socket is an event target, just like a button. Each message triggers the same handler.",[3]],
+ ["json","Decode a message","Turn the incoming JSON string into an object and read its text property.",[4]],
+ ["modifying-document","Add a row","Create one list item per message. textContent treats the message as plain text.",[5,6,7]],
+ ["closure","Keep track of the feed","Each handler remembers its own list, even after connect finishes.",[1,3,7,8]]
+ ],task:"append-to-list"},
+ {name:"Custom element",title:"Build a reusable clock",goal:"Define a <live-clock> element. Watch how the browser starts and stops its timer as the element enters and leaves the page.",
+ code:`class LiveClock extends HTMLElement {
+  connectedCallback() {
+    const tick = () => {
+      const now = new Date();
+      this.textContent = now.toLocaleTimeString();
+    };
+    tick();
+    this.timer = setInterval(tick, 1000);
+  }
+  disconnectedCallback() {
+    clearInterval(this.timer);
+  }
+}
+customElements.define("live-clock", LiveClock);`,
+ steps:[
+ ["class-inheritance","Extend HTMLElement","The clock inherits built-in element behavior and adds its own methods.",[1]],
+ ["custom-elements","Register the element","The browser calls these lifecycle methods when a clock is connected or removed.",[2,10,14]],
+ ["arrow-functions","Keep the right receiver","An arrow function uses the surrounding method’s this, which points to this clock.",[3,5,6]],
+ ["date","Read the current time","Create a fresh Date each time the display updates.",[4,5]],
+ ["settimeout-setinterval","Manage the timer","Draw immediately, refresh once a second and stop the interval when the clock leaves the document.",[7,8,11]]
+ ],task:"live-timer"}
+];
+
+const root = document.getElementById("atlas");
+const $ = s => root.querySelector(s);
+const $$ = s => [...root.querySelectorAll(s)];
+const base = "https://javascript.info/";
+const esc = s => String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const part = i => i < 14 ? 0 : i < 20 ? 1 : 2;
+const partName = ["The language","The browser","Additional topics"];
+const num = n => String(n).padStart(2,"0");
+const count = (n,kind) => n + " " + kind + (n===1?"":"s");
+const icon = (path,w=14) => `<svg aria-hidden="true" width="${w}" height="${w}" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`;
+const external = (w=11) => icon("M4 16 16 4 M5 4H16V15",w);
+const right = icon("M3 10H17M11 4L17 10 11 16",12);
+const openBook = icon("M4 3h12v14H4z M7 7h6M7 11h3",14);
+const down = icon("M4 7 10 13 16 7",12);
+const out = (slug,label,size=11) => `<a href="${base+slug}" target="_blank" rel="noopener noreferrer">${esc(label)}${size?external(size):""}</a>`;
+const areaButton = (i,cls="morelink",title=guide[i][0]) => `<button class="${cls}" data-go="${i}" data-part="${part(i)}">${esc(title)} ${right}</button>`;
+const explain = i => guide[i][2].replace(/\[([^\]|]+)\|([a-z-]+)\]/g,(_,label,id)=>out(id,label,0));
+const ids = new Map();
+const records = [];
+const aliases = {
+  "async":"async await promise then catch finally", "fetch":"rest http api ajax request response", "websocket":"web socket realtime live messages ws", "localstorage":"local storage session storage persist save draft", "events":"event listener addEventListener onclick handlers", "regexp-introduction":"regex regexp regular expressions pattern", "event-loop":"task queue timers microtasks macrotasks", "array-methods":"filter reduce forEach map find sort slice splice", "closure":"scope closures lexical environment", "call-apply-decorators":"debounce throttle", "promise-api":"all allSettled reject resolve race any", "object-copy":"clone structuredClone shallow deep", "searching-elements-dom":"queryselectorall getelementbyid", "js-animation":"requestAnimationFrame", "fetch-crossorigin":"cors cross origin", "forms-submit":"onsubmit preventdefault", "events-change-input":"oninput onchange clipboard paste", "modules-dynamic-imports":"lazy loading import()", "server-sent-events":"sse eventsource", "microtask-queue":"microtasks job queue", "basic-dom-node-properties":"innerhtml textcontent", "modifying-document":"append createElement", "arrow-functions-basics":"=>", "weakref-finalizationregistry":"garbage collection"
+};
+const norm = s => s.toLowerCase().replace(/[\s/:,_-]+/g," ").trim();
+function register(i,kind,[slug,title],lesson="") {
+ const label = kind===0?guide[i][0]:"";
+ const row = {i,kind,slug,title,lesson,terms:norm([title,slug,label,aliases[slug]||""].join(" "))};
+ records.push(row); ids.set(slug,row);
+}
+catalog.forEach((topic,i)=>{
+ register(i,0,topic);
+ topic[2].forEach(lesson=>{
+   register(i,1,lesson);
+   lesson[2].forEach(task=>register(i,2,task,lesson[1]));
+ });
+});
+let sel=10, branch=1, project=0, step=0, mode="lab";
+const rails=$("#rails"), q=$("#q"), detail=$("#detail"), mobile=matchMedia("(max-width:615px)");
+// Each example operates on live elements. The small trace calls only drive the diagram.
+const stages=[
+ {js:"Variables",web:"Document",title:"How does JavaScript change a page?",
+  intro:"The browser turns HTML into a tree of objects called the <b>DOM</b>. The <b>document</b> object lets you find things in that tree. Here, the variable <b>message</b> points to a paragraph on the page.",
+  tip:"Run the two lines. The first finds the paragraph by its ID. The second changes its text.",
+  read:[["variables","Variables"],["dom-nodes","DOM tree"],["searching-elements-dom","Finding elements"]],
+  check:["Why does the page change if we never edit the HTML file?","The variable points to the live paragraph in the browser. Setting its textContent changes that object. Reloading the original page would bring back “Ready”."],
+  trace:["HTML loaded","Find #message","Set textContent","Hello! appears"],
+  sample:function(trace){
+    const message = document.querySelector("#message");
+    trace(1);
+    message.textContent = "Hello!";
+    trace(2);
+    trace(3);
+  }},
+ {js:"Functions",web:"Click events",title:"Who calls the function?",
+  intro:"A <b>function</b> is code you can run by name. A <b>click event</b> is the browser’s signal that a button was clicked. Give the browser a function to call when it gets that signal. That function is a <b>callback</b>.",
+  tip:"Click Greet. The browser calls greet, which changes the same paragraph as before.",
+  read:[["function-basics","Functions"],["introduction-browser-events","Browser events"],["callbacks","Callbacks"]],
+  check:["Why pass greet without parentheses?","greet passes the function itself, so the browser can call it later. Writing greet() would run it during setup and pass its return value, which here is undefined."],
+  trace:["Listener ready","Click","Call greet()","Hello! appears"],
+  sample:function(trace){
+    const message = document.querySelector("#message");
+    const button = document.querySelector("#go");
+
+    function greet() {
+      trace(2);
+      message.textContent = "Hello!";
+      trace(3);
+    }
+
+    button.addEventListener("click", greet);
+  }},
+ {js:"Callbacks",web:"Timers",title:"What runs now, and what runs later?",
+  intro:"There are two callbacks now. A click runs <b>start</b>. It changes the paragraph right away and asks the browser to call <b>greet</b> after at least two seconds. The browser can handle other clicks in the meantime.",
+  tip:"Click Greet, then try the counter while the message says “Waiting…”.",
+  read:[["callbacks","Callbacks"],["settimeout-setinterval","Timers"],["event-loop","Event loop"]],
+  check:["Does setTimeout pause the whole page?","No. It schedules greet and returns. The click handler finishes, so the browser can show “Waiting…” and handle the counter before the timer callback runs."],
+  trace:["Listener ready","Click → start()","Timer pending","Timer → greet()"],
+  sample:function(trace){
+    const message = document.querySelector("#message");
+    const button = document.querySelector("#go");
+
+    function greet() {
+      message.textContent = "Hello!";
+      trace(3);
+    }
+
+    function start() {
+      message.textContent = "Waiting…";
+      setTimeout(greet, 2000);
+      trace(2);
+    }
+
+    button.addEventListener("click", start);
+  }},
+ {js:"Promises",web:"Event loop",title:"How does the result get back to the page?",
+  intro:"A <b>promise</b> represents a future result. Here a timer supplies “Hello!” after two seconds. <b>.then(show)</b> registers a callback to receive it. The <b>event loop</b> runs that callback after the timer code finishes, before the next task.",
+  tip:"Click Greet and follow the result. The timer supplies the text and show puts it on the page.",
+  read:[["promise-basics","Promises"],["microtask-queue","Microtasks"],["event-loop","Event loop"]],
+  check:["If the promise already had a value, would show run immediately?","It would still wait until the current code finishes. Promise callbacks join a queue of small jobs called microtasks. The event loop drains that queue before it starts the next task."],
+  trace:["Listener ready","Click → start()","Promise pending",".then → show()"],
+  sample:function(trace){
+    const message = document.querySelector("#message");
+    const button = document.querySelector("#go");
+
+    function getGreeting() {
+      return new Promise(resolve => {
+        setTimeout(() => resolve("Hello!"), 2000);
+      });
+    }
+
+    function show(text) {
+      message.textContent = text;
+      trace(3);
+    }
+
+    function start() {
+      message.textContent = "Waiting…";
+      getGreeting().then(show);
+      trace(2);
+    }
+
+    button.addEventListener("click", start);
+  }},
+ {js:"Async / await",web:"Button state",title:"What exactly does await pause?",
+  intro:"Use the same promise with <b>await</b>. It suspends this <b>async</b> function until the result is ready. We disable Greet while it waits and enable it again when the greeting arrives. The rest of the page stays responsive.",
+  tip:"Click Greet, then click the counter. Only Greet is disabled, and the code explicitly did that.",
+  read:[["async-await","Async/await"],["dom-attributes-and-properties","DOM properties"],["fetch","Explore fetch"]],
+  check:["What would change if the result came from a server?","You could replace getGreeting() with a function that fetches the text. A real request can fail. Handle the error with try…catch and enable the button in finally so it always works again."],
+  trace:["Listener ready","Disable Greet","Waiting at await","Update & enable"],
+  sample:function(trace){
+    const message = document.querySelector("#message");
+    const button = document.querySelector("#go");
+
+    function getGreeting() {
+      return new Promise(resolve => {
+        setTimeout(() => resolve("Hello!"), 2000);
+      });
+    }
+
+    async function start() {
+      button.disabled = true;
+      message.textContent = "Waiting…";
+      trace(2);
+      const text = await getGreeting();
+      message.textContent = text;
+      button.disabled = false;
+      trace(3);
+    }
+
+    button.addEventListener("click", start);
+  }},
+ {js:"Errors",web:"Recovery",title:"What happens when the result never arrives?",
+  intro:"A promise can also fail, or <b>reject</b>. At <b>await</b>, a rejection becomes a thrown error. <b>catch</b> shows the problem on the page. <b>finally</b> runs either way, so Greet always works again.",
+  tip:"Click Greet twice. This example fails on the first try and works on the second.",
+  read:[["try-catch","try…catch"],["promise-error-handling","Promise errors"],["async-await","Async/await"]],
+  check:["Why enable the button in finally instead of right after await?","When the promise rejects, the function jumps from await straight to catch and skips the rest of try. A line there would never run, and Greet would stay disabled. finally runs after success and after failure."],
+  trace:["Listener ready","Disable Greet","Waiting at await","finally → enable"],
+  helper:["How getGreeting() fails every other time","reject makes the promise fail with an error. Here we choose when that happens. With a real server, a lost connection would do it."],
+  sample:function(trace){
+    const message = document.querySelector("#message");
+    const button = document.querySelector("#go");
+
+    let attempts = 0;
+    function getGreeting() {
+      attempts++;
+      const fails = attempts % 2 === 1;
+      return new Promise((resolve, reject) => {
+        setTimeout(() => {
+          if (fails) reject(new Error("Offline. Try again."));
+          else resolve("Hello!");
+        }, 2000);
+      });
+    }
+
+    async function start() {
+      button.disabled = true;
+      message.textContent = "Waiting…";
+      trace(2);
+      try {
+        message.textContent = await getGreeting();
+      } catch (error) {
+        message.textContent = error.message;
+      } finally {
+        button.disabled = false;
+        trace(3);
+      }
+    }
+
+    button.addEventListener("click", start);
+  }},
+ {js:"Abort signals",web:"Cancel button",title:"How do you stop work that has started?",
+  intro:"A promise has no cancel method. Instead, create an <b>AbortController</b> and pass its <b>signal</b> to the work. Calling <b>abort()</b> tells the work to stop. The promise then rejects with an <b>AbortError</b>, which we treat as a choice and not a failure.",
+  tip:"Click Greet, then Cancel within two seconds. Click Greet again and let it finish.",
+  read:[["fetch-abort","Abort"],["promise-error-handling","Promise errors"],["settimeout-setinterval","Timers"]],
+  check:["Why make a new controller for every click?","A signal can be aborted only once, and it stays aborted. Reusing it would mean the next greeting starts with a signal that has already been cancelled. fetch accepts the same kind of signal, so this pattern works for real requests too."],
+  trace:["Listener ready","New controller","Waiting at await","Done or cancelled"],
+  helper:["How getGreeting() listens for the signal","On abort, it stops the timer and rejects the promise. signal.reason is the AbortError. fetch does this part for you."],
+  cancel:true,
+  sample:function(trace){
+    const message = document.querySelector("#message");
+    const button = document.querySelector("#go");
+    const cancel = document.querySelector("#cancel");
+
+    function getGreeting(signal) {
+      return new Promise((resolve, reject) => {
+        const timer = setTimeout(() => resolve("Hello!"), 2000);
+        signal.addEventListener("abort", () => {
+          clearTimeout(timer);
+          reject(signal.reason);
+        });
+      });
+    }
+
+    let controller;
+
+    async function start() {
+      controller = new AbortController();
+      button.disabled = true;
+      cancel.disabled = false;
+      message.textContent = "Waiting…";
+      trace(2);
+      try {
+        message.textContent = await getGreeting(controller.signal);
+      } catch (error) {
+        if (error.name !== "AbortError") throw error;
+        message.textContent = "Cancelled";
+      } finally {
+        button.disabled = false;
+        cancel.disabled = true;
+        trace(3);
+      }
+    }
+
+    button.addEventListener("click", start);
+    cancel.addEventListener("click", () => controller.abort());
+  }},
+ {js:"Async generators",web:"Streaming text",title:"How can a result arrive piece by piece?",
+  intro:"A promise delivers one result. An <b>async generator</b> can deliver many, with a wait before each one. <b>yield</b> hands over a word, and <b>for await</b> adds it to the page as it arrives. AI chat apps show their replies in much the same way.",
+  tip:"Click Greet and watch the words arrive. Try again and cancel halfway: the words you already have stay.",
+  read:[["async-iterators-generators","Async generators"],["generators","Generators"],["fetch-progress","Reading a stream"]],
+  check:["Does the generator prepare every word before the loop starts?","No. It runs until yield, hands over one word and pauses. The loop asks for the next word after it has added this one to the page. If the loop stops asking, the generator does no more work."],
+  trace:["Listener ready","Start the loop","Words arriving","Done or cancelled"],
+  helper:["How wait() pauses and listens for the signal","This is the cancellable timer from the last step, with the greeting taken out."],
+  cancel:true,
+  sample:function(trace){
+    const message = document.querySelector("#message");
+    const button = document.querySelector("#go");
+    const cancel = document.querySelector("#cancel");
+
+    function wait(ms, signal) {
+      return new Promise((resolve, reject) => {
+        const timer = setTimeout(resolve, ms);
+        signal.addEventListener("abort", () => {
+          clearTimeout(timer);
+          reject(signal.reason);
+        });
+      });
+    }
+
+    async function* getGreeting(signal) {
+      const words = ["Hello! ", "Nice ", "to ", "meet ", "you."];
+      for (const word of words) {
+        await wait(600, signal);
+        yield word;
+      }
+    }
+
+    let controller;
+
+    async function start() {
+      controller = new AbortController();
+      button.disabled = true;
+      cancel.disabled = false;
+      message.textContent = "";
+      try {
+        for await (const word of getGreeting(controller.signal)) {
+          message.textContent += word;
+          trace(2);
+        }
+      } catch (error) {
+        if (error.name !== "AbortError") throw error;
+        message.textContent += "(cancelled)";
+      } finally {
+        button.disabled = false;
+        cancel.disabled = true;
+        trace(3);
+      }
+    }
+
+    button.addEventListener("click", start);
+    cancel.addEventListener("click", () => controller.abort());
+  }}
+];
+let stage=0;
+const lab=$("#lab");
+
+function ladder(){
+ const dots=stages.map((s,i)=>`<button aria-pressed="${stage===i}" aria-controls="workshop" data-stage="${i}" aria-label="Step ${i+1}, ${s.js} and ${s.web}"><span>${s.js}</span><span class="rungs"><i></i><b>${i+1}</b><i></i></span><span>${s.web}</span></button>`).join("");
+ $("#ladder").style.setProperty("--steps",stages.length);
+ $("#ladder").innerHTML=`<div class="axes"><span>JavaScript</span><span>Browser</span></div>${dots}`;
+}
+function highlight(s){
+ return esc(s).replace(/(&#34;.*?&#34;)|\b(function|const|let|new|return|async|await|try|catch|finally|throw|if|else|for|of|yield|true|false|2000|600)\b/g,(s,str)=>str?"<strong>"+s+"</strong>":"<em>"+s+"</em>");
+}
+function exampleSource(i){
+ const lines=stages[i].sample.toString().split("\n").slice(1,-1).filter(l=>!l.includes("trace(")).map(l=>l.slice(4));
+ const html=`&lt;p id=<strong>"message"</strong>&gt;Ready&lt;/p&gt;`+(i?`\n&lt;button id=<strong>"go"</strong>&gt;Greet&lt;/button&gt;`:"")+(stages[i].cancel?`\n&lt;button id=<strong>"cancel"</strong> disabled&gt;Cancel&lt;/button&gt;`:"");
+ // From step 3 on, the first block finds the elements. From step 4 on, the second is the helper. A blank line ends each block.
+ const block=()=>lines.splice(0,lines.indexOf("")+1).map(highlight).join("\n").trim();
+ let setup="",helper="";
+ if(i>=2)setup=`<details><summary>Find the paragraph and button${stages[i].cancel?"s":""}</summary><pre>${block()}</pre></details>`;
+ if(i>=3){
+   const [summary,note]=stages[i].helper||["How getGreeting() makes the promise","resolve gives the promise a result. The arrow creates a function that the timer runs after two seconds."];
+   helper=`<details><summary>${summary}</summary><pre>${block()}</pre><p>${note}</p></details>`;
+ }
+ const tip=["<code>#message</code> means “find the element with <code>id=\"message\"</code>”. Its <code>textContent</code> starts as “Ready”.","<code>addEventListener</code> connects two things, the event to watch for and the function to call."][i];
+ return `<div class="source"><div class="source-head">HTML</div><pre>${html}</pre><div class="source-head js-head">JavaScript</div>${setup}${helper}<pre>${lines.map(highlight).join("\n")}</pre>${tip?`<p class="notation">${tip}</p>`:""}</div>`;
+}
+function startLab(){
+ const live=$("#sandbox"),i=stage;
+ const steps=stages[i];
+ live.innerHTML=`<div class="windowbar"><span><i></i><i></i><i></i></span>Live page<button data-restart aria-label="Reset example">${icon("M3 8a7 7 0 1 1 1 7M3 3V8H8",15)} Reset</button></div>
+ <div class="windowbody"><p id="message" aria-live="polite">Ready</p>${i?'<button class="act" id="go">Greet</button>':'<button class="act" data-play>Run code '+icon("M6 3L17 10 6 17Z",13)+'</button>'}
+ ${steps.cancel?'<button class="counter" id="cancel" disabled>Cancel</button>':""}
+ ${i>=2?'<button class="counter" data-counter>Counter <b>0</b> +</button>':""}</div>`;
+ const cells=$$(".trace li");
+ const tick=k=>{
+   if(!trigger.isConnected)return;
+   cells.forEach((c,j)=>{
+     c.classList.toggle("passed",j<k);
+     c.classList.toggle("now",j===k);
+   });
+
+ };
+ const trigger=live.querySelector("button.act");
+ tick(0);
+ if(i===0){
+   trigger.addEventListener("click",()=>{
+     if(trigger.hasAttribute("data-again")){startLab();$("#sandbox .act").focus({preventScroll:true});return}
+     steps.sample(tick);
+     trigger.innerHTML="Try again "+icon("M3 8a7 7 0 1 1 1 7M3 3V8H8",14);
+     trigger.setAttribute("data-again","");
+   });
+ }else{
+   trigger.addEventListener("click",()=>tick(1));
+   steps.sample(tick);
+ }
+ const counter=live.querySelector("[data-counter]");
+ if(counter)counter.addEventListener("click",()=>{const n=counter.querySelector("b");n.textContent=Number(n.textContent)+1});
+}
+function renderLab(){
+ const s=stages[stage];
+ ladder();
+ $("#workshop").innerHTML=`<div class="lab-actions"><span class="mono">Step ${stage+1} of ${stages.length}</span><div><button data-prev ${stage===0?"disabled":""} aria-label="Previous step">${icon("M17 10H3M9 4L3 10 9 16",16)}</button><button data-next>${stage===stages.length-1?"Next: Fetch data project":"Next step"} ${right}</button></div></div>
+ <h2>${s.title}</h2><p class="intro">${s.intro}</p>
+ <div class="livepair">${exampleSource(stage)}
+ <div class="live-side"><div id="sandbox"></div><p class="hint">${s.tip}</p>
+ <ol class="trace" aria-label="What happens in order">${s.trace.map((label,k)=>`<li><i></i>${esc(label)}</li>`).join("")}</ol>
+ </div></div>
+ <details class="quiz"><summary>${s.check[0]}</summary><p>${s.check[1]}</p></details>
+ <div class="sources"><span>Read together</span>${s.read.map(([slug,label])=>`<span data-part="${part(ids.get(slug).i)}">${out(slug,label,12)}</span>`).join("")}</div>`;
+ startLab();$("#live").textContent="Step "+(stage+1)+". "+s.title;
+}
+function setStage(n){
+ q.value="";
+ if(n===stages.length){mode="paths";project=0;step=0;render();bringIntoView($(".viewbar"));return}
+ if(n<0||n>=stages.length)return;
+ stage=n;mode="lab";render();
+ $('[data-stage="'+stage+'"]').focus({preventScroll:true});bringIntoView($("#ladder"));
+}
+
+
+// One small task connects two different chapters in every topic.
+const pairs=[
+ ["devtools","Console","hello-world","First script","Run the same line in the console and in a script. When does each one run?"],
+ ["variables","Variables","searching-elements-dom","DOM queries","Save a paragraph in a variable, then change the text you see on the page.","s0"],
+ ["debugging-chrome","Debugger","introduction-browser-events","Click handlers","Pause inside a listener and inspect the event that triggered it."],
+ ["object","Objects","dom-attributes-and-properties","DOM properties","Compare a plain object’s title with a button’s title. Which change shows up on the page?"],
+ ["json","JSON","localstorage","Web Storage","Save an array as text, reload the page and reconstruct the array.","p2"],
+ ["closure","Closures","events-change-input","Input events","Create a search handler that remembers the list it needs to filter.","p1"],
+ ["property-accessors","Getters","class","Classes","Give a class a fullName getter computed from two fields."],
+ ["prototype-inheritance","Prototypes","class","Classes","Create two instances. Find their shared method on the prototype."],
+ ["class-inheritance","Inheritance","custom-elements","Custom elements","Extend HTMLElement to turn a clock into a reusable tag.","p4"],
+ ["try-catch","Error handling","fetch","Fetch","Check response.ok and make a missing profile produce a useful message.","p0"],
+ ["callbacks","Callbacks","basic-dom-node-properties","DOM text","Pass a function to a button. When the browser calls it, let it change the paragraph.","s1"],
+ ["async-iterators-generators","Async iteration","fetch","Fetch","Yield one page of results at a time. Request the next page only when the loop needs it."],
+ ["modules-dynamic-imports","Dynamic imports","introduction-browser-events","Click events","Wait for the first click before importing a chart module."],
+ ["currying-partials","Currying","array-methods","Array methods","Make a function that takes a minimum price and returns a test for filter()."],
+ ["searching-elements-dom","DOM queries","variables","Variables","Find an element once. Keep the reference in a variable and update its text.","s0"],
+ ["introduction-browser-events","Click events","callbacks","Callbacks","Register a function on a button. Predict which line runs at setup and which runs on click.","s1"],
+ ["onscroll","Scroll events","call-apply-decorators","Throttling","Count how often a scroll handler runs with and without a throttle."],
+ ["events-change-input","Input events","localstorage","Web Storage","Save each edit to a draft and restore the text when the page reloads.","p2"],
+ ["script-async-defer","Script loading","modules-intro","Modules","Log when a classic script and a module first see the paragraph below them."],
+ ["event-loop","Event loop","microtask-queue","Microtasks","Make a timer fulfill a promise and trace when its .then callback runs.","s3"],
+ ["cross-window-communication","Window messages","callbacks","Callbacks","Have a second window send a greeting to a listener in the first. Check the sender’s origin."],
+ ["file","Files","formdata","FormData","Attach the selected file to a form payload and inspect its name before sending."],
+ ["fetch","Fetch","async-await","Async/await","Wait for a response, read its JSON and put one field on the page.","p0"],
+ ["localstorage","Web Storage","events-change-input","Input events","Write a draft on input and read it back when the page opens.","p2"],
+ ["js-animation","Animation","closure","Closures","Remember a starting position in a closure and use it to place the element on each frame."],
+ ["custom-elements","Custom elements","class-inheritance","Inheritance","Give an element a timer that stops when the browser removes it.","p4"],
+ ["regexp-anchors","Anchors","events-change-input","Input events","Check a whole field as someone types. See what changes when you remove the end anchor."]
+];
+function pairing(i){
+ const [a,al,b,bl,prompt,dest]=pairs[i];
+ const link=(slug,name)=>`<span data-part="${part(ids.get(slug).i)}">${out(slug,name,11)}</span>`;
+ let action="";
+ if(dest){
+   const k=Number(dest.slice(1));
+   action=dest[0]==="s"?`<button data-stage="${k}">Try it live ${right}</button>`:`<button data-build="${k}">${esc(projects[k].name)} ${right}</button>`;
+ }
+ return `<div class="pairing"><div class="pair-title"><span class="mono">Study together</span>${action}</div><div class="pair-links">${link(a,al)} <i>+</i> ${link(b,bl)}</div><p>${esc(prompt)}</p></div>`;
+}
+
+const chooser=$("#appearance");
+function applyTheme(name,persist=false){
+ const theme=["dark","light"].includes(name)?name:"system";
+ chooser.value=theme;
+ if(theme==="system")document.documentElement.removeAttribute("data-theme");
+ else document.documentElement.dataset.theme=theme;
+ const labels={dark:"M16.8 13.4A7.6 7.6 0 0 1 6.6 3.2 7.6 7.6 0 1 0 16.8 13.4Z",light:"M14 10A4 4 0 1 0 6 10A4 4 0 1 0 14 10 M10 1V3M10 17V19M1 10H3M17 10H19M3.5 3.5L5 5M16.5 3.5L15 5M3.5 16.5L5 15M16.5 16.5L15 15",system:"M2 3H18V14H2Z M10 14V17M6 17H14"};
+ $("#themeIcon").innerHTML=icon(labels[theme],17);
+ if(persist)try{localStorage.setItem("js-info-atlas:theme",theme)}catch{}
+}
+chooser.addEventListener("change",()=>{applyTheme(chooser.value,true);save()});
+let pref="dark";
+try{pref=localStorage.getItem("js-info-atlas:theme")||pref}catch{}
+applyTheme(pref);
+
+
+const openTasks=new Set();
+const trail=i=>guide[i][1]===null?[i]:[...trail(guide[i][1]),i];
+const stop = (i,level=0) => `<div class="stop ${i<3?"trunk":level===0?"hub":""}" style="--level:${level}" data-part="${part(i)}" id="s${i}"><button data-node="${i}" aria-pressed="false" aria-controls="detail" aria-label="${esc(guide[i][0])}, ${partName[part(i)]}, ${catalog[i][2].length} lessons"><i class="node"></i><span>${esc(guide[i][0])}</span></button></div>`;
+rails.insertAdjacentHTML("beforeend",[0,1,2].map(i=>stop(i)).join("")+
+ `<div id="routes" role="group" aria-label="Map branches">${["Objects","Functions","DOM"].map((title,i)=>`<button data-branch="${i}">${title}</button>`).join("")}</div>`+
+ branches.map((b,i)=>`<div class="branch" id="branch${i}">${b.map(([n,l])=>stop(n,l)).join("")}</div>`).join(""));
+function draw(){
+ if($("#explore").hidden||!rails.clientWidth)return;
+ const origin=rails.getBoundingClientRect(), points=[];
+ for(const el of $$(".stop")) {
+   if(!el.offsetWidth)continue;
+   const dot=el.querySelector(".node").getBoundingClientRect(), btn=el.querySelector("button").getBoundingClientRect();
+   points[+el.id.slice(1)]={x:dot.left+dot.width/2-origin.left,y:dot.top+dot.height/2-origin.top,end:btn.right-origin.left};
+ }
+ const chosen=trail(sel), foreground=[],background=[];
+ function edge(d,to) {
+   const lit=chosen.includes(to);
+   (lit?foreground:background).push(`<path d="${d}" stroke="var(--${lit?"lang":"rail"})" stroke-width="${lit?3.6:2.3}"/>`);
+ }
+ for(const i of [1,2]){
+   const a=points[i-1], b=points[i];
+   const start=mobile.matches?a.x:a.end+4, end=b.x-12;
+   if(end-start>10)edge(`M${start} ${a.y} H${end} m-5 -5 5 5 -5 5`,i);
+ }
+ for(let i=3;i<guide.length;i++){
+   const a=points[guide[i][1]],b=points[i];
+   if(!b||!a)continue;
+   if(guide[i][1]===1 && mobile.matches){
+     const el=$('[data-branch="'+branch+'"]').getBoundingClientRect();
+     const x=el.left+el.width/2-origin.left,y=el.bottom-origin.top;
+     const mid=(y+b.y)/2-2;
+     edge(`M${x} ${y} V${mid-5} Q${x} ${mid} ${x-5} ${mid} H${b.x+6} Q${b.x} ${mid} ${b.x} ${mid+6} V${b.y}`,i);
+     continue;
+   }
+   if(Math.abs(a.x-b.x)<1){edge(`M${a.x} ${a.y} V${b.y}`,i);continue}
+   if(guide[i][1]===1){
+     const bend=(a.y+b.y)/2, r=14*Math.sign(b.x-a.x);
+     edge(`M${a.x} ${a.y} V${bend-14} Q${a.x} ${bend} ${a.x+r} ${bend} H${b.x-r} Q${b.x} ${bend} ${b.x} ${bend+14} V${b.y}`,i);
+   }else{
+     const r=Math.min(13,b.x-a.x-3);
+     edge(`M${a.x} ${a.y} V${b.y-r} Q${a.x} ${b.y} ${a.x+r} ${b.y} H${b.x}`,i);
+   }
+ }
+ $("#edges").innerHTML=`<g fill="none" stroke-linejoin="round" stroke-linecap="round">${background.join("")}${foreground.join("")}</g>`;
+}
+function mapSelection(){
+ const ancestors=trail(sel);
+ $$(".stop").forEach(el=>{
+   const i=+el.id.slice(1);
+   el.classList.toggle("onpath",ancestors.includes(i));
+   el.classList.toggle("paired",ids.get(pairs[sel][2]).i===i);
+   el.querySelector("button").setAttribute("aria-pressed",i===sel);
+ });
+ $$(".branch").forEach((el,k)=>el.classList.toggle("current",k===branch));
+ $$("[data-branch]").forEach((el,k)=>el.setAttribute("aria-pressed",k===branch));
+ draw();
+}
+function lesson([slug,title,tasks],k){
+ const active=openTasks.has(slug);
+ const practice=tasks.length?`<button class="tasktoggle" data-tasks="${slug}" aria-label="${count(tasks.length,"exercise")} for ${esc(title)}" aria-expanded="${active}" aria-controls="tasks-${slug}">${openBook}${tasks.length}${down}</button>`:"";
+ const list=tasks.length?`<ul class="tasklist" id="tasks-${slug}" ${active?"":"hidden"}>${tasks.map(([s,t])=>`<li>${out(s,t)}</li>`).join("")}</ul>`:"";
+ return `<li><div class="lessonrow"><a href="${base+slug}" target="_blank" rel="noopener noreferrer"><span class="idx">${num(k+1)}</span><span>${esc(title)}${external(10)}</span></a>${practice}</div>${list}</li>`;
+}
+function topic(){
+ const [slug,title,ls]=catalog[sel], total=ls.reduce((n,l)=>n+l[2].length,0);
+ const display = sel===13?"Language extras":sel===19?"Event loop & DOM tools":title;
+ detail.dataset.part=part(sel);
+ detail.innerHTML=`<div class="brow"><span>Part ${part(sel)+1} &nbsp; / &nbsp; ${partName[part(sel)]}</span><button data-top>${icon("M10 17V3M4 9L10 3 16 9",13)} Back to map</button></div>
+   <h2>${out(slug,display,17)}</h2>
+   <p class="explain">${explain(sel)}</p>
+   <div class="related"><span>Related</span>${guide[sel][3].map(i=>areaButton(i)).join("")}</div>
+   ${pairing(sel)}<div class="meta"><span>${count(ls.length,"lesson")}</span>${total?`<small>${openBook} ${count(total,"exercise")}</small>`:""}</div>
+   <ol class="lessons">${ls.map(lesson).join("")}</ol>`;
+ $("#live").textContent=display+", "+count(ls.length,"lesson")+", "+count(total,"exercise");
+}
+function projectRender(){
+ const p=projects[project];
+ $("#choices").innerHTML=projects.map((p,k)=>`<button data-project="${k}" aria-pressed="${k===project}">${esc(p.name)}</button>`).join("");
+ const task=ids.get("task/"+p.task);
+ $("#project").innerHTML=`<h2>${esc(p.title)}</h2><p class="goal">${esc(p.goal)}</p>${p.bridge?`<p class="goal">${esc(p.bridge)}</p><button class="jumpPair" data-stage="${stages.length-1}">Back to Learn together, step ${stages.length}</button>`:""}
+ <div class="project-grid"><ol class="steps">${p.steps.map(([slug,label,reason],k)=>`<li><button class="step" data-step="${k}" data-part="${part(ids.get(slug).i)}" aria-controls="example"><b>${k+1}</b><strong>${esc(label)}</strong><span>${esc(reason)}</span></button></li>`).join("")}</ol>
+ <div class="demo"><figure class="example" id="example"><figcaption>Example.js <span>Select a step to trace the code</span></figcaption>
+ <code class="code">${p.code.split("\n").map((l,k)=>`<div><i aria-hidden="true">${k+1}</i>${esc(l).replace(/(&#34;.*?&#34;)|\b(const|try|async|function|await|if|throw|new|catch|return|class|extends|this)\b/g,(s,str)=>str?"<strong>"+s+"</strong>":"<em>"+s+"</em>")}</div>`).join("")}</code>
+ <div class="project-links"></div></figure>
+ <div class="try"><span class="mono">Practice</span>${out(task.slug,task.title,13)}</div></div></div>`;
+ focusStep();
+}
+function focusStep(){
+ const [slug,title,,lines]=projects[project].steps[step],row=ids.get(slug);
+ $$("[data-step]").forEach((el,k)=>el.setAttribute("aria-pressed",k===step));
+ $$(".code div").forEach((el,k)=>el.classList.toggle("active",lines.includes(k+1)));
+ $("#example").dataset.part=part(row.i);
+ $(".project-links").innerHTML=out(slug,row.title,13)+areaButton(row.i,"pick","Show on map");
+ $("#live").textContent=title+". "+row.title+", lines "+lines.join(", ");
+}
+function find(){
+ const query=q.value.trim(), words=norm(query).split(/\s+/);
+ $("#matches").hidden=!query;
+ lab.hidden=!!query||mode!=="lab";
+ $("#explore").hidden=!!query||mode!=="map";
+ $("#paths").hidden=!!query||mode!=="paths";
+ $$("[data-view]").forEach(btn=>btn.setAttribute("aria-pressed",!query&&btn.dataset.view===mode));
+ if(!query){$("#matches").replaceChildren();if(mode==="map")draw();return}
+ const suggestion=stages.findIndex(s=>words.every(w=>norm([s.js,s.web,s.title,...s.read.flat()].join(" ")).includes(w)));
+ const results=records.filter(r=>words.every(w=>r.terms.includes(w))).sort((a,b)=>{
+   const rank=r=>norm(r.title)===norm(query)?-1:r.kind;
+   return rank(a)-rank(b);
+ });
+ $("#live").textContent=count(results.length,"result");
+ $("#matches").innerHTML=`<div class="project-head"><h2>${count(results.length,"result")}</h2><button class="reset" data-clear>Clear search ${icon("M5 5L15 15M15 5L5 15",15)}</button></div>`+
+ (suggestion<0?"":`<button class="jumpPair" data-stage="${suggestion}">Try ${stages[suggestion].js} + ${stages[suggestion].web} ${right}</button>`)+(results.length?results.map(r=>`<div class="result" data-part="${part(r.i)}"><div><span class="mono">${["Topic","Lesson","Exercise"][r.kind]}</span>${out(r.slug,r.title,12)}${r.lesson?`<small>${esc(r.lesson)}</small>`:""}</div>${areaButton(r.i,"pick")}</div>`).join(""):`<p class="goal">Try a broader term, like “events”, “array” or “fetch”.</p>`);
+}
+function render(){
+ if(mode==="lab")renderLab();else if(mode==="map")topic();else projectRender();
+ find();
+ if(mode==="map")mapSelection();
+}
+function bringIntoView(el){
+ const r=el.getBoundingClientRect();
+ if(r.top<0||r.top>window.innerHeight*.6)el.scrollIntoView({block:"start"});
+}
+function go(i,fromBranch=false){
+ sel=i;
+ const idx=branches.findIndex(b=>b.some(([n])=>n===i));
+ if(idx>=0)branch=idx;
+ mode="map";q.value="";
+ render();
+ if(!fromBranch&&matchMedia("(max-width:1009px)").matches){
+   bringIntoView(detail);$(".brow button").focus({preventScroll:true});
+ }else if(!fromBranch){
+   bringIntoView($("#explore"));$("#s"+sel+" button").focus({preventScroll:true});
+ }
+}
+function restore(state){
+ if(!state||typeof state!=="object")return;
+ const i=catalog.findIndex(c=>c[0]===state.topic);
+ if(i>=0)sel=i;
+ const b=branches.findIndex(b=>b.some(([n])=>n===sel));
+ branch=b<0?1:b;
+ mode=["paths","map","lab"].includes(state.mode)?state.mode:"map";
+ stage=Number.isInteger(state.stage)&&stages[state.stage]?state.stage:0;
+ project=Number.isInteger(state.project)&&projects[state.project]?state.project:0;
+ step=Number.isInteger(state.step)&&projects[project].steps[state.step]?state.step:0;
+}
+function save(){
+ const id=mode==="lab"?"pair/"+(stage+1):mode==="map"?catalog[sel][0]:"path/"+(project+1)+"/"+(step+1);
+ try{history.replaceState(null,"","#"+id)}catch{}
+}
+function readLink(){
+ const [topic,p,k]=location.hash.slice(1).split("/");
+ if(topic==="pair")restore({mode:"lab",stage:Number(p)-1});
+ else if(topic==="path")restore({mode:"paths",project:Number(p)-1,step:Number(k)-1});
+ else if(ids.get(topic)?.kind===0)restore({topic});
+}
+root.addEventListener("click",e=>{
+ const btn=e.target.closest("button");
+ if(!btn)return;
+ const d=btn.dataset;
+ if(d.stage!==undefined){setStage(Number(d.stage))}
+ else if(d.next!==undefined){setStage(stage+1)}
+ else if(d.prev!==undefined){setStage(stage-1)}
+ else if(d.restart!==undefined){startLab();$("#sandbox .act").focus({preventScroll:true});return}
+ else if(d.view!==undefined){mode=d.view;q.value="";render()}
+ else if(d.node!==undefined||d.go!==undefined){go(Number(d.node??d.go))}
+ else if(d.branch!==undefined){go(branches[Number(d.branch)][0][0],true)}
+ else if(d.tasks!==undefined){
+   const open=btn.getAttribute("aria-expanded")!=="true";
+   btn.setAttribute("aria-expanded",open);
+   $("#tasks-"+d.tasks).hidden=!open;
+   if(open)openTasks.add(d.tasks);else openTasks.delete(d.tasks);
+ }
+ else if(d.top!==undefined){$(".viewbar").scrollIntoView({block:"start"});$("#s"+sel+" button").focus({preventScroll:true})}
+ else if(d.build!==undefined){mode="paths";project=Number(d.build);step=0;q.value="";render();bringIntoView($(".viewbar"))}
+ else if(d.project!==undefined){project=Number(d.project);step=0;projectRender();$('[data-project="'+project+'"]').focus({preventScroll:true})}
+ else if(d.step!==undefined){step=Number(d.step);focusStep();if(mobile.matches)bringIntoView($("#example"))}
+ else if(d.clear!==undefined){q.value="";find();q.focus()}
+ save();
+});
+q.addEventListener("input",find);
+document.addEventListener("keydown",e=>{
+ if(e.key==="/"&&e.target!==q&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();q.focus();q.select()}
+ if(e.key==="Escape"&&q.value){e.preventDefault();q.value="";find();q.focus()}
+});
+readLink();
+render();
+if(typeof ResizeObserver==="function"){new ResizeObserver(draw).observe(rails)}
+window.addEventListener("resize",draw);
+window.addEventListener("hashchange",()=>{readLink();render()});
+document.fonts?.ready.then(draw);
+})();
+</script>
+</body>
+</html>
