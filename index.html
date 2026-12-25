@@ -890,7 +890,8 @@ const stages=[
     button.addEventListener("click", start);
   }},
  {js:"Abort signals",web:"Cancel button",title:"How do you stop work that has started?",
-  intro:"A promise has no cancel method. Instead, create an <b>AbortController</b> and pass its <b>signal</b> to the work. Calling <b>abort()</b> tells the work to stop. The promise then rejects with an <b>AbortError</b>, which we treat as a choice and not a failure.",
+  intro:"A promise has no cancel button, so you build one. An <b>AbortController</b> is the button, and its <b>signal</b> is the wire you connect to the work. <b>abort()</b> presses the button. That only sends a message: the work has to listen for it and stop itself.",
+  note:"When you click Cancel, <code>getGreeting()</code> gets the message, stops its timer and rejects with an <code>AbortError</code>. <code>await</code> throws that error, and <code>catch</code> shows “Cancelled”. Any other error is a real failure, so it’s thrown again.",
   tip:"Click Greet, then Cancel within two seconds. Click Greet again and let it finish.",
   read:[["fetch-abort","Abort"],["promise-error-handling","Promise errors"],["settimeout-setinterval","Timers"]],
   check:["Why make a new controller for every click?","A signal can be aborted only once, and it stays aborted. Reusing it would mean the next greeting starts with a signal that has already been cancelled. fetch accepts the same kind of signal, so this pattern works for real requests too."],
@@ -1014,7 +1015,7 @@ function exampleSource(i){
    const [summary,note]=stages[i].helper||["How getGreeting() makes the promise","resolve gives the promise a result. The arrow creates a function that the timer runs after two seconds."];
    helper=`<details><summary>${summary}</summary><pre>${block()}</pre><p>${note}</p></details>`;
  }
- const tip=["<code>#message</code> means “find the element with <code>id=\"message\"</code>”. Its <code>textContent</code> starts as “Ready”.","<code>addEventListener</code> connects two things, the event to watch for and the function to call."][i];
+ const tip=["<code>#message</code> means “find the element with <code>id=\"message\"</code>”. Its <code>textContent</code> starts as “Ready”.","<code>addEventListener</code> connects two things, the event to watch for and the function to call."][i]||stages[i].note;
  return `<div class="source"><div class="source-head">HTML</div><pre>${html}</pre><div class="source-head js-head">JavaScript</div>${setup}${helper}<pre>${lines.map(highlight).join("\n")}</pre>${tip?`<p class="notation">${tip}</p>`:""}</div>`;
 }
 function startLab(){
