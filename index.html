@@ -213,6 +213,18 @@ footer a{font-weight:560}footer a svg{margin-left:4px}footer div{display:flex;ga
 html[data-theme="dark"]{color-scheme:dark;--background:#141820;--foreground:#e7ecf4;--card:#1c222e;--lang:#9eafff;--web:#66d9bd;--more:#ffad79}
 html[data-theme="light"]{color-scheme:light;--background:#fbfaf7;--foreground:#192438;--card:#fff;--lang:#334fc6;--web:#007364;--more:#af481a}
 html.standalone{background:var(--paper)}
+.standalone .tally{margin-left:auto}.help{flex:none;margin-left:6px;padding:6px 12px;min-height:34px;border:1px solid var(--line);border-radius:9px;font-size:13px;font-weight:560;color:var(--lang);white-space:pre}
+.help:hover,.guide-head button:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.guide{position:absolute;inset:74px max(clamp(12px,3.4vw,54px),calc(50vw - 636px)) auto auto;width:min(400px,calc(100vw - 24px));margin:0;padding:16px 18px;border:1px solid var(--line);border-radius:var(--corner);background:var(--panel);color:var(--ink);box-shadow:0 12px 36px rgb(0 0 0/.28);font-size:14px}
+.guide-head{display:flex;justify-content:space-between;align-items:center}.guide h2{font-size:17px;margin:0}.guide-head button{width:32px;height:32px;border-radius:8px}
+.guide p{margin:6px 0 12px;color:var(--faint)}
+.guide ol{display:grid;gap:11px;margin:0;padding:0;list-style:none;counter-reset:guide}
+.guide li{counter-increment:guide;color:var(--faint);line-height:1.45}.guide strong{display:block;color:var(--ink);font-weight:600}
+.guide strong:before{content:counter(guide) ". ";color:var(--lang)}
+@media(max-width:1009px){.help span{display:none}}
+@media(max-width:680px){.guide{top:58px}}
+@media(max-width:450px){.standalone header{gap:8px}.help{width:30px;min-height:30px;padding:0;border-radius:50%;font-size:0}.help:before{content:"?";font-size:15px}}
+@media(max-width:350px){.standalone .brand .js{display:none}}
 .tools{display:flex;gap:9px;align-items:center;min-width:0;justify-content:flex-end}
 .lookup{width:clamp(190px,25vw,335px);flex:1 1 auto;min-width:0}
 .appearance{position:relative;display:flex;align-items:center;gap:6px;font-size:13px;background:var(--panel);border-radius:10px;color:var(--ink)}
@@ -270,12 +282,22 @@ button.jumpPair:hover{text-decoration:underline}
 <header>
   <div class="brand"><span class="js" aria-hidden="true">JS</span><a href="https://javascript.info/" target="_blank" rel="noopener">JavaScript.info ↗</a><span class="slash">/</span><h1>Learning map</h1></div>
   <div class="tally"><span><b>27</b> topics</span><span><b>175</b> lessons</span><span><b>251</b> exercises</span></div>
+  <button class="help" popovertarget="guide" aria-label="New here? How to use this page">New here?<span> How to use this page</span></button>
 </header>
+<div class="guide" id="guide" popover role="dialog" aria-labelledby="guide-title">
+  <div class="guide-head"><h2 id="guide-title">How to use this page</h2><button popovertarget="guide" popovertargetaction="hide" aria-label="Close">✕</button></div>
+  <p>Learn how JavaScript works with a web page: try the ideas, see them combined in real code, then choose what to study next.</p>
+  <ol>
+    <li><strong>Learn together</strong> Start here. Run one small example and watch it grow over eight steps.</li>
+    <li><strong>Project paths</strong> Then see how those ideas fit together. Read the code of small projects, one step at a time.</li>
+    <li><strong>Topic map</strong> Use this to go further. Pick a topic, see what it builds on, and open its lessons and exercises.</li>
+  </ol>
+</div>
 <div class="viewbar">
   <nav class="tabs" aria-label="Explore the tutorial">
     <button data-view="lab" aria-pressed="true"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6v8m12-8v8M5 4h10M5 16h10"/><circle cx="4" cy="4" r="2.3"/><circle cx="16" cy="4" r="2.3"/><circle cx="4" cy="16" r="2.3"/><circle cx="16" cy="16" r="2.3"/></svg>Learn together</button>
-    <button data-view="map" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65"><rect x="7.5" y="1.5" width="5" height="5" rx="1"/><rect x="1.5" y="13.5" width="5" height="5" rx="1"/><rect x="13.5" y="13.5" width="5" height="5" rx="1"/><path d="M10 6.5V10M4 13.5V10H16V13.5"/></svg>Topic map</button>
     <button data-view="paths" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="m6 5-5 5 5 5m8-10 5 5-5 5M12 2 8 18"/></svg>Project paths</button>
+    <button data-view="map" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65"><rect x="7.5" y="1.5" width="5" height="5" rx="1"/><rect x="1.5" y="13.5" width="5" height="5" rx="1"/><rect x="13.5" y="13.5" width="5" height="5" rx="1"/><path d="M10 6.5V10M4 13.5V10H16V13.5"/></svg>Topic map</button>
   </nav>
   <div class="tools"><label class="lookup"><svg width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.8" fill="none"><circle cx="8" cy="8" r="6"/><path d="m12.5 12.5 5 5" stroke-linecap="round"/></svg><input aria-label="Search topics, lessons and exercises" id="q" type="search" placeholder="Search lessons" autocomplete="off" spellcheck="false"><kbd>/</kbd></label><label class="appearance"><span id="themeIcon" aria-hidden="true"></span><select id="appearance" aria-label="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7 10 13 16 7"/></svg></label></div>
 </div>
