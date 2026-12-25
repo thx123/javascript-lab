@@ -171,6 +171,10 @@ footer a{font-weight:560}footer a svg{margin-left:4px}footer div{display:flex;ga
 .windowbody{padding:13px 10px 16px;justify-content:center;gap:9px;flex-wrap:wrap}
 #message{min-height:1.5em;font-size:24px;font-weight:650;letter-spacing:-.04em;width:100%;text-align:center}
 .act,.counter{padding:8px 14px;min-height:39px;border-radius:8px;gap:7px;font-size:14px;font-weight:550}.act{background:var(--lang);color:var(--paper)}.act:hover{filter:brightness(1.08)}.act:disabled{opacity:.5;cursor:wait}.counter{border:1px solid var(--line)}.counter:disabled{opacity:.5;cursor:default}
+.probe{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px;border-top:1px solid var(--line);font-size:13px;line-height:1.4}
+.probe p{min-width:0;min-height:55px;margin:0}.probe strong,.probe span{display:block}.probe strong{font-weight:600}.probe span{color:var(--faint)}.probe .counter{flex:none}
+.probe.waiting{background:color-mix(in srgb,var(--web) 10%,transparent)}.probe.waiting span{color:var(--web);font-weight:600}
+.probe.waiting .counter{border-color:var(--web);box-shadow:0 0 0 3px color-mix(in srgb,var(--web) 22%,transparent)}
 .hint{font-size:13px;line-height:1.5;color:var(--faint);margin:11px 0}
 .trace{display:grid;grid-template-columns:1fr 1fr;gap:7px 10px;font-size:12px}
 .trace li{display:flex;align-items:center;gap:6px;color:var(--faint);font-variant-numeric:tabular-nums}
@@ -764,7 +768,7 @@ const stages=[
   }},
  {js:"Callbacks",web:"Timers",title:"What runs now, and what runs later?",
   intro:"There are two callbacks now. A click runs <b>start</b>. It changes the paragraph right away and asks the browser to call <b>greet</b> after at least two seconds. The browser can handle other clicks in the meantime.",
-  tip:"Click Greet, then try the counter while the message says “Waiting…”.",
+  tip:"Click Greet, then click the counter while the message says “Waiting…”. It still counts, because the browser is free until the timer ends.",
   read:[["callbacks","Callbacks"],["settimeout-setinterval","Timers"],["event-loop","Event loop"]],
   check:["Does setTimeout pause the whole page?","No. It schedules greet and returns. The click handler finishes, so the browser can show “Waiting…” and handle the counter before the timer callback runs."],
   trace:["Listener ready","Click → start()","Timer pending","Timer → greet()"],
@@ -787,7 +791,7 @@ const stages=[
   }},
  {js:"Promises",web:"Event loop",title:"How does the result get back to the page?",
   intro:"A <b>promise</b> represents a future result. Here a timer supplies “Hello!” after two seconds. <b>.then(show)</b> registers a callback to receive it. The <b>event loop</b> runs that callback after the timer code finishes, before the next task.",
-  tip:"Click Greet and follow the result. The timer supplies the text and show puts it on the page.",
+  tip:"Click Greet, then the counter. A pending promise doesn’t block the page. When it resolves, show puts the text there.",
   read:[["promise-basics","Promises"],["microtask-queue","Microtasks"],["event-loop","Event loop"]],
   check:["If the promise already had a value, would show run immediately?","It would still wait until the current code finishes. Promise callbacks join a queue of small jobs called microtasks. The event loop drains that queue before it starts the next task."],
   trace:["Listener ready","Click → start()","Promise pending",".then → show()"],
@@ -816,7 +820,7 @@ const stages=[
   }},
  {js:"Async / await",web:"Button state",title:"What exactly does await pause?",
   intro:"Use the same promise with <b>await</b>. It suspends this <b>async</b> function until the result is ready. We disable Greet while it waits and enable it again when the greeting arrives. The rest of the page stays responsive.",
-  tip:"Click Greet, then click the counter. Only Greet is disabled, and the code explicitly did that.",
+  tip:"Click Greet, then the counter. await pauses only start(), so the counter still works. Greet is off because the code disabled it.",
   read:[["async-await","Async/await"],["dom-attributes-and-properties","DOM properties"],["fetch","Explore fetch"]],
   check:["What would change if the result came from a server?","You could replace getGreeting() with a function that fetches the text. A real request can fail. Handle the error with try…catch and enable the button in finally so it always works again."],
   trace:["Listener ready","Disable Greet","Waiting at await","Update & enable"],
@@ -1015,10 +1019,24 @@ function startLab(){
  live.innerHTML=`<div class="windowbar"><span><i></i><i></i><i></i></span>Live page<button data-restart aria-label="Reset example">${icon("M3 8a7 7 0 1 1 1 7M3 3V8H8",15)} Reset</button></div>
  <div class="windowbody"><p id="message" aria-live="polite">Ready</p>${i?'<button class="act" id="go">Greet</button>':'<button class="act" data-play>Run code '+icon("M6 3L17 10 6 17Z",13)+'</button>'}
  ${steps.cancel?'<button class="counter" id="cancel" disabled>Cancel</button>':""}
- ${i>=2?'<button class="counter" data-counter>Counter <b>0</b> +</button>':""}</div>`;
+ </div>${i>=2?`<div class="probe"><p><strong>Is the page frozen while it waits?</strong><span role="status"></span></p><button class="counter" data-counter>Counter <b>0</b> +</button></div>`:""}`;
  const cells=$$(".trace li");
+ // The counter is not part of the lesson code. It lets the learner test that the page still responds during a wait.
+ const probe=live.querySelector(".probe");
+ let waiting=false,clicks=0;
+ const report=k=>{
+   if(!probe)return;
+   if(k===1)clicks=0;
+   waiting=k===1||k===2;
+   const worked=clicks+(clicks===1?" click":" clicks")+" worked during the wait.";
+   probe.classList.toggle("waiting",waiting);
+   probe.querySelector("span").textContent=k===0?"Click Greet, then click the counter to find out."
+     :waiting?(clicks?worked+" Not frozen!":"Waiting now. Click the counter!")
+     :clicks?worked+" The page never froze.":"No clicks this time. Click Greet, then the counter.";
+ };
  const tick=k=>{
    if(!trigger.isConnected)return;
+   report(k);
    cells.forEach((c,j)=>{
      c.classList.toggle("passed",j<k);
      c.classList.toggle("now",j===k);
@@ -1039,7 +1057,7 @@ function startLab(){
    steps.sample(tick);
  }
  const counter=live.querySelector("[data-counter]");
- if(counter)counter.addEventListener("click",()=>{const n=counter.querySelector("b");n.textContent=Number(n.textContent)+1});
+ if(counter)counter.addEventListener("click",()=>{const n=counter.querySelector("b");n.textContent=Number(n.textContent)+1;if(waiting){clicks++;report(2)}});
 }
 function renderLab(){
  const s=stages[stage];
