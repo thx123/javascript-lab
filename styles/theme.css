@@ -1,0 +1,44 @@
+/* Colors, fonts and the three topic colors. */
+:root {
+  color-scheme: light dark;
+  --paper: var(--background, light-dark(#fbfaf6, #17191e));
+  --ink: var(--foreground, light-dark(#192438, #e9edf6));
+  --panel: var(--card, light-dark(#fff, #1e212a));
+  --faint: color-mix(in srgb, var(--ink) 66%, var(--paper));
+  --line: color-mix(in srgb, var(--ink) 15%, transparent);
+  --rail: color-mix(in srgb, var(--ink) 28%, var(--paper));
+  --grid: color-mix(in srgb, var(--ink) 10%, transparent);
+  --sans: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif);
+  --mono: var(--font-mono, ui-monospace, "SF Mono", Menlo, monospace);
+  --lang: light-dark(#3755cc, #98acff);
+  --web: light-dark(#007c6b, #53cfb8);
+  --more: light-dark(#bd511e, #ffa472);
+  --corner: var(--radius, 14px);
+}
+[data-part="0"] {
+  --tone: var(--lang);
+}
+[data-part="1"] {
+  --tone: var(--web);
+}
+[data-part="2"] {
+  --tone: var(--more);
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #141820;
+  --foreground: #e7ecf4;
+  --card: #1c222e;
+  --lang: #9eafff;
+  --web: #66d9bd;
+  --more: #ffad79;
+}
+html[data-theme="light"] {
+  color-scheme: light;
+  --background: #fbfaf7;
+  --foreground: #192438;
+  --card: #fff;
+  --lang: #334fc6;
+  --web: #007364;
+  --more: #af481a;
+}

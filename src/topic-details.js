@@ -1,0 +1,98 @@
+// The panel beside the map: a topic's summary, study pair, lessons and exercises.
+import { lessonsByTopic } from "../content/lessons.js";
+import { projects } from "../content/projects.js";
+import { topics } from "../content/topics.js";
+import {
+  lessonLink,
+  lessonUrl,
+  partNames,
+  partOf,
+  partOfLesson,
+  topicButton,
+  topicIndex,
+} from "./catalog.js";
+import { $, announce, count, escapeHtml } from "./dom.js";
+import { arrowRight, arrowUp, book, chevronDown, externalIcon } from "./icons.js";
+import { state } from "./state.js";
+
+export function renderTopicDetails() {
+  const topic = topics[state.topic];
+  const { slug, title, lessons } = lessonsByTopic[state.topic];
+  const heading = topic.heading ?? title;
+  const part = partOf(state.topic);
+  const lessonCount = count(lessons.length, "lesson");
+  const exercises = lessons.reduce((total, lesson) => total + lesson.exercises.length, 0);
+  const exerciseCount = count(exercises, "exercise");
+
+  $("#detail").dataset.part = part;
+  $("#detail").innerHTML = `
+    <div class="brow">
+      <span>Part ${part + 1} &nbsp; / &nbsp; ${partNames[part]}</span>
+      <button data-top>${arrowUp} Back to map</button>
+    </div>
+    <h2>${lessonLink(slug, heading, 17)}</h2>
+    <p class="explain">${withLinks(topic.summary)}</p>
+    <div class="related">
+      <span>Related</span>
+      ${topic.related.map(related => topicButton(topicIndex(related))).join("")}
+    </div>
+    ${studyPair(topic.studyTogether)}
+    <div class="meta">
+      <span>${lessonCount}</span>
+      ${exercises ? `<small>${book} ${exerciseCount}</small>` : ""}
+    </div>
+    <ol class="lessons">${lessons.map(lessonRow).join("")}</ol>`;
+  announce(`${heading}, ${lessonCount}, ${exerciseCount}`);
+}
+
+// Turns [label|slug] into a link.
+const withLinks = text =>
+  text.replace(/\[([^\]|]+)\|([a-z-]+)\]/g, (_, label, slug) => lessonLink(slug, label, 0));
+
+function studyPair({ lessons, task, step, project }) {
+  const [first, second] = lessons.map(
+    ({ slug, label }) =>
+      `<span data-part="${partOfLesson(slug)}">${lessonLink(slug, label, 11)}</span>`,
+  );
+  let action = "";
+  if (step) action = `<button data-stage="${step - 1}">Try it live ${arrowRight}</button>`;
+  if (project) {
+    const { name } = projects[project - 1];
+    action = `<button data-build="${project - 1}">${escapeHtml(name)} ${arrowRight}</button>`;
+  }
+  return `
+    <div class="pairing">
+      <div class="pair-title"><span class="mono">Study together</span>${action}</div>
+      <div class="pair-links">${first} <i>+</i> ${second}</div>
+      <p>${escapeHtml(task)}</p>
+    </div>`;
+}
+
+function lessonRow({ slug, title, exercises }, index) {
+  const number = String(index + 1).padStart(2, "0");
+  return `
+    <li>
+      <div class="lessonrow">
+        <a href="${lessonUrl(slug)}" target="_blank" rel="noopener noreferrer"><span class="idx">${number}</span><span>${escapeHtml(title)}${externalIcon(10)}</span></a>
+        ${exercises.length ? exerciseToggle(slug, title, exercises) : ""}
+      </div>
+      ${exercises.length ? exerciseList(slug, exercises) : ""}
+    </li>`;
+}
+
+const exerciseToggle = (slug, title, exercises) =>
+  `<button class="tasktoggle" data-tasks="${slug}" aria-label="${count(exercises.length, "exercise")} for ${escapeHtml(title)}" aria-expanded="${state.openExercises.has(slug)}" aria-controls="tasks-${slug}">${book}${exercises.length}${chevronDown}</button>`;
+
+const exerciseList = (slug, exercises) => `
+  <ul class="tasklist" id="tasks-${slug}" ${state.openExercises.has(slug) ? "" : "hidden"}>
+    ${exercises.map(exercise => `<li>${lessonLink(exercise.slug, exercise.title)}</li>`).join("")}
+  </ul>`;
+
+export function toggleExercises(button) {
+  const slug = button.dataset.tasks;
+  const open = !state.openExercises.has(slug);
+  if (open) state.openExercises.add(slug);
+  else state.openExercises.delete(slug);
+  button.setAttribute("aria-expanded", open);
+  $(`#tasks-${slug}`).hidden = !open;
+}

@@ -1,0 +1,57 @@
+export default {
+  javascript: "Errors",
+  browser: "Recovery",
+  title: "What happens when the result never arrives?",
+  intro:
+    "A promise can also fail, or <b>reject</b>. At <b>await</b>, a rejection becomes a thrown error. <b>catch</b> shows the problem on the page. <b>finally</b> runs either way, so Greet always works again.",
+  tip: "Click Greet twice. This example fails on the first try and works on the second.",
+  readTogether: [
+    { slug: "try-catch", label: "try…catch" },
+    { slug: "promise-error-handling", label: "Promise errors" },
+    { slug: "async-await", label: "Async/await" },
+  ],
+  quiz: {
+    question: "Why enable the button in finally instead of right after await?",
+    answer:
+      "When the promise rejects, the function jumps from await straight to catch and skips the rest of try. A line there would never run, and Greet would stay disabled. finally runs after success and after failure.",
+  },
+  trace: ["Listener ready", "Disable Greet", "Waiting at await", "finally → enable"],
+  helper: {
+    summary: "How getGreeting() fails every other time",
+    note: "reject makes the promise fail with an error. Here we choose when that happens. With a real server, a lost connection would do it.",
+  },
+  foldSetup: true,
+  hasCounter: true,
+  run(trace) {
+    const message = document.querySelector("#message");
+    const button = document.querySelector("#go");
+
+    let attempts = 0;
+    function getGreeting() {
+      attempts++;
+      const fails = attempts % 2 === 1;
+      return new Promise((resolve, reject) => {
+        setTimeout(() => {
+          if (fails) reject(new Error("Offline. Try again."));
+          else resolve("Hello!");
+        }, 2000);
+      });
+    }
+
+    async function start() {
+      button.disabled = true;
+      message.textContent = "Waiting…";
+      trace(2);
+      try {
+        message.textContent = await getGreeting();
+      } catch (error) {
+        message.textContent = error.message;
+      } finally {
+        button.disabled = false;
+        trace(3);
+      }
+    }
+
+    button.addEventListener("click", start);
+  },
+};

@@ -1,0 +1,154 @@
+// Starts the page, and turns clicks and keys into changes of view.
+import { steps } from "../content/steps/index.js";
+import { $, $$, focusQuietly, scrollIntoViewIfNeeded } from "./dom.js";
+import { startGuide } from "./guide.js";
+import { renderLab, restartExample } from "./lab.js";
+import { readLink, selectTopic, updateLink } from "./links.js";
+import { buildMap, redrawMapLines, renderMap, topOfColumn } from "./map.js";
+import { renderProject, renderProjectStep } from "./projects.js";
+import { renderSearch, searchBox } from "./search.js";
+import { state } from "./state.js";
+import { startTheme } from "./theme.js";
+import { renderTopicDetails, toggleExercises } from "./topic-details.js";
+
+const sections = { lab: "#lab", projects: "#paths", map: "#explore" };
+
+function render() {
+  if (state.view === "lab") renderLab();
+  if (state.view === "projects") renderProject();
+  if (state.view === "map") renderTopicDetails();
+  showCurrentSection();
+  // The map's lines need its size, so it must be visible first.
+  if (state.view === "map") renderMap();
+}
+
+// Shows search results while there is a search, and otherwise the current view.
+function showCurrentSection() {
+  const query = searchBox.value.trim();
+  $("#matches").hidden = !query;
+  for (const [view, section] of Object.entries(sections)) {
+    $(section).hidden = !!query || view !== state.view;
+  }
+  $$("[data-view]").forEach(tab =>
+    tab.setAttribute("aria-pressed", !query && tab.dataset.view === state.view),
+  );
+  if (query) return renderSearch(query);
+  $("#matches").replaceChildren();
+  if (state.view === "map") redrawMapLines();
+}
+
+function show(view) {
+  state.view = view;
+  searchBox.value = "";
+  render();
+}
+
+function showStep(step) {
+  if (step === steps.length) return showProject(0);
+  if (!steps[step]) return;
+  state.step = step;
+  show("lab");
+  focusQuietly($(`[data-stage="${step}"]`));
+  scrollIntoViewIfNeeded($("#ladder"));
+}
+
+function showProject(project) {
+  state.project = project;
+  state.projectStep = 0;
+  show("projects");
+  scrollIntoViewIfNeeded($(".viewbar"));
+}
+
+function showTopic(topic) {
+  selectTopic(topic);
+  show("map");
+  // On narrow screens the details are below the map.
+  if (matchMedia("(max-width:1009px)").matches) {
+    scrollIntoViewIfNeeded($("#detail"));
+    focusQuietly($(".brow button"));
+  } else {
+    scrollIntoViewIfNeeded($("#explore"));
+    focusSelectedTopic();
+  }
+}
+
+const focusSelectedTopic = () => focusQuietly($(`#s${state.topic} button`));
+
+function clearSearch() {
+  searchBox.value = "";
+  showCurrentSection();
+  searchBox.focus();
+}
+
+// What a button does depends on its data attribute: <button data-stage="4"> shows step 5.
+// Each action gets the attribute's value and the button.
+const actions = {
+  stage: step => showStep(Number(step)),
+  next: () => showStep(state.step + 1),
+  prev: () => showStep(state.step - 1),
+  restart: restartExample,
+  view: show,
+  node: topic => showTopic(Number(topic)),
+  go: topic => showTopic(Number(topic)),
+  branch(column) {
+    selectTopic(topOfColumn(Number(column)));
+    show("map");
+  },
+  tasks: (_, button) => toggleExercises(button),
+  top() {
+    $(".viewbar").scrollIntoView({ block: "start" });
+    focusSelectedTopic();
+  },
+  build: project => showProject(Number(project)),
+  project(project) {
+    state.project = Number(project);
+    state.projectStep = 0;
+    renderProject();
+    focusQuietly($(`[data-project="${project}"]`));
+  },
+  step(step) {
+    state.projectStep = Number(step);
+    renderProjectStep();
+    if (matchMedia("(max-width:615px)").matches) scrollIntoViewIfNeeded($("#example"));
+  },
+  clear: clearSearch,
+};
+
+document.getElementById("atlas").addEventListener("click", event => {
+  const button = event.target.closest("button");
+  if (!button) return;
+  const name = Object.keys(actions).find(action => action in button.dataset);
+  if (name) actions[name](button.dataset[name], button);
+  updateLink();
+});
+
+searchBox.addEventListener("input", showCurrentSection);
+
+document.addEventListener("keydown", event => {
+  const hasModifier = event.ctrlKey || event.metaKey || event.altKey;
+  if (event.key === "/" && event.target !== searchBox && !hasModifier) {
+    event.preventDefault();
+    searchBox.focus();
+    searchBox.select();
+  }
+  if (event.key === "Escape" && searchBox.value) {
+    event.preventDefault();
+    clearSearch();
+  }
+});
+
+window.addEventListener("hashchange", () => {
+  readLink();
+  render();
+});
+
+startTheme();
+startGuide();
+buildMap();
+readLink();
+render();
+
+// The lines depend on where the topics are, so redraw them when that changes.
+new ResizeObserver(redrawMapLines).observe($("#rails"));
+window.addEventListener("resize", redrawMapLines);
+document.fonts?.ready.then(redrawMapLines);

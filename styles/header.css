@@ -1,0 +1,437 @@
+/* The title row, tabs, search box, theme menu and footer. */
+header,
+.brand,
+.viewbar,
+.tabs,
+.tally,
+footer,
+.lookup {
+  display: flex;
+  align-items: center;
+}
+header,
+.viewbar,
+footer {
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand {
+  gap: 13px;
+}
+.js {
+  background: #f6da3a;
+  color: #14191f;
+  display: flex;
+  align-items: end;
+  justify-content: end;
+  height: 39px;
+  width: 39px;
+  line-height: 1;
+  font:
+    bold 21px/1 Arial,
+    sans-serif;
+  letter-spacing: -1px;
+  padding: 0 4px 3px 0;
+  border-radius: 8px;
+}
+.brand a {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.brand a svg {
+  margin-left: 2px;
+}
+.brand .slash {
+  font: 21px var(--mono);
+  color: var(--rail);
+}
+.tally {
+  gap: 18px;
+  font-size: 13px;
+  color: var(--faint);
+}
+.tally b {
+  color: var(--ink);
+  font-weight: 630;
+}
+.tally span + span:before {
+  content: "";
+  border-left: 1px solid var(--line);
+  margin-right: 18px;
+}
+header {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 18px;
+}
+.viewbar {
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.tabs {
+  gap: 5px;
+}
+.tabs button {
+  font-weight: 560;
+  gap: 7px;
+  padding: 8px 13px;
+  color: var(--faint);
+  font-size: 14px;
+  border-radius: 9px;
+  white-space: nowrap;
+  min-height: 39px;
+}
+.tabs [aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.tabs button:not([aria-pressed="true"]):hover {
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  color: var(--ink);
+}
+.lookup {
+  width: clamp(245px, 31%, 345px);
+  border: 1px solid var(--line);
+  gap: 9px;
+  border-radius: 10px;
+  padding: 0 11px;
+  min-height: 40px;
+  color: var(--faint);
+  background: var(--panel);
+}
+.lookup:focus-within {
+  border-color: var(--lang);
+}
+.lookup input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  padding: 7px 0;
+  font-size: 14px;
+  background: transparent;
+  color: var(--ink);
+}
+input::placeholder {
+  color: var(--faint);
+  opacity: 1;
+}
+kbd {
+  font: 12px var(--mono);
+  border: 1px solid var(--line);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+.lookup:has(input:not(:placeholder-shown)) kbd {
+  display: none;
+}
+footer {
+  font-size: 12px;
+  color: var(--faint);
+  border-top: 1px solid var(--line);
+  margin-top: 22px;
+  padding-block: 14px;
+  flex-wrap: wrap;
+}
+footer a {
+  font-weight: 560;
+}
+footer a svg {
+  margin-left: 4px;
+}
+footer div {
+  display: flex;
+  gap: 16px;
+}
+
+@media (max-width: 1009px) {
+  .tally span + span:before {
+    margin-right: 8px;
+  }
+  .tally {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 760px) {
+  .tally {
+    display: none;
+  }
+  .viewbar {
+    gap: 9px;
+    margin-bottom: 10px;
+  }
+  .lookup {
+    width: 235px;
+  }
+}
+
+@media (max-width: 615px) {
+  .standalone header {
+    margin: 0 0 12px;
+    padding: 14px 0;
+  }
+  .brand {
+    gap: 8px;
+  }
+  .brand h1 {
+    font-size: 18px;
+  }
+  .brand .js {
+    width: 30px;
+    height: 30px;
+    font-size: 17px;
+  }
+  .brand a {
+    font-size: 13px;
+  }
+  .tabs {
+    gap: 4px;
+  }
+  .tabs button {
+    font-size: 13px;
+    min-height: 37px;
+    padding: 7px 10px;
+  }
+  .lookup {
+    width: 100%;
+    min-height: 39px;
+  }
+  .lookup input {
+    font-size: 16px;
+  }
+  .lookup kbd {
+    display: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .lookup input {
+    font-size: 16px;
+  }
+  .tabs button {
+    min-height: 43px;
+  }
+}
+#atlas header {
+  display: none;
+}
+.standalone #atlas header {
+  display: flex;
+}
+
+@media (max-width: 1009px) {
+  .lookup {
+    width: 200px;
+  }
+  .tabs button {
+    padding-inline: 10px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 805px) {
+  .viewbar {
+    gap: 8px;
+  }
+  .tabs {
+    gap: 1px;
+  }
+  .lookup {
+    flex: 1;
+    min-width: 170px;
+    max-width: 225px;
+  }
+  .lookup input {
+    font-size: 13px;
+  }
+  .lookup kbd {
+    display: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .lookup {
+    width: 100%;
+    max-width: none;
+    flex: auto;
+  }
+  .tabs {
+    justify-content: space-between;
+    width: 100%;
+    gap: 3px;
+  }
+  .tabs button {
+    padding: 8px 7px;
+    font-size: 13px;
+    gap: 5px;
+  }
+}
+
+@media (max-width: 450px) {
+  .tabs button {
+    font-size: 12px;
+    padding: 7px;
+  }
+  .tabs button svg {
+    display: none;
+  }
+  .lookup input {
+    font-size: 16px;
+  }
+}
+.standalone .tally {
+  margin-left: auto;
+}
+
+@media (max-width: 450px) {
+  .standalone header {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 350px) {
+  .standalone .brand .js {
+    display: none;
+  }
+}
+.tools {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  min-width: 0;
+  justify-content: flex-end;
+}
+.lookup {
+  width: clamp(190px, 25vw, 335px);
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.appearance {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  background: var(--panel);
+  border-radius: 10px;
+  color: var(--ink);
+}
+.appearance select {
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  appearance: none;
+  min-height: 40px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  padding: 6px 24px 6px 32px;
+  font: inherit;
+  width: 100%;
+}
+.appearance select option {
+  background: var(--panel);
+  color: var(--ink);
+}
+.appearance > svg,
+.appearance > span {
+  position: absolute;
+  pointer-events: none;
+}
+.appearance > span {
+  left: 10px;
+  display: flex;
+}
+.appearance > svg {
+  right: 8px;
+}
+
+@media (max-width: 1009px) {
+  .tools {
+    flex: 1;
+    gap: 6px;
+  }
+  .lookup {
+    max-width: 235px;
+  }
+  .appearance {
+    flex: none;
+  }
+  .tabs button {
+    padding-inline: 8px;
+  }
+  .lookup kbd {
+    display: none;
+  }
+}
+
+@media (min-width: 681px) and (max-width: 805px) {
+  .tools {
+    max-width: 309px;
+  }
+  .lookup {
+    padding: 0 8px;
+    gap: 5px;
+  }
+  .appearance {
+    width: 104px;
+  }
+}
+
+@media (min-width: 681px) and (max-width: 712px) {
+  .appearance {
+    width: 39px;
+  }
+  .appearance select {
+    padding: 5px 0;
+    color: transparent;
+  }
+  .appearance span {
+    left: 11px;
+  }
+  .appearance > svg {
+    display: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .tools {
+    width: 100%;
+    flex-basis: 100%;
+  }
+  .lookup {
+    max-width: none;
+  }
+  .appearance {
+    width: 109px;
+  }
+  .lookup input {
+    font-size: 16px;
+  }
+  .lookup {
+    padding: 0 8px;
+    gap: 5px;
+  }
+}
+
+@media (max-width: 375px) {
+  .appearance {
+    width: 39px;
+  }
+  .appearance select {
+    color: transparent;
+    padding: 5px 0;
+  }
+  .appearance > span {
+    left: 11px;
+  }
+  .appearance > svg {
+    display: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .appearance select {
+    min-height: 44px;
+  }
+}
