@@ -6,5 +6,6 @@ export const state = {
   projectStep: 0,
   topic: 10,
   column: 1, // The map column shown on phones.
+  mapFromProject: false, // Whether "Show on map" opened the map, so it can offer a way back.
   openExercises: new Set(), // Lesson slugs with their exercises expanded.
 };

@@ -12,7 +12,7 @@ import {
   topicIndex,
 } from "./catalog.js";
 import { $, announce, count, escapeHtml } from "./dom.js";
-import { arrowRight, arrowUp, book, chevronDown, externalIcon } from "./icons.js";
+import { arrowLeft, arrowRight, arrowUp, book, chevronDown, externalIcon } from "./icons.js";
 import { state } from "./state.js";
 
 export function renderTopicDetails() {
@@ -26,6 +26,7 @@ export function renderTopicDetails() {
 
   $("#detail").dataset.part = part;
   $("#detail").innerHTML = `
+    ${state.mapFromProject ? backToProject() : ""}
     <div class="brow">
       <span>Part ${part + 1} &nbsp; / &nbsp; ${partNames[part]}</span>
       <button data-top>${arrowUp} Back to map</button>
@@ -44,6 +45,9 @@ export function renderTopicDetails() {
     <ol class="lessons">${lessons.map(lessonRow).join("")}</ol>`;
   announce(`${heading}, ${lessonCount}, ${exerciseCount}`);
 }
+
+const backToProject = () =>
+  `<button class="back" data-return>${arrowLeft} Back to ${escapeHtml(projects[state.project].name)}, step ${state.projectStep + 1}</button>`;
 
 // Turns [label|slug] into a link.
 const withLinks = text =>

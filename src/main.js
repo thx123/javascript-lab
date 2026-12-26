@@ -60,16 +60,26 @@ function showProject(project) {
 }
 
 function showTopic(topic) {
+  const searching = searchBox.value.trim() !== "";
+  if (state.view !== "map") state.mapFromProject = state.view === "projects" && !searching;
   selectTopic(topic);
   show("map");
   // On narrow screens the details are below the map.
   if (matchMedia("(max-width:1009px)").matches) {
     scrollIntoViewIfNeeded($("#detail"));
-    focusQuietly($(".brow button"));
+    focusQuietly($("#detail button"));
   } else {
     scrollIntoViewIfNeeded($("#explore"));
     focusSelectedTopic();
   }
+}
+
+// Returns to the button that opened the map.
+function returnToProject() {
+  show("projects");
+  const button = $(".project-links button");
+  scrollIntoViewIfNeeded(button);
+  focusQuietly(button);
 }
 
 const focusSelectedTopic = () => focusQuietly($(`#s${state.topic} button`));
@@ -87,7 +97,11 @@ const actions = {
   next: () => showStep(state.step + 1),
   prev: () => showStep(state.step - 1),
   restart: restartExample,
-  view: show,
+  view(view) {
+    state.mapFromProject = false;
+    show(view);
+  },
+  return: returnToProject,
   node: topic => showTopic(Number(topic)),
   go: topic => showTopic(Number(topic)),
   branch(column) {
@@ -146,6 +160,7 @@ startTheme();
 startGuide();
 buildMap();
 readLink();
+updateLink(); // So that Back also works when the page was opened without a link.
 render();
 
 // The lines depend on where the topics are, so redraw them when that changes.

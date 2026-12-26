@@ -1,4 +1,5 @@
-// Keeps the address in step with the page, so that any view can be shared:
+// Keeps the address in step with the page, so that any view can be shared
+// and the browser's Back button returns to the previous view:
 //   #pair/5     step 5 of the lab
 //   #path/2/3   project 2, step 3
 //   #async      a topic on the map
@@ -11,6 +12,9 @@ import { state } from "./state.js";
 
 // The position for a number in a link, or the first one if there is no such item.
 const position = (number, items) => (items[number - 1] ? number - 1 : 0);
+
+// The view the address shows. A change of view adds to the browser's history.
+let linkedView;
 
 export function readLink() {
   const [name, first, second] = location.hash.slice(1).split("/");
@@ -25,6 +29,7 @@ export function readLink() {
     selectTopic(topicIndex(name));
     state.view = "map";
   }
+  linkedView = state.view;
 }
 
 export function selectTopic(topic) {
@@ -39,7 +44,10 @@ export function updateLink() {
     projects: () => `path/${state.project + 1}/${state.projectStep + 1}`,
     map: () => topics[state.topic].slug,
   };
+  const link = `#${links[state.view]()}`;
   try {
-    history.replaceState(null, "", `#${links[state.view]()}`);
+    if (state.view === linkedView) history.replaceState(null, "", link);
+    else history.pushState(null, "", link);
   } catch {}
+  linkedView = state.view;
 }

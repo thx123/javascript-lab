@@ -177,6 +177,17 @@
   color: var(--faint);
   font: 500 12px var(--sans);
 }
+.back {
+  gap: 6px;
+  min-height: 32px;
+  margin: -4px 0 10px;
+  color: var(--lang);
+  font-size: 13px;
+  font-weight: 590;
+}
+.back:hover {
+  text-decoration: underline;
+}
 #detail h2 a svg {
   color: var(--tone);
   margin-left: 7px;
