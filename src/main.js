@@ -26,6 +26,7 @@ function render() {
 function showCurrentSection() {
   const query = searchBox.value.trim();
   $("#matches").hidden = !query;
+  $("#back").hidden = state.view !== "map" || !state.mapFromProject;
   for (const [view, section] of Object.entries(sections)) {
     $(section).hidden = !!query || view !== state.view;
   }

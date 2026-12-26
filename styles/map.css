@@ -179,14 +179,50 @@
 }
 .back {
   gap: 6px;
-  min-height: 32px;
-  margin: -4px 0 10px;
-  color: var(--lang);
-  font-size: 13px;
-  font-weight: 590;
+  min-height: 39px;
+  padding: 8px 14px 8px 11px;
+  border-radius: 9px;
+  background: var(--lang);
+  color: var(--paper);
+  font-size: 14px;
+  font-weight: 620;
+  white-space: nowrap;
 }
 .back:hover {
-  text-decoration: underline;
+  background: color-mix(in srgb, var(--lang) 85%, var(--ink));
+}
+#back {
+  margin-right: auto;
+}
+#detail .back {
+  display: none;
+  margin-bottom: 14px;
+}
+
+/* Makes room beside the tabs by narrowing the search box. */
+@media (min-width: 1010px) and (max-width: 1199px) {
+  #back:not([hidden]) + .tools {
+    flex: 1 1 0;
+  }
+  #back:not([hidden]) + .tools .appearance {
+    flex: none;
+  }
+  #back:not([hidden]) + .tools kbd {
+    display: none;
+  }
+}
+
+@media (min-width: 1010px) and (max-width: 1099px) {
+  #back:not([hidden]) + .tools .appearance {
+    width: 39px;
+  }
+  #back:not([hidden]) + .tools select {
+    padding: 5px 0;
+    color: transparent;
+  }
+  #back:not([hidden]) + .tools .appearance > svg {
+    display: none;
+  }
 }
 #detail h2 a svg {
   color: var(--tone);
@@ -341,6 +377,12 @@
   }
   .brow button {
     display: flex;
+  }
+  #back {
+    display: none;
+  }
+  #detail .back {
+    display: inline-flex;
   }
   .sheet {
     padding: 18px;

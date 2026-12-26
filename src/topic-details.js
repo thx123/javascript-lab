@@ -24,9 +24,10 @@ export function renderTopicDetails() {
   const exercises = lessons.reduce((total, lesson) => total + lesson.exercises.length, 0);
   const exerciseCount = count(exercises, "exercise");
 
+  $("#back").innerHTML = backLabel();
   $("#detail").dataset.part = part;
   $("#detail").innerHTML = `
-    ${state.mapFromProject ? backToProject() : ""}
+    ${state.mapFromProject ? `<button class="back" data-return>${backLabel()}</button>` : ""}
     <div class="brow">
       <span>Part ${part + 1} &nbsp; / &nbsp; ${partNames[part]}</span>
       <button data-top>${arrowUp} Back to map</button>
@@ -46,8 +47,9 @@ export function renderTopicDetails() {
   announce(`${heading}, ${lessonCount}, ${exerciseCount}`);
 }
 
-const backToProject = () =>
-  `<button class="back" data-return>${arrowLeft} Back to ${escapeHtml(projects[state.project].name)}, step ${state.projectStep + 1}</button>`;
+// The way back to a project is beside the tabs on wide screens, and otherwise in this panel.
+const backLabel = () =>
+  `${arrowLeft} Back to ${escapeHtml(projects[state.project].name)}, step ${state.projectStep + 1}`;
 
 // Turns [label|slug] into a link.
 const withLinks = text =>
