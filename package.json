@@ -1,0 +1,16 @@
+{
+  "name": "javascript-lab",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test": "npm run test:content && npm run test:browser",
+    "test:content": "node --test tests/*.test.js",
+    "test:browser": "playwright test",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.0",
+    "prettier": "3.10.3"
+  }
+}
