@@ -1,0 +1,8 @@
+# tests/browser/
+
+Playwright end-to-end tests (`npm run test:browser`) that use the page like a visitor across Chrome, Firefox, and WebKit.
+
+- `fixture.js`: shared Playwright fixture that fails any test if the page reports a script error.
+- `lab.spec.js`: tests for "Learn together" interactive steps and cancellation.
+- `navigation.spec.js`: tests for tabs, URL hash links, and moving between views.
+- `page.spec.js`: tests for page chrome such as the "New here?" guide dialog.
