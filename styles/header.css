@@ -3,7 +3,6 @@ header,
 .brand,
 .viewbar,
 .tabs,
-.tally,
 footer,
 .lookup {
   display: flex;
@@ -33,32 +32,6 @@ footer {
   letter-spacing: -1px;
   padding: 0 4px 3px 0;
   border-radius: 8px;
-}
-.brand a {
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-.brand a svg {
-  margin-left: 2px;
-}
-.brand .slash {
-  font: 21px var(--mono);
-  color: var(--rail);
-}
-.tally {
-  gap: 18px;
-  font-size: 13px;
-  color: var(--faint);
-}
-.tally b {
-  color: var(--ink);
-  font-weight: 630;
-}
-.tally span + span:before {
-  content: "";
-  border-left: 1px solid var(--line);
-  margin-right: 18px;
 }
 header {
   padding: 22px 0;
@@ -144,19 +117,7 @@ footer div {
   gap: 16px;
 }
 
-@media (max-width: 1009px) {
-  .tally span + span:before {
-    margin-right: 8px;
-  }
-  .tally {
-    gap: 8px;
-  }
-}
-
 @media (max-width: 760px) {
-  .tally {
-    display: none;
-  }
   .viewbar {
     gap: 9px;
     margin-bottom: 10px;
@@ -181,9 +142,6 @@ footer div {
     width: 30px;
     height: 30px;
     font-size: 17px;
-  }
-  .brand a {
-    font-size: 13px;
   }
   .tabs {
     gap: 4px;
@@ -279,9 +237,6 @@ footer div {
   .lookup input {
     font-size: 16px;
   }
-}
-.standalone .tally {
-  margin-left: auto;
 }
 
 @media (max-width: 450px) {
