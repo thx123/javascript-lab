@@ -1,6 +1,7 @@
 // Starts the page, and turns clicks and keys into changes of view.
 import { steps } from "../content/steps/index.js";
 import { $, $$, focusQuietly, scrollIntoViewIfNeeded } from "./dom.js";
+import { updateCommentsTheme } from "./feedback.js";
 import { startGuide } from "./guide.js";
 import { renderLab, restartExample } from "./lab.js";
 import { readLink, selectTopic, updateLink } from "./links.js";
@@ -8,7 +9,7 @@ import { buildMap, redrawMapLines, renderMap, topOfColumn } from "./map.js";
 import { renderProject, renderProjectStep } from "./projects.js";
 import { renderSearch, searchBox } from "./search.js";
 import { state } from "./state.js";
-import { startTheme } from "./theme.js";
+import { onThemeChange, startTheme } from "./theme.js";
 import { renderTopicDetails, toggleExercises } from "./topic-details.js";
 import { renderTypescript } from "./typescript.js";
 
@@ -173,6 +174,7 @@ window.addEventListener("hashchange", () => {
 });
 
 startTheme();
+onThemeChange(updateCommentsTheme);
 startGuide();
 buildMap();
 readLink();

@@ -9,6 +9,7 @@ Plain ES modules that power the page with no build step. Start with `main.js`.
 - `dom.js`: shared DOM helpers (`$`, `$$`, HTML escaping, announcements, and highlighting).
 - `icons.js`: inline SVG icon helpers.
 - `theme.js`: color theme switcher (`index.html` applies a remembered theme early to avoid a flash).
+- `feedback.js`, `feedback-config.js`: "Suggest a fix" link and on-demand "Like or comment" widget (giscus).
 - `guide.js`: the "New here?" button and the guide dialog it opens.
 - `catalog.js`: looks up topics, lessons, and exercises by slug and builds links to them.
 - `search.js`: search box and result rendering.

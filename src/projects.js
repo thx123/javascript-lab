@@ -3,6 +3,8 @@ import { projects } from "../content/projects.js";
 import { steps as labSteps } from "../content/steps/index.js";
 import { findEntry, lessonLink, partOf, partOfLesson, topicButton } from "./catalog.js";
 import { $, $$, announce, escapeHtml, highlight } from "./dom.js";
+import { mountFeedback, topicUrl, updateFeedbackTarget } from "./feedback.js";
+import { siteUrl } from "./feedback-config.js";
 import { arrowRight } from "./icons.js";
 import { state } from "./state.js";
 
@@ -15,6 +17,11 @@ export function renderProject() {
         `<button data-project="${index}" aria-pressed="${index === state.project}">${escapeHtml(name)}</button>`,
     )
     .join("");
+  if (!$("#paths").hidden && $("#project").dataset.project === project.id) {
+    renderProjectStep();
+    return;
+  }
+  $("#project").dataset.project = project.id;
   $("#project").innerHTML = `
     <h2>${escapeHtml(project.title)}</h2>
     <p class="goal">${escapeHtml(project.goal)}</p>
@@ -31,6 +38,12 @@ export function renderProject() {
         ${state.project === projects.length - 1 ? nextButton : ""}
       </div>
     </div>`;
+  mountFeedback($("#project"), {
+    title: project.name,
+    hash: `path/${state.project + 1}/${state.projectStep + 1}`,
+    term: `project/${project.id}`,
+    backlink: topicUrl(siteUrl, `path/${state.project + 1}/1`),
+  });
   renderProjectStep();
 }
 
@@ -63,5 +76,6 @@ export function renderProjectStep() {
   $("#example").dataset.part = partOf(entry.topic);
   $(".project-links").innerHTML =
     lessonLink(lesson, entry.title, 13) + topicButton(entry.topic, "pick", "Show on map");
+  updateFeedbackTarget({ hash: `path/${state.project + 1}/${state.projectStep + 1}` });
   announce(`${title}. ${entry.title}, lines ${lines.join(", ")}`);
 }

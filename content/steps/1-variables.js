@@ -1,4 +1,5 @@
 export default {
+  id: "variables",
   javascript: "Variables",
   browser: "Document",
   title: "How does JavaScript change a page?",

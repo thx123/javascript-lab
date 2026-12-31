@@ -1,4 +1,5 @@
 export default {
+  id: "functions",
   javascript: "Functions",
   browser: "Click events",
   title: "Who calls the function?",

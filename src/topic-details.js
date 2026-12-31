@@ -12,6 +12,7 @@ import {
   topicIndex,
 } from "./catalog.js";
 import { $, announce, count, escapeHtml } from "./dom.js";
+import { mountFeedback } from "./feedback.js";
 import { arrowLeft, arrowRight, arrowUp, book, chevronDown, externalIcon } from "./icons.js";
 import { state } from "./state.js";
 import { nextInTypescript } from "./typescript.js";
@@ -46,6 +47,11 @@ export function renderTopicDetails() {
     </div>
     <ol class="lessons">${lessons.map(lessonRow).join("")}</ol>
     ${nextInTypescript(slug)}`;
+  mountFeedback($("#detail"), {
+    title: topic.label,
+    hash: slug,
+    term: `topic/${slug}`,
+  });
   announce(`${heading}, ${lessonCount}, ${exerciseCount}`);
 }
 

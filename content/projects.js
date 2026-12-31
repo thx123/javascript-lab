@@ -1,8 +1,10 @@
 // Small projects, each explained one step at a time.
+//   id        Stable identifier for comments (never rename once published).
 //   lines     The lines of code a step highlights, counted from 1.
 //   exercise  A practice task on javascript.info: task/<exercise>
 export const projects = [
   {
+    id: "fetch-data",
     name: "Fetch data",
     title: "Show a name from an API",
     goal: "The first await gives you the response. The second reads the JSON. This example assumes /api/me returns a user with a name.",
@@ -53,6 +55,7 @@ export const projects = [
     exercise: "fetch-users",
   },
   {
+    id: "filter-a-list",
     name: "Filter a list",
     title: "Filter a list as you type",
     goal: "Wire an input, a list of names and a result element together. The handler remembers all three between keystrokes.",
@@ -100,6 +103,7 @@ export const projects = [
     exercise: "filter-range",
   },
   {
+    id: "save-a-draft",
     name: "Save a draft",
     title: "Restore a draft after a reload",
     goal: "Keep a note in this browser. Use a text area with the ID draft on a page where local storage is available.",
@@ -138,6 +142,7 @@ box.addEventListener("input", () => {
     exercise: "form-autosave",
   },
   {
+    id: "live-messages",
     name: "Live messages",
     title: "Append messages as they arrive",
     goal: "Start with a WebSocket URL that sends JSON messages with a text field. Pass in a list element for the feed.",
@@ -186,6 +191,7 @@ box.addEventListener("input", () => {
     exercise: "append-to-list",
   },
   {
+    id: "custom-element",
     name: "Custom element",
     title: "Build a reusable clock",
     goal: "Define a <live-clock> element. Watch how the browser starts and stops its timer as the element enters and leaves the page.",

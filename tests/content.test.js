@@ -51,7 +51,7 @@ for (const topic of topics) {
 
 steps.forEach((step, index) => {
   test(`step ${index + 1}: ${step.title}`, () => {
-    for (const part of ["javascript", "browser", "title", "intro", "tip"]) {
+    for (const part of ["id", "javascript", "browser", "title", "intro", "tip"]) {
       assert.ok(step[part], `${part} is missing`);
     }
     assert.ok(step.quiz.question && step.quiz.answer);
@@ -76,6 +76,7 @@ steps.forEach((step, index) => {
 
 for (const project of projects) {
   test(`project: ${project.name}`, () => {
+    assert.ok(project.id, "id is missing");
     const lineCount = project.code.split("\n").length;
     assertKnown(`task/${project.exercise}`, "exercise");
     for (const { lesson, title, why, lines } of project.steps) {
@@ -85,6 +86,11 @@ for (const project of projects) {
     }
   });
 }
+
+test("step and project ids are unique", () => {
+  assert.equal(new Set(steps.map(step => step.id)).size, steps.length);
+  assert.equal(new Set(projects.map(project => project.id)).size, projects.length);
+});
 
 test("search words belong to real pages", () => {
   for (const slug of Object.keys(searchWords)) assertKnown(slug, "searchWords");

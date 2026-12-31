@@ -1,4 +1,5 @@
 export default {
+  id: "abort-signals",
   javascript: "Abort signals",
   browser: "Cancel button",
   title: "How do you stop work that has started?",

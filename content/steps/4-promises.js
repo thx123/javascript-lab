@@ -1,4 +1,5 @@
 export default {
+  id: "promises",
   javascript: "Promises",
   browser: "Event loop",
   title: "How does the result get back to the page?",

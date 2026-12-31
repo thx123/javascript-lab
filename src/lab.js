@@ -2,6 +2,7 @@
 import { steps } from "../content/steps/index.js";
 import { lessonLink, partOfLesson } from "./catalog.js";
 import { $, $$, announce, count, escapeHtml, focusQuietly, highlight } from "./dom.js";
+import { mountFeedback } from "./feedback.js";
 import { arrowLeft, arrowRight, play, restart } from "./icons.js";
 import { state } from "./state.js";
 import { typescriptExercise } from "./typescript.js";
@@ -30,6 +31,11 @@ export function renderLab() {
   // Remembered so that it's still open after a visit to the TypeScript page.
   $("#workshop .typescript")?.addEventListener("toggle", event => {
     state.exerciseOpen = event.currentTarget.open;
+  });
+  mountFeedback($("#workshop"), {
+    title: `${step.javascript} and ${step.browser}`,
+    hash: `pair/${state.step + 1}`,
+    term: `pair/${step.id}`,
   });
   startExample();
   announce(`Step ${state.step + 1}. ${step.title}`);

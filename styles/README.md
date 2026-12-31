@@ -11,3 +11,4 @@ One plain CSS stylesheet per part of the page, with no build step or preprocesso
 - `map.css`: "Topic map" view and its details panel.
 - `typescript.css`: "TypeScript" view, its exercise, and the pointer below a topic's lessons.
 - `search.css`: search results list.
+- `feedback.css`: "Suggest a fix" and "Like or comment" row at the end of a topic.
