@@ -87,6 +87,33 @@ test("the code shown is the code that runs, without the diagram calls", async ({
   }
 });
 
+test("step 5 has a folded TypeScript exercise that leaves the example running", async ({
+  page,
+}) => {
+  await openStep(page, 5);
+  const exercise = page.locator(".typescript");
+  const code = exercise.locator("pre").first();
+  await expect(code).toBeHidden();
+  await greet(page).click();
+  await exercise.locator("summary").first().press("Enter");
+  await expect(code).toBeVisible();
+
+  const error = exercise.getByText("Property 'toUpperCase' does not exist");
+  await expect(error).toBeHidden();
+  await exercise.getByText("Show answer").press("Enter");
+  await expect(error).toBeVisible();
+  await expect(message(page)).toHaveText("Hello!");
+
+  // The link opens exactly the code on the page. The Playground itself is not contacted.
+  const link = exercise.getByRole("link", { name: "Try it in the TypeScript Playground" });
+  const url = new URL(await link.getAttribute("href"));
+  expect(url.origin + url.pathname).toBe("https://www.typescriptlang.org/play/");
+  expect(decodeURIComponent(url.hash.replace("#src=", ""))).toBe(await code.textContent());
+
+  await openStep(page, 4);
+  await expect(exercise).toHaveCount(0);
+});
+
 test("Next walks through every step, into the project and back", async ({ page }) => {
   await openStep(page, 1);
   for (let number = 2; number <= 8; number++) {

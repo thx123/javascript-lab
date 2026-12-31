@@ -257,18 +257,21 @@
   border-top: 1px solid var(--line);
   padding-top: 13px;
 }
-.source pre {
+.source pre,
+.typescript pre {
   font: 13px/1.65 var(--mono);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   letter-spacing: -0.025em;
   tab-size: 2;
 }
-.source pre em {
+.source pre em,
+.typescript pre em {
   color: var(--lang);
   font-style: normal;
 }
-.source pre strong {
+.source pre strong,
+.typescript pre strong {
   color: var(--web);
   font-weight: 500;
 }
@@ -446,6 +449,27 @@
   margin: 9px 0 0;
   color: var(--faint);
   max-width: 80ch;
+}
+.quiz.typescript {
+  margin-top: 0;
+  border-top: 0;
+}
+.typescript pre {
+  margin: 11px 0;
+  padding: 12px 14px;
+  border-radius: var(--corner);
+  background: color-mix(in srgb, var(--ink) 4%, var(--paper));
+}
+.typescript code {
+  font: 600 12px var(--mono);
+  color: var(--ink);
+}
+.typescript a {
+  color: var(--lang);
+  font-weight: 570;
+}
+.typescript details {
+  margin-top: 11px;
 }
 .sources {
   gap: 8px 20px;
@@ -656,6 +680,7 @@
 }
 
 @media (pointer: coarse) {
+  .typescript a,
   .sources a {
     display: inline-flex;
     align-items: center;
