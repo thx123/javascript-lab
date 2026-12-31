@@ -1,16 +1,19 @@
 import { test, expect } from "./fixture.js";
 
 const heading = page =>
-  page.locator("#workshop h2, #project h2, #detail h2").filter({ visible: true });
+  page.locator("#workshop h2, #project h2, #detail h2, #next h2").filter({ visible: true });
 
 test("tabs follow the order in the guide", async ({ page }) => {
   await page.goto("./");
   const tabs = page.getByRole("navigation").getByRole("button");
-  await expect(tabs).toHaveText(["Learn together", "Project paths", "Topic map"]);
+  await expect(tabs).toHaveText(["Learn together", "Project paths", "Topic map", "TypeScript"]);
   await tabs.nth(1).click();
   await expect(heading(page)).toHaveText("Show a name from an API");
   await tabs.nth(2).click();
   await expect(heading(page)).toHaveText("Promises, async/await");
+  await tabs.nth(3).click();
+  await expect(heading(page)).toHaveText("Next: TypeScript");
+  await expect(page).toHaveURL(/#typescript$/);
   await tabs.nth(0).click();
   await expect(heading(page)).toHaveText("How does JavaScript change a page?");
 });
@@ -19,6 +22,7 @@ for (const [link, title] of [
   ["#pair/5", "What exactly does await pause?"],
   ["#path/2/3", "Filter a list as you type"],
   ["#async", "Promises, async/await"],
+  ["#typescript", "Next: TypeScript"],
   ["#pair/99", "How does JavaScript change a page?"],
   ["#nonsense", "How does JavaScript change a page?"],
 ]) {
@@ -60,7 +64,7 @@ test("the map leads back to the project step it was opened from", async ({ page 
   await expect(back).toBeHidden();
 });
 
-for (const width of [1280, 1010, 390]) {
+for (const width of [1600, 1400, 1280, 1200, 1160, 1010, 390]) {
   test(`the way back is in view without moving the tabs at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     await page.goto("./#path/5/4");
@@ -71,6 +75,8 @@ for (const width of [1280, 1010, 390]) {
     await expect(back).toHaveCount(1);
     await expect(back).toBeInViewport({ ratio: 1 });
     expect(await barHeight()).toBe(before);
+    const search = await page.locator(".lookup").boundingBox();
+    expect(search.width).toBeGreaterThan(120);
   });
 }
 

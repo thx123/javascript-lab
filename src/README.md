@@ -16,4 +16,5 @@ Plain ES modules that power the page with no build step. Start with `main.js`.
 - `projects.js`: "Project paths" view, highlighting small projects one step at a time.
 - `map.js`: "Topic map" view showing how topics build on each other.
 - `map-lines.js`: draws the connecting lines between topics on the map.
+- `typescript.js`: "TypeScript" view, the pointer below a topic's lessons, and the exercise in a lab step.
 - `topic-details.js`: side panel beside the map with a topic's summary, study pair, lessons, and exercises.

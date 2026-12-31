@@ -3,6 +3,7 @@
 //   #pair/5     step 5 of the lab
 //   #path/2/3   project 2, step 3
 //   #async      a topic on the map
+//   #typescript what to learn next
 import { projects } from "../content/projects.js";
 import { steps } from "../content/steps/index.js";
 import { topics } from "../content/topics.js";
@@ -25,6 +26,8 @@ export function readLink() {
     state.view = "projects";
     state.project = position(first, projects);
     state.projectStep = position(second, projects[state.project].steps);
+  } else if (name === "typescript") {
+    state.view = "typescript";
   } else if (topicIndex(name) >= 0) {
     selectTopic(topicIndex(name));
     state.view = "map";
@@ -43,6 +46,7 @@ export function updateLink() {
     lab: () => `pair/${state.step + 1}`,
     projects: () => `path/${state.project + 1}/${state.projectStep + 1}`,
     map: () => topics[state.topic].slug,
+    typescript: () => "typescript",
   };
   const link = `#${links[state.view]()}`;
   try {

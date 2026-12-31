@@ -14,6 +14,7 @@ import {
 import { $, announce, count, escapeHtml } from "./dom.js";
 import { arrowLeft, arrowRight, arrowUp, book, chevronDown, externalIcon } from "./icons.js";
 import { state } from "./state.js";
+import { nextInTypescript } from "./typescript.js";
 
 export function renderTopicDetails() {
   const topic = topics[state.topic];
@@ -43,7 +44,8 @@ export function renderTopicDetails() {
       <span>${lessonCount}</span>
       ${exercises ? `<small>${book} ${exerciseCount}</small>` : ""}
     </div>
-    <ol class="lessons">${lessons.map(lessonRow).join("")}</ol>`;
+    <ol class="lessons">${lessons.map(lessonRow).join("")}</ol>
+    ${nextInTypescript(slug)}`;
   announce(`${heading}, ${lessonCount}, ${exerciseCount}`);
 }
 

@@ -390,3 +390,18 @@ footer div {
     min-height: 44px;
   }
 }
+
+/* Leaves room for the map's way back beside the tabs. */
+@media (min-width: 1010px) and (max-width: 1159px) {
+  .tabs button svg {
+    display: none;
+  }
+}
+
+/* Four tabs don't fit in one row. */
+@media (max-width: 385px) {
+  .tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}

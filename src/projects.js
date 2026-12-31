@@ -3,6 +3,7 @@ import { projects } from "../content/projects.js";
 import { steps as labSteps } from "../content/steps/index.js";
 import { findEntry, lessonLink, partOf, partOfLesson, topicButton } from "./catalog.js";
 import { $, $$, announce, escapeHtml, highlight } from "./dom.js";
+import { arrowRight } from "./icons.js";
 import { state } from "./state.js";
 
 export function renderProject() {
@@ -27,10 +28,13 @@ export function renderProject() {
           <div class="project-links"></div>
         </figure>
         <div class="try"><span class="mono">Practice</span>${lessonLink(exercise.slug, exercise.title, 13)}</div>
+        ${state.project === projects.length - 1 ? nextButton : ""}
       </div>
     </div>`;
   renderProjectStep();
 }
+
+const nextButton = `<button class="jumpPair" data-view="typescript">Next: TypeScript ${arrowRight}</button>`;
 
 const linkToLab = text => `
   <p class="goal">${escapeHtml(text)}</p>

@@ -14,6 +14,7 @@ export function renderSearch(query) {
       <button class="reset" data-clear>Clear search ${cross}</button>
     </div>
     ${suggestedStep(query)}
+    ${suggestedTypescript(query)}
     ${
       results.length
         ? results.map(resultRow).join("")
@@ -45,6 +46,13 @@ function suggestedStep(query) {
   if (index < 0) return "";
   const { javascript, browser } = steps[index];
   return `<button class="jumpPair" data-stage="${index}">Try ${javascript} + ${browser} ${arrowRight}</button>`;
+}
+
+// The TypeScript page is not a lesson, so it has no result of its own.
+function suggestedTypescript(query) {
+  const start = normalize(query);
+  if (start.length < 4 || !"typescript".startsWith(start)) return "";
+  return `<button class="jumpPair" data-view="typescript">Next: TypeScript ${arrowRight}</button>`;
 }
 
 const resultRow = ({ kind, slug, title, topic, lesson }) => `

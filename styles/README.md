@@ -9,4 +9,5 @@ One plain CSS stylesheet per part of the page, with no build step or preprocesso
 - `lab.css`: "Learn together" view.
 - `projects.css`: "Project paths" view.
 - `map.css`: "Topic map" view and its details panel.
+- `typescript.css`: "TypeScript" view, its exercise, and the pointer below a topic's lessons.
 - `search.css`: search results list.

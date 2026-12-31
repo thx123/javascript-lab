@@ -68,7 +68,7 @@ test("the page works when storage is blocked", async ({ page }) => {
 for (const width of [1280, 1009, 820, 700, 390, 320]) {
   test(`nothing scrolls sideways at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    for (const link of ["#pair/1", "#pair/5", "#pair/8", "#path/5/1", "#async"]) {
+    for (const link of ["#pair/1", "#pair/5", "#pair/8", "#path/5/1", "#async", "#typescript"]) {
       await page.goto(`./${link}`);
       // Open every folded part, because hidden text can't be too wide.
       await page.evaluate(() => {
