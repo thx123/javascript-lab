@@ -15,6 +15,37 @@ export default {
     answer:
       "You could replace getGreeting() with a function that fetches the text. A real request can fail. Handle the error with try…catch and enable the button in finally so it always works again.",
   },
+  typescript: {
+    title: "Try this in TypeScript: what if you forget await?",
+    intro:
+      "TypeScript is JavaScript with types added. It looks for mistakes before your code runs. Your browser still runs the JavaScript above.",
+    code: `function getGreeting() {
+  return new Promise<string>(resolve => {
+    setTimeout(() => resolve("Hello!"), 2000);
+  });
+}
+
+async function start() {
+  const text = await getGreeting();
+  console.log(text.toUpperCase());
+}
+
+start();`,
+    note: "<code>Promise&lt;string&gt;</code> means this promise will give you text.",
+    question: "Predict first. If you delete <code>await</code>, will toUpperCase() still work?",
+    mistake: {
+      from: "await getGreeting()",
+      to: "getGreeting()",
+      error: "Property 'toUpperCase' does not exist on type 'Promise<string>'.",
+    },
+    answer:
+      "No. Without await, text is the promise itself, and a promise has no toUpperCase(). JavaScript only fails when you run it. TypeScript tells you before that:",
+    tryNext: "Put await back and press Run. After two seconds you’ll see HELLO! in the logs.",
+    handbook: {
+      path: "2/everyday-types.html#functions-which-return-promises",
+      label: "Functions that return promises",
+    },
+  },
   trace: ["Listener ready", "Disable Greet", "Waiting at await", "Update & enable"],
   helper: {
     summary: "How getGreeting() makes the promise",

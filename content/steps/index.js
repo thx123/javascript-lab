@@ -7,6 +7,8 @@
 //   hasCounter  Adds the "is the page frozen?" counter.
 //   helper      The next block, up to a blank line, is shown folded with this summary and note.
 //   hasCancel   Adds a Cancel button.
+//   typescript  A folded TypeScript exercise. Its first function, up to a blank line, is the
+//               step's own with types added. mistake is the edit to try and the error it gives.
 import variables from "./1-variables.js";
 import functions from "./2-functions.js";
 import callbacks from "./3-callbacks.js";

@@ -22,4 +22,4 @@ The [`tests/`](tests/README.md) folder explains each check, and [`scripts/`](scr
 
 ## About
 
-Lessons and exercises link to [The Modern JavaScript Tutorial](https://javascript.info/). This is an independent study aid, not affiliated with it.
+Lessons and exercises link to [The Modern JavaScript Tutorial](https://javascript.info/). Step 5 also has a short [TypeScript](https://www.typescriptlang.org/) exercise that opens in its Playground. This is an independent study aid, not affiliated with either site.
