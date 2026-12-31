@@ -202,7 +202,7 @@ function loadComments(session, { moveFocus = false } = {}) {
 
   session.button.disabled = true;
   session.button.textContent = "Loading comments...";
-  session.status.className = "topic-feedback-status";
+  session.status.className = "topic-feedback-status sr"; // The button shows it too.
   session.status.textContent = "Loading comments...";
 
   const container = document.createElement("div");
