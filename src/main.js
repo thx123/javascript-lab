@@ -180,6 +180,8 @@ const openComments = consumeSignIn();
 readLink();
 updateLink(); // So that Back also works when the page was opened without a link.
 render(openComments);
+// The comments are far down the page, and not every browser scrolls to them.
+if (openComments) $(".topic-feedback")?.scrollIntoView();
 
 // The lines depend on where the topics are, so redraw them when that changes.
 new ResizeObserver(redrawMapLines).observe($("#rails"));

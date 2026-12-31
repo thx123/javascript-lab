@@ -14,13 +14,11 @@ const clientStub = `(() => {
   current.hash = "";
   const clean = current.toString();
   if (token) {
-    try { localStorage.setItem("giscus-session", JSON.stringify(token)); } catch {}
+    localStorage.setItem("giscus-session", JSON.stringify(token));
     history.replaceState(undefined, document.title, clean);
   } else {
-    try {
-      const saved = localStorage.getItem("giscus-session");
-      if (saved) token = JSON.parse(saved);
-    } catch {}
+    const saved = localStorage.getItem("giscus-session");
+    if (saved) token = JSON.parse(saved);
   }
   const data = script.dataset;
   const container = document.querySelector(".giscus");
@@ -64,7 +62,7 @@ const clientStub = `(() => {
       frame.style.height = event.data.giscus.resizeHeight + "px";
     }
     if (event.data?.giscus?.signOut) {
-      try { localStorage.removeItem("giscus-session"); } catch {}
+      localStorage.removeItem("giscus-session");
       params.delete("session");
       frame.src = origin + lang + "/widget?" + params;
     }
@@ -356,10 +354,6 @@ test("a late script from an earlier topic cannot replace the current topic's wid
   page,
   browserName,
 }) => {
-  test.skip(
-    browserName === "chromium",
-    "Chromium coalesces concurrent in-flight requests for the same script URL.",
-  );
   let releaseFirst;
   let calls = 0;
   await stubGiscus(page, {
@@ -383,18 +377,20 @@ test("a late script from an earlier topic cannot replace the current topic's wid
   await expect.poll(() => Boolean(releaseFirst)).toBe(true);
   await page.locator('[data-stage="2"]').click();
   await visibleOpenButton(page).click();
-  await expect(page.frameLocator("iframe.giscus-frame").locator("#stub")).toHaveAttribute(
-    "data-term",
-    "pair/callbacks",
-  );
-
-  // Release the first topic's script only after the second topic's widget is already showing.
-  releaseFirst();
-  await expect.poll(() => page.evaluate(() => window.__giscusRuns)).toBe(3);
-  await expect(page.frameLocator("iframe.giscus-frame").locator("#stub")).toHaveAttribute(
-    "data-term",
-    "pair/callbacks",
-  );
+  const stub = page.frameLocator("iframe.giscus-frame").locator("#stub");
+  if (browserName === "chromium") {
+    // Chromium shares one request between both scripts, and runs them in either order.
+    releaseFirst();
+    await expect
+      .poll(() => page.evaluate(() => window.__giscusRuns || 0))
+      .toBeGreaterThanOrEqual(2);
+  } else {
+    // Release the first topic's script only after the second topic's widget is already showing.
+    await expect(stub).toHaveAttribute("data-term", "pair/callbacks");
+    releaseFirst();
+    await expect.poll(() => page.evaluate(() => window.__giscusRuns)).toBe(3);
+  }
+  await expect(stub).toHaveAttribute("data-term", "pair/callbacks");
 });
 
 test("theme changes update an open widget via postMessage without reloading it", async ({
@@ -485,6 +481,7 @@ test("returning from GitHub sign in restores project step and history.state acro
   const stub = page.frameLocator("iframe.giscus-frame").locator("#stub");
   await expect(stub).toHaveAttribute("data-term", "project/filter-a-list");
   await expect(stub).toHaveAttribute("data-session", "step-token");
+  await expect(page.locator(".topic-feedback-thread")).toBeInViewport();
   expect(
     await page.evaluate(() => sessionStorage.getItem("js-info-atlas:giscus-return")),
   ).toBeNull();
@@ -544,24 +541,28 @@ test("leaving during sign-in load and pressing Back keeps the original view with
   releaseClient();
 });
 
-test("returning from sign in still works when storage is blocked", async ({ page }) => {
-  await stubGiscus(page);
-  await page.addInitScript(() => {
-    for (const name of ["localStorage", "sessionStorage"]) {
-      Object.defineProperty(window, name, {
-        get() {
-          throw new Error("Blocked");
-        },
-      });
-    }
+test.describe("when the browser blocks storage", () => {
+  // giscus needs storage: its script stops with this error.
+  test.use({ allowedErrors: [/Blocked/] });
+
+  test("shows an error and leaves the rest of the page working", async ({ page }) => {
+    await stubGiscus(page);
+    await page.addInitScript(() => {
+      for (const name of ["localStorage", "sessionStorage"]) {
+        Object.defineProperty(window, name, {
+          get() {
+            throw new Error("Blocked");
+          },
+        });
+      }
+    });
+    await page.goto("./?giscus=secret-token#pair/5", { waitUntil: "domcontentloaded" });
+    await expect(page).toHaveURL(/#pair\/5$/);
+    expect(new URL(page.url()).searchParams.has("giscus")).toBe(false);
+    await expect(page.locator(".topic-feedback-error")).toContainText(/Could not load comments/);
+    await expect(page.getByRole("button", { name: "Try again" })).toBeEnabled();
+    await expect(page.getByRole("link", { name: /Suggest a fix/ })).toBeVisible();
   });
-  await page.goto("./?giscus=secret-token#pair/5", { waitUntil: "domcontentloaded" });
-  await expect(page).toHaveURL(/#pair\/5$/);
-  expect(new URL(page.url()).searchParams.has("giscus")).toBe(false);
-  await expect(page.frameLocator("iframe.giscus-frame").locator("#stub")).toHaveAttribute(
-    "data-term",
-    "pair/async-await",
-  );
 });
 
 test("loading comments does not steal focus from someone typing elsewhere", async ({ page }) => {

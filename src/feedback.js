@@ -56,7 +56,7 @@ function setBacklink(url) {
 }
 
 function saveReturn() {
-  if (!active?.loaded) return;
+  if (!active?.iframe) return;
   try {
     sessionStorage.setItem(
       returnKey,
@@ -66,13 +66,13 @@ function saveReturn() {
 }
 
 // Consumes a sign-in token once at startup so client.js reads localStorage and never alters the URL.
-export function consumeSignIn({ enabled = true } = {}) {
+export function consumeSignIn() {
   window.addEventListener("pagehide", saveReturn);
   const url = new URL(location.href);
   if (!url.searchParams.has("giscus")) return false;
   const token = url.searchParams.get("giscus");
   url.searchParams.delete("giscus");
-  const allow = Boolean(token) && enabled && commentsEnabled();
+  const allow = Boolean(token) && commentsEnabled();
   let nextState = history.state;
   if (allow) {
     try {
@@ -100,7 +100,7 @@ function clearWidget(session) {
   session.script?.remove();
   session.container?.remove();
   session.script = session.container = session.iframe = null;
-  session.loaded = session.iframeReady = session.syncedOnMessage = false;
+  session.iframeReady = session.syncedOnMessage = false;
 }
 
 export function clearFeedback() {
@@ -122,7 +122,7 @@ export function updateFeedbackTarget({ hash }) {
   if (!active) return;
   active.hash = hash;
   active.fixLink.href = issueUrl({ title: active.title, hash });
-  if (active.container && !active.loaded) active.container.id = hash;
+  if (active.container && !active.iframe) active.container.id = hash;
 }
 
 function syncTheme(session) {
@@ -209,7 +209,6 @@ function loadComments(session, { moveFocus = false } = {}) {
   container.className = "giscus";
   container.id = session.hash;
   session.container = container;
-  session.thread.hidden = false;
   session.thread.replaceChildren(container);
 
   const script = document.createElement("script");
@@ -224,10 +223,8 @@ function loadComments(session, { moveFocus = false } = {}) {
     if (session !== active || script !== session.script) {
       if (active?.container) {
         const frame = active.container.querySelector("iframe");
-        if (!active.loaded) active.container.replaceChildren();
+        if (!active.iframe) active.container.replaceChildren();
         else if (frame && frame !== active.iframe) loadComments(active);
-      } else {
-        container.remove();
       }
       return;
     }
@@ -238,9 +235,10 @@ function loadComments(session, { moveFocus = false } = {}) {
     if (!iframe) return showError(session, { moveFocus });
 
     const focus = moveFocus && shouldMoveFocus(session.button);
-    session.loaded = true;
     session.iframe = iframe;
     session.commentsBox.hidden = true;
+    // Hidden until now, because the container's id matches the address: the browser would scroll to it.
+    session.thread.hidden = false;
     session.status.className = "topic-feedback-status sr";
     session.status.textContent = "Comments loaded.";
 
