@@ -231,9 +231,6 @@ footer div {
     font-size: 12px;
     padding: 7px;
   }
-  .tabs button svg {
-    display: none;
-  }
   .lookup input {
     font-size: 16px;
   }
@@ -388,5 +385,22 @@ footer div {
 @media (pointer: coarse) {
   .appearance select {
     min-height: 44px;
+  }
+}
+
+/* Leaves room for the search box, and for the map's way back beside the tabs. */
+@media (max-width: 500px),
+  (min-width: 681px) and (max-width: 805px),
+  (min-width: 1010px) and (max-width: 1159px) {
+  .tabs button svg {
+    display: none;
+  }
+}
+
+/* Four tabs don't fit in one row. */
+@media (max-width: 385px) {
+  .tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
   }
 }

@@ -65,10 +65,23 @@ test("the page works when storage is blocked", async ({ page }) => {
   await expect(guide(page)).toBeVisible();
 });
 
+test("the tabs and search box fit at every width", async ({ page }) => {
+  await page.goto("./#typescript");
+  for (let width = 320; width <= 1400; width += 9) {
+    await page.setViewportSize({ width, height: 900 });
+    const { extra, search } = await page.evaluate(() => ({
+      extra: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      search: document.querySelector("#q").offsetWidth,
+    }));
+    expect(extra, `sideways scroll at ${width}px`).toBe(0);
+    expect(search, `search box at ${width}px`).toBeGreaterThan(90);
+  }
+});
+
 for (const width of [1280, 1009, 820, 700, 390, 320]) {
   test(`nothing scrolls sideways at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    for (const link of ["#pair/1", "#pair/5", "#pair/8", "#path/5/1", "#async"]) {
+    for (const link of ["#pair/1", "#pair/5", "#pair/8", "#path/5/1", "#async", "#typescript"]) {
       await page.goto(`./${link}`);
       // Open every folded part, because hidden text can't be too wide.
       await page.evaluate(() => {

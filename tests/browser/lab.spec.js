@@ -91,7 +91,7 @@ test("step 5 has a folded TypeScript exercise that leaves the example running", 
   page,
 }) => {
   await openStep(page, 5);
-  const exercise = page.locator(".typescript");
+  const exercise = page.locator("#workshop .typescript");
   const code = exercise.locator("pre").first();
   await expect(code).toBeHidden();
   await greet(page).click();

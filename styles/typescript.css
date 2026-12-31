@@ -1,0 +1,125 @@
+/* TypeScript: the page, the exercise in a lab step, and the pointer below a topic. */
+.quiz.typescript {
+  margin-top: 0;
+  border-top: 0;
+}
+.typescript pre {
+  font: 13px/1.65 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  letter-spacing: -0.025em;
+  tab-size: 2;
+  margin: 11px 0;
+  padding: 12px 14px;
+  border-radius: var(--corner);
+  background: color-mix(in srgb, var(--ink) 4%, var(--paper));
+}
+.typescript code {
+  font: 600 12px var(--mono);
+  color: var(--ink);
+}
+.typescript a {
+  color: var(--lang);
+  font-weight: 570;
+}
+.typescript details {
+  margin-top: 11px;
+}
+.typescript pre em {
+  color: var(--lang);
+  font-style: normal;
+}
+.typescript pre strong {
+  color: var(--web);
+  font-weight: 500;
+}
+.typescript pre i {
+  color: var(--more);
+  font-style: normal;
+}
+.quiz.typescript .jumpPair {
+  margin-top: 13px;
+}
+#next {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding-top: 6px;
+}
+#next h2 {
+  font-size: 22px;
+  margin-bottom: 6px;
+}
+#next .goal {
+  max-width: 80ch;
+  line-height: 1.55;
+  margin-bottom: 9px;
+}
+.stops {
+  margin: 18px 0;
+  padding: 0;
+  list-style: none;
+}
+.stops li {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 14px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+.stops li > b {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--lang);
+  border-radius: 50%;
+  font: 600 12px var(--mono);
+  color: var(--lang);
+}
+.stops h3 {
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 0;
+}
+.stops p {
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 6px 0 0;
+}
+.stops pre {
+  margin: 0;
+}
+.stop-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+  margin-top: 10px;
+  font-size: 14px;
+}
+.next-typescript {
+  margin: 16px 0 0;
+}
+.next-typescript .pair-links {
+  margin-top: 6px;
+}
+
+@media (max-width: 680px) {
+  .stops li {
+    grid-template-columns: 26px minmax(0, 1fr);
+  }
+  .stops li > div:last-child {
+    grid-column: 1 / -1;
+  }
+  .typescript pre {
+    font-size: 12px;
+  }
+}
+
+@media (pointer: coarse) {
+  .typescript a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 35px;
+  }
+}

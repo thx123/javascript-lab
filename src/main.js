@@ -10,13 +10,15 @@ import { renderSearch, searchBox } from "./search.js";
 import { state } from "./state.js";
 import { startTheme } from "./theme.js";
 import { renderTopicDetails, toggleExercises } from "./topic-details.js";
+import { renderTypescript } from "./typescript.js";
 
-const sections = { lab: "#lab", projects: "#paths", map: "#explore" };
+const sections = { lab: "#lab", projects: "#paths", map: "#explore", typescript: "#next" };
 
 function render() {
   if (state.view === "lab") renderLab();
   if (state.view === "projects") renderProject();
   if (state.view === "map") renderTopicDetails();
+  if (state.view === "typescript") renderTypescript();
   showCurrentSection();
   // The map's lines need its size, so it must be visible first.
   if (state.view === "map") renderMap();
@@ -30,7 +32,7 @@ function showCurrentSection() {
   for (const [view, section] of Object.entries(sections)) {
     $(section).hidden = !!query || view !== state.view;
   }
-  $$("[data-view]").forEach(tab =>
+  $$(".tabs [data-view]").forEach(tab =>
     tab.setAttribute("aria-pressed", !query && tab.dataset.view === state.view),
   );
   if (query) return renderSearch(query);
@@ -51,6 +53,15 @@ function showStep(step) {
   show("lab");
   focusQuietly($(`[data-stage="${step}"]`));
   scrollIntoViewIfNeeded($("#ladder"));
+}
+
+// Opens the TypeScript exercise in a lab step.
+function showExercise(step) {
+  state.exerciseOpen = true;
+  showStep(step);
+  const exercise = $("#workshop .typescript");
+  exercise.scrollIntoView({ block: "start" });
+  focusQuietly(exercise.querySelector("summary"));
 }
 
 function showProject(project) {
@@ -95,12 +106,16 @@ function clearSearch() {
 // Each action gets the attribute's value and the button.
 const actions = {
   stage: step => showStep(Number(step)),
+  exercise: step => showExercise(Number(step)),
   next: () => showStep(state.step + 1),
   prev: () => showStep(state.step - 1),
   restart: restartExample,
   view(view) {
     state.mapFromProject = false;
     show(view);
+    // The button can be far down the page and gone from it now.
+    scrollIntoViewIfNeeded($(".viewbar"));
+    focusQuietly($(`.tabs [data-view="${view}"]`));
   },
   return: returnToProject,
   node: topic => showTopic(Number(topic)),

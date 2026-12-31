@@ -2,8 +2,9 @@
 import { steps } from "../content/steps/index.js";
 import { lessonLink, partOfLesson } from "./catalog.js";
 import { $, $$, announce, count, escapeHtml, focusQuietly, highlight } from "./dom.js";
-import { arrowLeft, arrowRight, externalIcon, play, restart } from "./icons.js";
+import { arrowLeft, arrowRight, play, restart } from "./icons.js";
 import { state } from "./state.js";
+import { typescriptExercise } from "./typescript.js";
 
 export function renderLab() {
   const step = steps[state.step];
@@ -26,6 +27,10 @@ export function renderLab() {
       <span>Read together</span>
       ${step.readTogether.map(({ slug, label }) => `<span data-part="${partOfLesson(slug)}">${lessonLink(slug, label, 12)}</span>`).join("")}
     </div>`;
+  // Remembered so that it's still open after a visit to the TypeScript page.
+  $("#workshop .typescript")?.addEventListener("toggle", event => {
+    state.exerciseOpen = event.currentTarget.open;
+  });
   startExample();
   announce(`Step ${state.step + 1}. ${step.title}`);
 }
@@ -94,29 +99,6 @@ function exampleHtml(step) {
   if (!step.runButton) elements.push('<button id="go">Greet</button>');
   if (step.hasCancel) elements.push('<button id="cancel" disabled>Cancel</button>');
   return showCode(elements);
-}
-
-function typescriptExercise({ title, intro, code, note, question, mistake, answer, ...links }) {
-  const playground = `https://www.typescriptlang.org/play/?filetype=ts&strict=true#src=${encodeURIComponent(code)}`;
-  const handbook = `https://www.typescriptlang.org/docs/handbook/${links.handbook.path}`;
-  const link = (url, label) =>
-    `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${label}${externalIcon(12)}</a>`;
-  return `
-    <details class="quiz typescript">
-      <summary>${title}</summary>
-      <p>${intro}</p>
-      <pre>${highlight(code)}</pre>
-      <p>${note}</p>
-      <p>${question}</p>
-      <p>${link(playground, "Try it in the TypeScript Playground")}</p>
-      <details>
-        <summary>Show answer</summary>
-        <p>${answer}</p>
-        <pre>${escapeHtml(mistake.error)}</pre>
-        <p>${links.tryNext}</p>
-      </details>
-      <p>TypeScript Handbook: ${link(handbook, links.handbook.label)}</p>
-    </details>`;
 }
 
 // Draws a fresh live page and connects the step's code to it.
