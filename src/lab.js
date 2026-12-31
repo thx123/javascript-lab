@@ -7,7 +7,7 @@ import { arrowLeft, arrowRight, play, restart } from "./icons.js";
 import { state } from "./state.js";
 import { typescriptExercise } from "./typescript.js";
 
-export function renderLab() {
+export function renderLab(openComments = false) {
   const step = steps[state.step];
   renderLadder();
   $("#workshop").innerHTML = `
@@ -36,6 +36,7 @@ export function renderLab() {
     title: `${step.javascript} and ${step.browser}`,
     hash: `pair/${state.step + 1}`,
     term: `pair/${step.id}`,
+    autoOpen: openComments,
   });
   startExample();
   announce(`Step ${state.step + 1}. ${step.title}`);

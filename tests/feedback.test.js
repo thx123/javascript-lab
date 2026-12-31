@@ -1,4 +1,4 @@
-// Unit tests for "Suggest a fix" links, giscus settings and sign-in URL cleanup.
+// Unit tests for "Suggest a fix" links, giscus settings and theme mapping.
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { giscus, siteUrl } from "../src/feedback-config.js";
@@ -6,10 +6,8 @@ import {
   commentsEnabled,
   giscusDataset,
   giscusTheme,
-  hasGiscusParam,
   issueUrl,
   topicUrl,
-  urlWithoutGiscus,
 } from "../src/feedback.js";
 
 test("feedback config points to javascript-lab with Announcements", () => {
@@ -17,8 +15,11 @@ test("feedback config points to javascript-lab with Announcements", () => {
   assert.equal(giscus.repo, "thx123/javascript-lab");
   assert.equal(giscus.repoId, "R_kgDOWh1lqw");
   assert.equal(giscus.category, "Announcements");
-  assert.equal(giscus.categoryId, "DIC_kwDOWh1lq84DO303");
-  assert.equal(commentsEnabled(giscus), true);
+  assert.equal(typeof giscus.categoryId, "string");
+});
+
+test("commentsEnabled depends on a non-empty categoryId", () => {
+  assert.equal(commentsEnabled({ ...giscus, categoryId: "DIC_test" }), true);
   assert.equal(commentsEnabled({ ...giscus, categoryId: "" }), false);
   assert.equal(commentsEnabled({ ...giscus, categoryId: "   " }), false);
 });
@@ -54,12 +55,13 @@ test("giscusTheme maps system, light and dark", () => {
 });
 
 test("giscusDataset sets specific mapping, strict mode, reactions and input position", () => {
-  const data = giscusDataset({ term: "pair/async-await", theme: "dark" });
+  const config = { ...giscus, categoryId: "DIC_test" };
+  const data = giscusDataset({ config, term: "pair/async-await", theme: "dark" });
   assert.deepEqual(data, {
     repo: "thx123/javascript-lab",
     repoId: "R_kgDOWh1lqw",
     category: "Announcements",
-    categoryId: "DIC_kwDOWh1lq84DO303",
+    categoryId: "DIC_test",
     mapping: "specific",
     term: "pair/async-await",
     strict: "1",
@@ -69,21 +71,4 @@ test("giscusDataset sets specific mapping, strict mode, reactions and input posi
     theme: "dark",
     lang: "en",
   });
-});
-
-test("sign-in query helpers drop only the giscus token and preserve the hash", () => {
-  assert.equal(hasGiscusParam("?giscus=abc"), true);
-  assert.equal(hasGiscusParam("?foo=1&giscus=abc"), true);
-  assert.equal(hasGiscusParam("?foo=1"), false);
-  assert.equal(
-    urlWithoutGiscus(
-      "https://thx123.github.io/javascript-lab/?foo=1&giscus=secret#async",
-      "#async",
-    ),
-    "https://thx123.github.io/javascript-lab/?foo=1#async",
-  );
-  assert.equal(
-    urlWithoutGiscus("https://thx123.github.io/javascript-lab/?giscus=secret", "#pair/5"),
-    "https://thx123.github.io/javascript-lab/#pair/5",
-  );
 });

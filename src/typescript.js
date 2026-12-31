@@ -18,7 +18,7 @@ const playgroundLink = (code, label) =>
     label,
   );
 
-export function renderTypescript() {
+export function renderTypescript(openComments = false) {
   $("#next").innerHTML = `
     <h2>Next: TypeScript</h2>
     <p class="goal">TypeScript is JavaScript with types added. It looks for mistakes before your code runs. Then the types disappear, and the browser runs plain JavaScript.</p>
@@ -29,6 +29,7 @@ export function renderTypescript() {
     title: "TypeScript",
     hash: "typescript",
     term: "typescript",
+    autoOpen: openComments,
   });
   announce(`Next: TypeScript, ${typescriptStops.length} stops`);
 }

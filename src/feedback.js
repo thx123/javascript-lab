@@ -5,9 +5,12 @@ import { externalIcon } from "./icons.js";
 export const giscusOrigin = "https://giscus.app";
 export const giscusScriptUrl = `${giscusOrigin}/client.js`;
 
-export const commentsEnabled = (config = giscus) => Boolean(config?.categoryId?.trim());
+const returnKey = "js-info-atlas:giscus-return";
 
+export const commentsEnabled = (config = giscus) => Boolean(config?.categoryId?.trim());
 export const topicUrl = (base, hash) => `${base}#${String(hash).replace(/^#/, "")}`;
+export const giscusTheme = theme =>
+  theme === "light" || theme === "dark" ? theme : "preferred_color_scheme";
 
 export function issueUrl({ repo = giscus.repo, base = siteUrl, title, hash }) {
   const params = new URLSearchParams({
@@ -15,19 +18,6 @@ export function issueUrl({ repo = giscus.repo, base = siteUrl, title, hash }) {
     body: `${topicUrl(base, hash)}\n\nWhat should change?\n`,
   });
   return `https://github.com/${repo}/issues/new?${params}`;
-}
-
-export function giscusTheme(theme) {
-  return theme === "light" || theme === "dark" ? theme : "preferred_color_scheme";
-}
-
-export const hasGiscusParam = (search = "") => new URLSearchParams(search).has("giscus");
-
-export function urlWithoutGiscus(href, hash) {
-  const url = new URL(href);
-  url.searchParams.delete("giscus");
-  if (hash !== undefined) url.hash = hash;
-  return url.toString();
 }
 
 export function giscusDataset({ config = giscus, term, theme }) {
@@ -47,17 +37,16 @@ export function giscusDataset({ config = giscus, term, theme }) {
   };
 }
 
-let generation = 0;
 let active = null;
+let listening = false;
 
-const currentTheme = () => document.documentElement.dataset.theme || "system";
+const pageTheme = () => document.documentElement.dataset.theme || "system";
+const shouldMoveFocus = button =>
+  document.activeElement === button || document.activeElement === document.body;
 
 function setBacklink(url) {
   let meta = document.head.querySelector('meta[name="giscus:backlink"]');
-  if (!url) {
-    meta?.remove();
-    return;
-  }
+  if (!url) return meta?.remove();
   if (!meta) {
     meta = document.createElement("meta");
     meta.name = "giscus:backlink";
@@ -66,147 +55,150 @@ function setBacklink(url) {
   meta.content = url;
 }
 
-function restoreAddress(hash, savedState) {
+function saveReturn() {
+  if (!active?.loaded) return;
   try {
-    history.replaceState(savedState, "", urlWithoutGiscus(location.href, hash));
+    sessionStorage.setItem(
+      returnKey,
+      JSON.stringify({ loadedHash: active.loadedHash, hash: active.hash, state: history.state }),
+    );
   } catch {}
 }
 
-export function stripGiscusParam() {
-  if (!hasGiscusParam(location.search)) return;
-  restoreAddress(location.hash, history.state);
+// Consumes a sign-in token once at startup so client.js reads localStorage and never alters the URL.
+export function consumeSignIn({ enabled = true } = {}) {
+  window.addEventListener("pagehide", saveReturn);
+  const url = new URL(location.href);
+  if (!url.searchParams.has("giscus")) return false;
+  const token = url.searchParams.get("giscus");
+  url.searchParams.delete("giscus");
+  const allow = Boolean(token) && enabled && commentsEnabled();
+  let nextState = history.state;
+  if (allow) {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(returnKey) || "null");
+      if (saved && saved.loadedHash === url.hash.slice(1)) {
+        if (saved.hash) url.hash = `#${saved.hash}`;
+        nextState = saved.state;
+        sessionStorage.removeItem(returnKey);
+      }
+    } catch {}
+  }
+  try {
+    history.replaceState(nextState, "", url);
+  } catch {}
+  if (!allow) return false;
+  try {
+    localStorage.setItem("giscus-session", JSON.stringify(token));
+  } catch {}
+  return true;
+}
+
+export const activeTerm = () => active?.term ?? null;
+
+function clearWidget(session) {
+  session.script?.remove();
+  session.container?.remove();
+  session.script = session.container = session.iframe = null;
+  session.loaded = session.iframeReady = session.syncedOnMessage = false;
 }
 
 export function clearFeedback() {
-  generation++;
-  const hadActive = Boolean(active);
-  if (active) {
-    active.script?.remove();
-    active.container?.remove();
-    active = null;
-  }
+  if (active) clearWidget(active);
+  active = null;
   setBacklink("");
-  if (hadActive && hasGiscusParam(location.search)) stripGiscusParam();
 }
 
 export function updateCommentsTheme(theme) {
-  const iframe = active?.container?.querySelector("iframe.giscus-frame");
-  iframe?.contentWindow?.postMessage(
+  if (!active?.iframeReady) return;
+  active.iframe?.contentWindow?.postMessage(
     { giscus: { setConfig: { theme: giscusTheme(theme) } } },
     giscusOrigin,
   );
 }
 
-// Updates the issue link and return hash when moving between steps of the same project,
-// without closing or reloading the project's comments.
+// Updates the issue link (and pending container id) when moving between steps of the same project.
 export function updateFeedbackTarget({ hash }) {
   if (!active) return;
-  const clean = String(hash).replace(/^#/, "");
-  active.hash = clean;
-  active.fixLink.href = issueUrl({ title: active.title, hash: clean });
-  if (active.container) active.container.id = clean;
+  active.hash = hash;
+  active.fixLink.href = issueUrl({ title: active.title, hash });
+  if (active.container && !active.loaded) active.container.id = hash;
 }
 
-export function mountFeedback(parent, { title, hash, term, backlink = topicUrl(siteUrl, hash) }) {
+function syncTheme(session) {
+  if (session !== active) return;
+  const theme = giscusTheme(pageTheme());
+  if (theme !== session.initialTheme) updateCommentsTheme(theme);
+}
+
+function listenForWidget() {
+  if (listening) return;
+  listening = true;
+  window.addEventListener("message", event => {
+    if (event.origin !== giscusOrigin) return;
+    if (!active?.iframe || event.source !== active.iframe.contentWindow) return;
+    active.iframeReady = true;
+    if (active.syncedOnMessage) return;
+    active.syncedOnMessage = true;
+    syncTheme(active);
+  });
+}
+
+export function mountFeedback(
+  parent,
+  { title, hash, term, backlink = topicUrl(siteUrl, hash), autoOpen = false },
+) {
   clearFeedback();
-  const cleanHash = String(hash).replace(/^#/, "");
   setBacklink(backlink);
 
   const enabled = commentsEnabled();
   const root = document.createElement("div");
   root.className = "topic-feedback";
-
-  const bar = document.createElement("div");
-  bar.className = "topic-feedback-bar";
-
-  let commentsBox = null;
-  let button = null;
-  if (enabled) {
-    commentsBox = document.createElement("div");
-    commentsBox.className = "topic-feedback-comments";
-
-    button = document.createElement("button");
-    button.type = "button";
-    button.className = "topic-feedback-open";
-    button.textContent = "Like or comment";
-
-    const note = document.createElement("span");
-    note.className = "topic-feedback-note";
-    note.textContent = "Uses GitHub (account needed)";
-
-    commentsBox.append(button, note);
-    bar.append(commentsBox);
-  }
-
-  const fixLink = document.createElement("a");
-  fixLink.className = "topic-feedback-fix";
-  fixLink.href = issueUrl({ title, hash: cleanHash });
-  fixLink.target = "_blank";
-  fixLink.rel = "noopener";
-  fixLink.append("Suggest a fix");
-  fixLink.insertAdjacentHTML("beforeend", externalIcon(11));
-  bar.append(fixLink);
-
-  root.append(bar);
-
-  let status = null;
-  let thread = null;
-  if (enabled) {
-    status = document.createElement("p");
-    status.className = "topic-feedback-status";
-    status.setAttribute("role", "status");
-    status.setAttribute("aria-live", "polite");
-
-    thread = document.createElement("section");
-    thread.className = "topic-feedback-thread";
-    thread.tabIndex = -1;
-    thread.setAttribute("aria-label", "Comments");
-    thread.hidden = true;
-
-    root.append(status, thread);
-  }
-
+  root.innerHTML = `
+    <div class="topic-feedback-bar">
+      ${
+        enabled
+          ? `<div class="topic-feedback-comments">
+              <button type="button" class="topic-feedback-open">Like or comment</button>
+              <span class="topic-feedback-note">Uses GitHub (account needed)</span>
+            </div>`
+          : ""
+      }
+      <a class="topic-feedback-fix" target="_blank" rel="noopener">Suggest a fix${externalIcon(11)}</a>
+    </div>
+    ${
+      enabled
+        ? `<p class="topic-feedback-status" role="status" aria-live="polite"></p>
+           <section class="topic-feedback-thread" tabindex="-1" aria-label="Comments" hidden></section>`
+        : ""
+    }`;
+  const fixLink = root.querySelector(".topic-feedback-fix");
+  fixLink.href = issueUrl({ title, hash });
   parent.append(root);
 
   const session = {
-    root,
     fixLink,
-    commentsBox,
-    button,
-    status,
-    thread,
-    container: null,
-    script: null,
-    iframe: null,
-    loaded: false,
+    commentsBox: root.querySelector(".topic-feedback-comments"),
+    button: root.querySelector(".topic-feedback-open"),
+    status: root.querySelector(".topic-feedback-status"),
+    thread: root.querySelector(".topic-feedback-thread"),
+    loadedHash: hash,
     title,
     term,
-    hash: cleanHash,
+    hash,
   };
   active = session;
 
   if (enabled) {
-    button.addEventListener("click", () => loadComments(session, { moveFocus: true }));
-    if (hasGiscusParam(location.search)) loadComments(session, { fromSignIn: true });
-  } else if (hasGiscusParam(location.search)) {
-    stripGiscusParam();
+    session.button.addEventListener("click", () => loadComments(session, { moveFocus: true }));
+    if (autoOpen) loadComments(session);
   }
 }
 
-function loadComments(session, { fromSignIn = false, moveFocus = false } = {}) {
+function loadComments(session, { moveFocus = false } = {}) {
   if (session !== active) return;
-  const loadId = ++generation;
-  const hadParam = fromSignIn || hasGiscusParam(location.search);
-  const savedState = history.state;
-  const startHash = session.hash;
-  const initialLocationHash = location.hash;
-  const returnHash = () =>
-    session.hash !== startHash ? `#${session.hash}` : initialLocationHash || `#${session.hash}`;
-
-  session.loaded = false;
-  session.iframe = null;
-  session.script?.remove();
-  session.container?.remove();
+  listenForWidget();
+  clearWidget(session);
 
   session.button.disabled = true;
   session.button.textContent = "Loading comments...";
@@ -224,17 +216,12 @@ function loadComments(session, { fromSignIn = false, moveFocus = false } = {}) {
   script.src = giscusScriptUrl;
   script.async = true;
   script.crossOrigin = "anonymous";
-  const initialTheme = currentTheme();
-  for (const [key, value] of Object.entries(
-    giscusDataset({ term: session.term, theme: initialTheme }),
-  )) {
-    script.dataset[key] = value;
-  }
+  session.initialTheme = giscusTheme(pageTheme());
+  Object.assign(script.dataset, giscusDataset({ term: session.term, theme: session.initialTheme }));
   session.script = script;
 
   script.addEventListener("load", () => {
-    if (loadId !== generation || session !== active) {
-      // Undo anything a stale script from an earlier topic wrote into the current container.
+    if (session !== active || script !== session.script) {
       if (active?.container) {
         const frame = active.container.querySelector("iframe");
         if (!active.loaded) active.container.replaceChildren();
@@ -245,49 +232,36 @@ function loadComments(session, { fromSignIn = false, moveFocus = false } = {}) {
       return;
     }
 
-    if (hadParam) restoreAddress(returnHash(), savedState);
-
+    session.loadedHash = container.id;
+    container.removeAttribute("id");
     const iframe = container.querySelector("iframe");
-    if (!iframe) {
-      showError(session, { moveFocus });
-      return;
-    }
+    if (!iframe) return showError(session, { moveFocus });
 
+    const focus = moveFocus && shouldMoveFocus(session.button);
     session.loaded = true;
     session.iframe = iframe;
     session.commentsBox.hidden = true;
     session.status.className = "topic-feedback-status sr";
     session.status.textContent = "Comments loaded.";
 
-    iframe.addEventListener(
-      "load",
-      () => {
-        if (session === active && currentTheme() !== initialTheme) {
-          updateCommentsTheme(currentTheme());
-        }
-      },
-      { once: true },
-    );
-
-    if (moveFocus) session.thread.focus({ preventScroll: true });
+    iframe.addEventListener("load", () => {
+      session.iframeReady = true;
+      session.syncedOnMessage = false;
+      syncTheme(session);
+    });
+    if (focus) session.thread.focus({ preventScroll: true });
   });
 
   script.addEventListener("error", () => {
-    if (loadId !== generation || session !== active) return;
-    if (hadParam) restoreAddress(returnHash(), savedState);
-    showError(session, { moveFocus });
+    if (session === active && script === session.script) showError(session, { moveFocus });
   });
 
   session.thread.append(script);
 }
 
 function showError(session, { moveFocus = false } = {}) {
-  session.loaded = false;
-  session.iframe = null;
-  session.script?.remove();
-  session.container?.remove();
-  session.script = null;
-  session.container = null;
+  const focus = moveFocus && shouldMoveFocus(session.button);
+  clearWidget(session);
   session.thread.hidden = true;
   session.thread.replaceChildren();
   session.commentsBox.hidden = false;
@@ -295,5 +269,5 @@ function showError(session, { moveFocus = false } = {}) {
   session.button.textContent = "Try again";
   session.status.className = "topic-feedback-status topic-feedback-error";
   session.status.textContent = "Could not load comments. Check your connection and try again.";
-  if (moveFocus) session.button.focus({ preventScroll: true });
+  if (focus) session.button.focus({ preventScroll: true });
 }
