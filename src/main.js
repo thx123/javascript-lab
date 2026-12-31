@@ -32,7 +32,7 @@ function showCurrentSection() {
   for (const [view, section] of Object.entries(sections)) {
     $(section).hidden = !!query || view !== state.view;
   }
-  $$("[data-view]").forEach(tab =>
+  $$(".tabs [data-view]").forEach(tab =>
     tab.setAttribute("aria-pressed", !query && tab.dataset.view === state.view),
   );
   if (query) return renderSearch(query);
@@ -57,9 +57,9 @@ function showStep(step) {
 
 // Opens the TypeScript exercise in a lab step.
 function showExercise(step) {
+  state.exerciseOpen = true;
   showStep(step);
   const exercise = $("#workshop .typescript");
-  exercise.open = true;
   exercise.scrollIntoView({ block: "start" });
   focusQuietly(exercise.querySelector("summary"));
 }

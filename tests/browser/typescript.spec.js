@@ -26,8 +26,11 @@ for (const width of [1280, 390]) {
     await page.setViewportSize({ width, height: 800 });
     await page.goto("./#first-steps");
     const pointer = page.locator(".next-typescript");
-    await expect(pointer).toContainText("TypeScript notices which kind of value");
-    await pointer.getByRole("button", { name: "See all 9" }).click();
+    await expect(pointer).toContainText("TypeScript remembers what kind of value");
+    const seeAll = pointer.getByRole("button", { name: "See all 9" });
+    // Only the tabs say which view is on.
+    await expect(seeAll).not.toHaveAttribute("aria-pressed");
+    await seeAll.click();
     await expect(page.getByRole("heading", { name: "Next: TypeScript" })).toBeInViewport();
     await expect(tab(page)).toBeFocused();
     await page.goBack();
@@ -48,8 +51,26 @@ test("the promises stop opens the exercise in step 5, which leads back", async (
   const summary = page.locator("#workshop .typescript > summary");
   await expect(summary).toBeFocused();
   await expect(summary).toBeInViewport();
-  await page.getByRole("button", { name: "See what else TypeScript adds" }).click();
+  const seeMore = page.getByRole("button", { name: "See what else TypeScript adds" });
+  await seeMore.click();
   await expect(page).toHaveURL(/#typescript$/);
+  await page.goBack();
+  await expect(seeMore).toBeVisible();
+});
+
+test("Back from TypeScript keeps the map's way back to its project", async ({ page }) => {
+  await page.goto("./#path/3/1");
+  await page.getByRole("button", { name: "Show on map" }).click();
+  await page.getByRole("button", { name: "See all 9" }).click();
+  // Opening another project in between must not change where the map leads.
+  await page.getByRole("button", { name: "Project paths" }).click();
+  await page.getByRole("button", { name: "Fetch data" }).click();
+  await expect(page).toHaveURL(/#path\/1\/1$/);
+  await page.goBack();
+  await expect(page).toHaveURL(/#typescript$/);
+  await page.goBack();
+  await page.getByRole("button", { name: "Back to Save a draft, step 1" }).click();
+  await expect(page).toHaveURL(/#path\/3\/1$/);
 });
 
 test("the last project and search lead to TypeScript", async ({ page }) => {
@@ -61,6 +82,7 @@ test("the last project and search lead to TypeScript", async ({ page }) => {
   await next.click();
   await expect(page).toHaveURL(/#typescript$/);
   await page.getByRole("searchbox").fill("typescript");
+  await expect(page.locator("#matches h2")).toHaveText("1 result");
   await next.click();
   await expect(stops(page).first()).toBeVisible();
   await expect(page.getByRole("searchbox")).toHaveValue("");

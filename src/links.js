@@ -32,6 +32,10 @@ export function readLink() {
     selectTopic(topicIndex(name));
     state.view = "map";
   }
+  // The project step that opened the map, saved by updateLink().
+  const from = state.view === "map" ? history.state : null;
+  state.mapFromProject = !!from;
+  if (from) Object.assign(state, from);
   linkedView = state.view;
 }
 
@@ -49,9 +53,11 @@ export function updateLink() {
     typescript: () => "typescript",
   };
   const link = `#${links[state.view]()}`;
+  const { view, mapFromProject, project, projectStep } = state;
+  const from = view === "map" && mapFromProject ? { project, projectStep } : null;
   try {
-    if (state.view === linkedView) history.replaceState(null, "", link);
-    else history.pushState(null, "", link);
+    if (view === linkedView) history.replaceState(from, "", link);
+    else history.pushState(from, "", link);
   } catch {}
   linkedView = state.view;
 }

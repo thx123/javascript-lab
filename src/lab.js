@@ -27,6 +27,10 @@ export function renderLab() {
       <span>Read together</span>
       ${step.readTogether.map(({ slug, label }) => `<span data-part="${partOfLesson(slug)}">${lessonLink(slug, label, 12)}</span>`).join("")}
     </div>`;
+  // Remembered so that it's still open after a visit to the TypeScript page.
+  $("#workshop .typescript")?.addEventListener("toggle", event => {
+    state.exerciseOpen = event.currentTarget.open;
+  });
   startExample();
   announce(`Step ${state.step + 1}. ${step.title}`);
 }

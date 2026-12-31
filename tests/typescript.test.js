@@ -14,11 +14,11 @@ import { typescriptStops } from "../content/typescript.js";
 const compiler = fileURLToPath(new URL("../node_modules/typescript/bin/tsc", import.meta.url));
 
 // Compiles each example as its own file. Returns { name, line, message } for each error.
-function findErrors(examples) {
+// imported holds the other files that the examples use.
+function findErrors(examples, imported = []) {
   const folder = mkdtempSync(join(tmpdir(), "lab-typescript-"));
   try {
-    // The file that the modules example imports.
-    writeFileSync(join(folder, "user.ts"), "export type User = { name: string };\n");
+    for (const { name, code } of imported) writeFileSync(join(folder, name), code);
     for (const [name, code] of Object.entries(examples)) {
       // Without the export, names in different files would clash.
       writeFileSync(join(folder, `${name}.ts`), `${code}\nexport {};\n`);
@@ -47,7 +47,8 @@ test("TypeScript rejects exactly the lines marked as errors", () => {
       .split("\n")
       .flatMap((line, index) => (line.includes("// Error") ? [`${topic}:${index + 1}`] : [])),
   );
-  const found = findErrors(examples).map(({ name, line }) => `${name}:${line}`);
+  const imported = typescriptStops.flatMap(({ file }) => file ?? []);
+  const found = findErrors(examples, imported).map(({ name, line }) => `${name}:${line}`);
   assert.deepEqual(found.toSorted(), marked.toSorted());
 });
 

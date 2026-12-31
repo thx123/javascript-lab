@@ -7,16 +7,17 @@ export const searchBox = $("#q");
 
 export function renderSearch(query) {
   const results = findEntries(query);
-  const total = count(results.length, "result");
+  const typescript = suggestedTypescript(query);
+  const total = count(results.length + (typescript ? 1 : 0), "result");
   $("#matches").innerHTML = `
     <div class="project-head">
       <h2>${total}</h2>
       <button class="reset" data-clear>Clear search ${cross}</button>
     </div>
     ${suggestedStep(query)}
-    ${suggestedTypescript(query)}
+    ${typescript}
     ${
-      results.length
+      results.length || typescript
         ? results.map(resultRow).join("")
         : '<p class="goal">Try a broader term, like “events”, “array” or “fetch”.</p>'
     }`;

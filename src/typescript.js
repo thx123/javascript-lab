@@ -3,6 +3,7 @@ import { typescriptStops } from "../content/typescript.js";
 import { topicButton, topicIndex } from "./catalog.js";
 import { $, announce, escapeHtml, highlight } from "./dom.js";
 import { arrowRight, externalIcon } from "./icons.js";
+import { state } from "./state.js";
 
 const link = (url, label) =>
   `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}${externalIcon(12)}</a>`;
@@ -20,17 +21,18 @@ export function renderTypescript() {
   $("#next").innerHTML = `
     <h2>Next: TypeScript</h2>
     <p class="goal">TypeScript is JavaScript with types added. It looks for mistakes before your code runs. Then the types disappear, and the browser runs plain JavaScript.</p>
-    <p class="goal">Come here once JavaScript feels familiar. Each stop starts from something you already know. For a quick tour first, read ${handbookLink({ path: "typescript-in-5-minutes.html", label: "TypeScript for JavaScript programmers" })}</p>
+    <p class="goal">Come here once JavaScript feels familiar. Each stop starts from something you already know. For a quick tour first, read ${handbookLink({ path: "typescript-in-5-minutes.html", label: "TypeScript for JavaScript programmers" })}.</p>
     <ol class="stops">${typescriptStops.map(stopRow).join("")}</ol>
     <p class="goal">Ready to use it on your own code? Put <code>// @ts-check</code> at the top of a JavaScript file, and editors like VS Code will check it as you type. ${handbookLink({ path: "intro-to-js-ts.html#ts-check", label: "How @ts-check works" })}</p>`;
   announce(`Next: TypeScript, ${typescriptStops.length} stops`);
 }
 
-function stopRow({ topic, title, known, adds, code, read, step }, index) {
+function stopRow({ topic, title, known, adds, file, code, read, step }, index) {
+  const shown = file ? `// ${file.name}\n${file.code}\n\n// app.ts\n${code}` : code;
   // The Playground has one file, so it can't open an example that imports another.
-  const playground = code.includes("import ") ? "" : playgroundLink(code, "Try it");
+  const playground = file ? "" : playgroundLink(code, "Try it");
   const exercise = step
-    ? `<button class="morelink" data-exercise="${step - 1}">Exercise in step ${step} ${arrowRight}</button>`
+    ? `<button class="morelink" data-part="0" data-exercise="${step - 1}">Exercise in step ${step} ${arrowRight}</button>`
     : "";
   return `
     <li>
@@ -42,7 +44,7 @@ function stopRow({ topic, title, known, adds, code, read, step }, index) {
         <p>${topicButton(topicIndex(topic))}</p>
       </div>
       <div>
-        <pre>${markErrors(highlight(code))}</pre>
+        <pre>${markErrors(highlight(shown))}</pre>
         <div class="stop-links">${handbookLink(read)}${playground}${exercise}</div>
       </div>
     </li>`;
@@ -65,7 +67,7 @@ export function nextInTypescript(topicSlug) {
 export function typescriptExercise(exercise) {
   const { title, intro, code, note, question, mistake, answer, tryNext, handbook } = exercise;
   return `
-    <details class="quiz typescript">
+    <details class="quiz typescript" ${state.exerciseOpen ? "open" : ""}>
       <summary>${title}</summary>
       <p>${intro}</p>
       <pre>${highlight(code)}</pre>
