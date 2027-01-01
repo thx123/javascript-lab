@@ -2,6 +2,7 @@
 import { typescriptStops } from "../content/typescript.js";
 import { topicButton, topicIndex } from "./catalog.js";
 import { $, announce, escapeHtml, highlight } from "./dom.js";
+import { mountFeedback } from "./feedback.js";
 import { arrowRight, externalIcon } from "./icons.js";
 import { state } from "./state.js";
 
@@ -17,13 +18,19 @@ const playgroundLink = (code, label) =>
     label,
   );
 
-export function renderTypescript() {
+export function renderTypescript(openComments = false) {
   $("#next").innerHTML = `
     <h2>Next: TypeScript</h2>
     <p class="goal">TypeScript is JavaScript with types added. It looks for mistakes before your code runs. Then the types disappear, and the browser runs plain JavaScript.</p>
     <p class="goal">Come here once JavaScript feels familiar. Each stop starts from something you already know. For a quick tour first, read ${handbookLink({ path: "typescript-in-5-minutes.html", label: "TypeScript for JavaScript programmers" })}.</p>
     <ol class="stops">${typescriptStops.map(stopRow).join("")}</ol>
     <p class="goal">Ready to use it on your own code? Put <code>// @ts-check</code> at the top of a JavaScript file, and editors like VS Code will check it as you type. ${handbookLink({ path: "intro-to-js-ts.html#ts-check", label: "How @ts-check works" })}</p>`;
+  mountFeedback($("#next"), {
+    title: "TypeScript",
+    hash: "typescript",
+    term: "typescript",
+    autoOpen: openComments,
+  });
   announce(`Next: TypeScript, ${typescriptStops.length} stops`);
 }
 

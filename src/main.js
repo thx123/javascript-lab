@@ -1,6 +1,7 @@
 // Starts the page, and turns clicks and keys into changes of view.
 import { steps } from "../content/steps/index.js";
 import { $, $$, focusQuietly, scrollIntoViewIfNeeded } from "./dom.js";
+import { consumeSignIn, updateCommentsTheme } from "./feedback.js";
 import { startGuide } from "./guide.js";
 import { renderLab, restartExample } from "./lab.js";
 import { readLink, selectTopic, updateLink } from "./links.js";
@@ -14,11 +15,11 @@ import { renderTypescript } from "./typescript.js";
 
 const sections = { lab: "#lab", projects: "#paths", map: "#explore", typescript: "#next" };
 
-function render() {
-  if (state.view === "lab") renderLab();
-  if (state.view === "projects") renderProject();
-  if (state.view === "map") renderTopicDetails();
-  if (state.view === "typescript") renderTypescript();
+function render(openComments = false) {
+  if (state.view === "lab") renderLab(openComments);
+  if (state.view === "projects") renderProject(openComments);
+  if (state.view === "map") renderTopicDetails(openComments);
+  if (state.view === "typescript") renderTypescript(openComments);
   showCurrentSection();
   // The map's lines need its size, so it must be visible first.
   if (state.view === "map") renderMap();
@@ -172,12 +173,15 @@ window.addEventListener("hashchange", () => {
   render();
 });
 
-startTheme();
+startTheme(updateCommentsTheme);
 startGuide();
 buildMap();
+const openComments = consumeSignIn();
 readLink();
 updateLink(); // So that Back also works when the page was opened without a link.
-render();
+render(openComments);
+// The comments are far down the page, and not every browser scrolls to them.
+if (openComments) $(".topic-feedback")?.scrollIntoView();
 
 // The lines depend on where the topics are, so redraw them when that changes.
 new ResizeObserver(redrawMapLines).observe($("#rails"));

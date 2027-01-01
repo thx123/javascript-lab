@@ -12,11 +12,12 @@ import {
   topicIndex,
 } from "./catalog.js";
 import { $, announce, count, escapeHtml } from "./dom.js";
+import { mountFeedback } from "./feedback.js";
 import { arrowLeft, arrowRight, arrowUp, book, chevronDown, externalIcon } from "./icons.js";
 import { state } from "./state.js";
 import { nextInTypescript } from "./typescript.js";
 
-export function renderTopicDetails() {
+export function renderTopicDetails(openComments = false) {
   const topic = topics[state.topic];
   const { slug, title, lessons } = lessonsByTopic[state.topic];
   const heading = topic.heading ?? title;
@@ -46,6 +47,12 @@ export function renderTopicDetails() {
     </div>
     <ol class="lessons">${lessons.map(lessonRow).join("")}</ol>
     ${nextInTypescript(slug)}`;
+  mountFeedback($("#detail"), {
+    title: topic.label,
+    hash: slug,
+    term: `topic/${slug}`,
+    autoOpen: openComments,
+  });
   announce(`${heading}, ${lessonCount}, ${exerciseCount}`);
 }
 

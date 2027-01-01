@@ -1,4 +1,5 @@
 export default {
+  id: "async-generators",
   javascript: "Async generators",
   browser: "Streaming text",
   title: "How can a result arrive piece by piece?",

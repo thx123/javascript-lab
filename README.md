@@ -7,7 +7,7 @@
 - **Topic map:** see which JavaScript and browser topics build on each other.
 - **[TypeScript](https://thx123.github.io/javascript-lab/#typescript):** once JavaScript feels familiar, see what types add to nine of those topics.
 
-The code is plain HTML, CSS and JavaScript modules, with no build step. Start with [`src/main.js`](src/main.js), or see one step of the lab in [`content/steps/`](content/steps/).
+The code is plain HTML, CSS and JavaScript modules, with no build step. Start with [`src/main.js`](src/main.js), or see one step of the lab in [`content/steps/`](content/steps/). Optional topic comments use [giscus](https://giscus.app/) (GitHub Discussions), which loads only after you click "Like or comment" or return from its sign in; settings live in [`src/feedback-config.js`](src/feedback-config.js) (empty `categoryId` to switch comments off).
 
 ## Work on it
 

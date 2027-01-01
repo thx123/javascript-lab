@@ -1,6 +1,7 @@
 // The steps of "Learn together", in order. To add one, copy a step file and list it here.
 //
 // Each step's run() is both the code that runs and the code shown on the page.
+//   id          Stable identifier for comments (never rename once published).
 //   trace(n)    Moves the diagram to item n of the step's trace. These lines are not shown.
 //   runButton   A "Run code" button starts run(). Otherwise run() sets up the Greet button.
 //   foldSetup   Folds the first block of run(), up to a blank line. It must find the elements.

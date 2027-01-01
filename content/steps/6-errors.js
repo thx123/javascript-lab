@@ -1,4 +1,5 @@
 export default {
+  id: "errors",
   javascript: "Errors",
   browser: "Recovery",
   title: "What happens when the result never arrives?",
