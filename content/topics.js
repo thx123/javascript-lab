@@ -408,7 +408,7 @@ export const topics = [
     part: "more",
     parent: "events",
     summary:
-      "* [Transitions|css-animations] :: start when an event handler changes a [CSS class|styles-and-classes]\n* [Frames|js-animation] :: are calculated by JavaScript, one at a time, with `requestAnimationFrame`",
+      "* [CSS transitions|css-animations] :: animate a change for you, for example when an event handler switches a [CSS class|styles-and-classes]\n* [JavaScript|js-animation] :: calculates each frame itself, with `requestAnimationFrame`",
     related: ["event-details", "ui-misc"],
     studyTogether: {
       lessons: [

@@ -1,4 +1,4 @@
-// The small boxes that [[phrase | detail]] makes, and that inline() in dom.js writes.
+// The small boxes that [[phrase | detail]] makes, and that inline() in text.js writes.
 
 // Opens and closes the tips: on hover with a mouse, on click or tap, and with the keyboard. A tip
 // that was clicked or focused stays open until Escape, another click, or a move elsewhere.
@@ -53,6 +53,7 @@ export function startTips() {
   document.addEventListener("pointerover", event => {
     const tip = tipOf(event.target);
     if (event.pointerType !== "mouse" || !tip || tip.contains(event.relatedTarget)) return;
+    if (open && !open.isConnected) close();
     // Scrolling can also bring a phrase under the mouse. That must not replace a tip that stays.
     if ((pinned && tip !== open) || document.querySelector(":popover-open")) return;
     show(tip, false);
@@ -85,4 +86,5 @@ export function startTips() {
   });
   window.addEventListener("scroll", place, { capture: true, passive: true });
   window.addEventListener("resize", place);
+  window.addEventListener("hashchange", close);
 }

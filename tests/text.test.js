@@ -5,6 +5,7 @@ import { projects } from "../content/projects.js";
 import { steps } from "../content/steps/index.js";
 import { topics } from "../content/topics.js";
 import { typescriptStops } from "../content/typescript.js";
+import { withLinks } from "../src/catalog.js";
 import { inline, paragraphs, plain } from "../src/text.js";
 
 test("text is escaped, and code keeps its marks", () => {
@@ -40,8 +41,8 @@ test("plain text drops the marks and keeps the words", () => {
   assert.equal(plain("* `a` :: a **list**, [[not `b` | c]]"), "a: a list, not b (c)");
 });
 
-// Every text that can use marks. Tips are buttons, so they work in body text only, and not in
-// another button, a summary or a label.
+// Body text. Tips are buttons, so they can't be in another button, a link, a summary or a label.
+const summaries = topics.map(({ summary }) => summary);
 const body = [
   ...steps.flatMap(({ intro, tip, note, quiz, helper, typescript }) => [
     intro,
@@ -55,7 +56,7 @@ const body = [
     typescript?.answer,
     typescript?.tryNext,
   ]),
-  ...topics.flatMap(({ summary, studyTogether }) => [summary, studyTogether.task]),
+  ...topics.map(({ studyTogether }) => studyTogether.task),
   ...projects.flatMap(({ goal, fromLab }) => [goal, fromLab]),
   ...typescriptStops.flatMap(({ known, adds }) => [known, adds]),
 ].filter(Boolean);
@@ -78,25 +79,41 @@ const unmarked = [
     ...trace,
     ...readTogether.map(({ label }) => label),
   ]),
-  ...topics.flatMap(({ label, studyTogether }) => [
+  ...topics.flatMap(({ label, heading = "", studyTogether }) => [
     label,
+    heading,
     ...studyTogether.lessons.map(lesson => lesson.label),
   ]),
   ...projects.flatMap(({ name, title, steps }) => [name, title, ...steps.map(step => step.title)]),
   ...typescriptStops.flatMap(({ title, read }) => [title, read.label]),
 ];
 
+const emptyPart = /<(code|li|button)\b[^>]*>\s*<\/\1>|(?:"pair-key"|"pair-val"|hidden)>\s*<\/span>/;
+
+function assertComplete(html) {
+  assert.doesNotMatch(html, emptyPart);
+  // What is left of a broken mark, or of HTML, which the page would show as text.
+  const words = html.replace(/<code>.*?<\/code>/gs, "code").replace(/<[^>]*>/g, "\n");
+  assert.doesNotMatch(words, /[[\]`]|\*\*|^\* | :: |&#60;|&#38;#?\w+;/m, html);
+}
+
 test("marks are complete, and tips stay in the body text", () => {
-  for (const text of [...body, ...withoutTips]) {
-    assert.equal(text.split("`").length % 2, 1, `unmatched code mark: ${text}`);
-    const words = paragraphs(text.replace(/\[([^\]|]+)\|([a-z-]+)\]/g, "$1"))
-      .replace(/<code>.*?<\/code>/g, "code")
-      .replace(/<[^>]*>/g, "\n");
-    // What is left of a broken mark, or of an HTML tag, which the page would show as text.
-    assert.doesNotMatch(words, /[[\]]|\*\*|^\* | :: |&#60;|&[a-z]+;/m, text);
+  for (const text of [...body, ...withoutTips]) assertComplete(paragraphs(text));
+  for (const text of summaries) {
+    const html = withLinks(paragraphs(text));
+    assertComplete(html);
+    assert.doesNotMatch(html, /<a [^>]*>(?:(?!<\/a>).)*<\/?button/s);
   }
   for (const text of withoutTips) assert.ok(!paragraphs(text).includes("tip-btn"), text);
   for (const text of unmarked) assert.doesNotMatch(text, /[`[\]<>]|\*\*| :: /);
+});
+
+test("lesson links keep their label, and code keeps its brackets", () => {
+  const link = (slug, html) =>
+    `<a href="https://javascript.info/${slug}" target="_blank" rel="noopener noreferrer">${html}</a>`;
+  assert.equal(withLinks(inline("[A & B|array]")), link("array", "A &#38; B"));
+  assert.equal(withLinks(inline("[`fetch()`|fetch]")), link("fetch", "<code>fetch()</code>"));
+  assert.equal(withLinks(inline("`[a|b]`")), "<code>[a|b]</code>");
 });
 
 test("both sides of a comparison do the same", async () => {
@@ -104,14 +121,15 @@ test("both sides of a comparison do the same", async () => {
   const compared = steps.filter(({ compare }) => compare);
   assert.ok(compared.length);
   for (const { title, compare } of compared) {
-    const results = [];
-    for (const { code } of compare) {
-      const message = { textContent: "Ready" };
-      const getGreeting = async () => "Hello!";
-      await new AsyncFunction("message", "getGreeting", code)(message, getGreeting);
-      await new Promise(resolve => setTimeout(resolve));
-      results.push(message.textContent);
+    assert.equal(compare.length, 2, title);
+    for (const { label, code } of compare) {
+      for (const greeting of ["Hello!", "Goodbye!"]) {
+        const message = { textContent: "Ready" };
+        const getGreeting = async () => greeting;
+        await new AsyncFunction("message", "getGreeting", code)(message, getGreeting);
+        await new Promise(resolve => setTimeout(resolve));
+        assert.equal(message.textContent, greeting, `${title} ${label}`);
+      }
     }
-    assert.deepEqual(results, ["Hello!", "Hello!"], title);
   }
 });

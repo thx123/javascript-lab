@@ -4,7 +4,7 @@ export default {
   browser: "Timers",
   title: "What runs now, and what runs later?",
   intro:
-    "There are two callbacks now.\n\n* **Now** :: a click runs `start`, which changes the paragraph and sets a timer\n* **Meanwhile** :: the browser can handle other clicks\n* **Later** :: after [[at least two seconds | If the browser is busy when the time is up, `greet` waits for its turn.]], the browser calls `greet`",
+    "There are two callbacks now. A click runs `start`, which changes the paragraph and sets a timer. After [[at least two seconds | If the browser is busy when the time is up, `greet` waits for its turn.]], the browser calls `greet`. It can handle other clicks in the meantime.",
   tip: "Click Greet, then the counter while the message says “Waiting…”. It still counts, because the browser is free until the timer ends.",
   readTogether: [
     { slug: "callbacks", label: "Callbacks" },

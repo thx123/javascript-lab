@@ -48,6 +48,21 @@ test("a tip that was clicked stays while the page scrolls, until its phrase is g
   await expect(tooltip(page)).toHaveCount(0);
 });
 
+test("a tip left open doesn't stop the next ones after Back", async ({ page }) => {
+  await openStep(page, 3);
+  await page.getByRole("button", { name: "Next step" }).click();
+  await page.getByRole("button", { name: "Topic map" }).click();
+  await page.goto("./#pair/3");
+  await phrase(page).click();
+  await expect(tooltip(page)).toBeVisible();
+  await page.goBack();
+  await expect(tooltip(page)).toHaveCount(0);
+  await page.goForward();
+  await page.mouse.move(0, 0);
+  await phrase(page).hover();
+  await expect(tooltip(page)).toBeVisible();
+});
+
 test("a tip opens when the keyboard reaches its phrase", async ({ page, browserName }) => {
   test.skip(browserName === "webkit", "Safari doesn't Tab to buttons by default.");
   await openStep(page, 3);

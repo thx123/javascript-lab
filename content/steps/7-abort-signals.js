@@ -15,7 +15,7 @@ export default {
   quiz: {
     question: "Why make a new controller for every click?",
     answer:
-      "A signal can be aborted only once, and it stays aborted. If you reused it, the next greeting would start already cancelled. `fetch` accepts the same kind of signal, so this works for real requests too.",
+      "A signal can be aborted only once, and it stays aborted. If you reused it, Cancel would do nothing the next time, because the abort event doesn’t come twice. `fetch` accepts the same kind of signal, and refuses to start with an aborted one.",
   },
   trace: ["Listener ready", "New controller", "Waiting at await", "Done or cancelled"],
   helper: {

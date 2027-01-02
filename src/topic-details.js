@@ -10,6 +10,7 @@ import {
   partOfLesson,
   topicButton,
   topicIndex,
+  withLinks,
 } from "./catalog.js";
 import { $, announce, count, escapeHtml } from "./dom.js";
 import { mountFeedback } from "./feedback.js";
@@ -60,10 +61,6 @@ export function renderTopicDetails(openComments = false) {
 // The way back to a project is beside the tabs on wide screens, and otherwise in this panel.
 const backLabel = () =>
   `${arrowLeft} Back to ${escapeHtml(projects[state.project].name)}, step ${state.projectStep + 1}`;
-
-// Turns [label|slug] into a link.
-const withLinks = text =>
-  text.replace(/\[([^\]|]+)\|([a-z-]+)\]/g, (_, label, slug) => lessonLink(slug, label, 0));
 
 function studyPair({ lessons, task, step, project }) {
   const [first, second] = lessons.map(

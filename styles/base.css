@@ -211,6 +211,16 @@ button.jumpPair:hover {
   overflow-wrap: anywhere;
 }
 
+@media (max-width: 520px) {
+  .pairs {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+  }
+  .pairs li {
+    gap: 1px;
+  }
+}
+
 /* A phrase with more to say. src/tips.js opens its box and places it. */
 .tip {
   display: inline;
