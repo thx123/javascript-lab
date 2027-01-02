@@ -72,12 +72,13 @@ const withoutTips = [
 ].filter(Boolean);
 // Shown as they are.
 const unmarked = [
-  ...steps.flatMap(({ javascript, browser, title, trace, readTogether }) => [
+  ...steps.flatMap(({ javascript, browser, title, trace, readTogether, typescript }) => [
     javascript,
     browser,
     title,
     ...trace,
     ...readTogether.map(({ label }) => label),
+    typescript?.handbook.label ?? "",
   ]),
   ...topics.flatMap(({ label, heading = "", studyTogether }) => [
     label,
@@ -88,7 +89,8 @@ const unmarked = [
   ...typescriptStops.flatMap(({ title, read }) => [title, read.label]),
 ];
 
-const emptyPart = /<(code|li|button)\b[^>]*>\s*<\/\1>|(?:"pair-key"|"pair-val"|hidden)>\s*<\/span>/;
+const emptyPart =
+  /<(a|code|li|button)\b[^>]*>\s*<\/\1>|(?:"pair-key"|"pair-val"|hidden)>\s*<\/span>/;
 
 function assertComplete(html) {
   assert.doesNotMatch(html, emptyPart);
@@ -99,13 +101,9 @@ function assertComplete(html) {
 
 test("marks are complete, and tips stay in the body text", () => {
   for (const text of [...body, ...withoutTips]) assertComplete(paragraphs(text));
-  for (const text of summaries) {
-    const html = withLinks(paragraphs(text));
-    assertComplete(html);
-    assert.doesNotMatch(html, /<a [^>]*>(?:(?!<\/a>).)*<\/?button/s);
-  }
+  for (const text of summaries) assertComplete(withLinks(paragraphs(text)));
   for (const text of withoutTips) assert.ok(!paragraphs(text).includes("tip-btn"), text);
-  for (const text of unmarked) assert.doesNotMatch(text, /[`[\]<>]|\*\*| :: /);
+  for (const text of unmarked) assert.doesNotMatch(text, /[`[\]<>]|\*\*| :: |&#?\w+;/);
 });
 
 test("lesson links keep their label, and code keeps its brackets", () => {
@@ -113,6 +111,7 @@ test("lesson links keep their label, and code keeps its brackets", () => {
     `<a href="https://javascript.info/${slug}" target="_blank" rel="noopener noreferrer">${html}</a>`;
   assert.equal(withLinks(inline("[A & B|array]")), link("array", "A &#38; B"));
   assert.equal(withLinks(inline("[`fetch()`|fetch]")), link("fetch", "<code>fetch()</code>"));
+  assert.equal(withLinks(inline("[`a[0]`|array]")), link("array", "<code>a[0]</code>"));
   assert.equal(withLinks(inline("`[a|b]`")), "<code>[a|b]</code>");
 });
 

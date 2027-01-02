@@ -49,11 +49,13 @@ const linkTo = (slug, html) =>
 export const lessonLink = (slug, label, iconSize = 11) =>
   linkTo(slug, escapeHtml(label) + externalIcon(iconSize));
 
+// A label is words, code and bold. A tip is a button, so it can't be in a link.
+const linkOrCode =
+  /<code>[^<]*<\/code>|\[((?:<code>[^<]*<\/code>|<\/?strong>|[^[\]|<])+)\|([a-z-]+)\]/g;
+
 // Turns [label|slug] into a link, in HTML that paragraphs() made. Code keeps its brackets.
 export const withLinks = html =>
-  html.replace(/<code>.*?<\/code>|\[([^\]|]+)\|([a-z-]+)\]/gs, (found, label, slug) =>
-    slug ? linkTo(slug, label) : found,
-  );
+  html.replace(linkOrCode, (found, label, slug) => (slug ? linkTo(slug, label) : found));
 
 export const topicButton = (topic, className = "morelink", label = topics[topic].label) =>
   `<button class="${className}" data-go="${topic}" data-part="${partOf(topic)}">${escapeHtml(label)} ${arrowRight}</button>`;

@@ -175,7 +175,7 @@ export const topics = [
     part: "language",
     parent: "advanced-functions",
     summary:
-      "* A [promise|promise-basics] :: represents a result you’ll get later\n* [fetch()|fetch] :: returns one for the response\n* [await|async-await] :: waits for the result\n* [try…catch|try-catch] :: handles a rejection",
+      "* A [promise|promise-basics] :: represents a result you’ll get later\n* [fetch()|fetch] :: returns one for the response\n* [await|async-await] :: waits for the result\n* [try…catch|try-catch] :: catches a rejection when you `await` inside `try`",
     related: ["network", "ui-misc", "error-handling"],
     studyTogether: {
       lessons: [

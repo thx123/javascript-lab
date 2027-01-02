@@ -19,15 +19,10 @@ const playgroundLink = (code, label) =>
     label,
   );
 
-const whatItIs = `TypeScript is JavaScript with types added.
-
-* **Before your code runs** :: it looks for mistakes
-* **When it runs** :: the types are gone, and the browser runs plain JavaScript`;
-
 export function renderTypescript(openComments = false) {
   $("#next").innerHTML = `
     <h2>Next: TypeScript</h2>
-    <div class="goal">${paragraphs(whatItIs)}</div>
+    <p class="goal">TypeScript is JavaScript with types added. It looks for mistakes before your code runs. Then the types disappear, and the browser runs plain JavaScript.</p>
     <p class="goal">Come here once JavaScript feels familiar. Each stop starts from something you already know. For a quick tour first, read ${handbookLink({ path: "typescript-in-5-minutes.html", label: "TypeScript for JavaScript programmers" })}.</p>
     <ol class="stops">${typescriptStops.map(stopRow).join("")}</ol>
     <p class="goal">Ready to use it on your own code? Put <code>// @ts-check</code> at the top of a JavaScript file, and editors like VS Code will check it as you type. ${handbookLink({ path: "intro-to-js-ts.html#ts-check", label: "How @ts-check works" })}</p>`;

@@ -7,7 +7,7 @@ export const projects = [
     id: "fetch-data",
     name: "Fetch data",
     title: "Show a name from an API",
-    goal: "Reading an answer from a server takes two waits.\n\n* First `await` :: gives you the response\n* Second `await` :: reads the JSON\n\nThis example assumes `/api/me` returns a user with a name.",
+    goal: 'First, `await fetch("/api/me")` gives you the response. Then `await res.json()` reads its body as JSON. This example assumes `/api/me` returns a user with a name.',
     fromLab:
       "In Learn together, a timer stood in for the server. Here, `fetch` makes the request. `await` and `catch` work the same way.",
     code: `async function showName(output) {
