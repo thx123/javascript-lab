@@ -5,6 +5,7 @@ import { $, announce, escapeHtml, highlight } from "./dom.js";
 import { mountFeedback } from "./feedback.js";
 import { arrowRight, externalIcon } from "./icons.js";
 import { state } from "./state.js";
+import { inline, paragraphs } from "./text.js";
 
 const link = (url, label) =>
   `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}${externalIcon(12)}</a>`;
@@ -46,8 +47,7 @@ function stopRow({ topic, title, known, adds, file, code, read, step }, index) {
       <b>${index + 1}</b>
       <div>
         <h3>${escapeHtml(title)}</h3>
-        <p><strong>You know:</strong> ${escapeHtml(known)}</p>
-        <p><strong>New:</strong> ${escapeHtml(adds)}</p>
+        ${paragraphs(`* **You know** :: ${known}\n* **New** :: ${adds}`)}
         <p>${topicButton(topicIndex(topic))}</p>
       </div>
       <div>
@@ -66,7 +66,7 @@ export function nextInTypescript(topicSlug) {
   return `
     <div class="pairing next-typescript">
       <div class="pair-title"><span class="mono">Next in TypeScript</span><button data-view="typescript">See all ${typescriptStops.length} ${arrowRight}</button></div>
-      <p>${escapeHtml(stop.adds)}</p>
+      <p>${inline(stop.adds)}</p>
       <div class="pair-links">${handbookLink(stop.read)}</div>
     </div>`;
 }
@@ -75,17 +75,17 @@ export function typescriptExercise(exercise) {
   const { title, intro, code, note, question, mistake, answer, tryNext, handbook } = exercise;
   return `
     <details class="quiz typescript" ${state.exerciseOpen ? "open" : ""}>
-      <summary>${title}</summary>
-      <p>${intro}</p>
+      <summary>${inline(title)}</summary>
+      <p>${inline(intro)}</p>
       <pre>${highlight(code)}</pre>
-      <p>${note}</p>
-      <p>${question}</p>
+      <p>${inline(note)}</p>
+      <p>${inline(question)}</p>
       <p>${playgroundLink(code, "Try it in the TypeScript Playground")}</p>
       <details>
         <summary>Show answer</summary>
-        <p>${answer}</p>
+        <p>${inline(answer)}</p>
         <pre>${escapeHtml(mistake.error)}</pre>
-        <p>${tryNext}</p>
+        <p>${inline(tryNext)}</p>
       </details>
       <p>TypeScript Handbook: ${handbookLink(handbook)}</p>
       <button class="jumpPair" data-view="typescript">See what else TypeScript adds ${arrowRight}</button>

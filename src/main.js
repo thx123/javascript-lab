@@ -10,6 +10,7 @@ import { renderProject, renderProjectStep } from "./projects.js";
 import { renderSearch, searchBox } from "./search.js";
 import { state } from "./state.js";
 import { startTheme } from "./theme.js";
+import { startTips } from "./tips.js";
 import { renderTopicDetails, toggleExercises } from "./topic-details.js";
 import { renderTypescript } from "./typescript.js";
 
@@ -175,6 +176,7 @@ window.addEventListener("hashchange", () => {
 
 startTheme(updateCommentsTheme);
 startGuide();
+startTips();
 buildMap();
 const openComments = consumeSignIn();
 readLink();

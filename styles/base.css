@@ -159,3 +159,106 @@ button.jumpPair {
 button.jumpPair:hover {
   text-decoration: underline;
 }
+
+/* The texts in content/, as src/text.js writes them. */
+:is(p, summary, h2, .points, .pairs, .flow, .step, .compare-head) code {
+  font: 600 0.9em var(--mono);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+:is(p, .points, .pairs) strong {
+  font-weight: 625;
+}
+:is(.intro, .explain, .goal) :is(p, .points, .pairs) + :is(p, .points, .pairs) {
+  margin-top: 9px;
+}
+.points,
+.pairs {
+  display: grid;
+}
+.points {
+  gap: 5px;
+}
+.points li {
+  position: relative;
+  padding-left: 16px;
+}
+.points li::before {
+  content: "";
+  position: absolute;
+  top: calc(0.775em - 3px);
+  left: 2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tone, var(--lang));
+}
+.pairs {
+  grid-template-columns: fit-content(50%) minmax(0, 1fr);
+  gap: 6px 14px;
+}
+.pairs li {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: baseline;
+  padding-left: 10px;
+  border-left: 2px solid var(--tone, var(--lang));
+}
+.pair-key,
+.pair-val {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 520px) {
+  .pairs {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+  }
+  .pairs li {
+    gap: 1px;
+  }
+}
+
+/* A phrase with more to say. src/tips.js opens its box and places it. */
+.tip {
+  display: inline;
+}
+.tip-btn {
+  display: inline;
+  border-radius: 3px;
+  text-decoration: underline dotted var(--tone, var(--lang));
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  cursor: help;
+}
+.tip-btn:is(:hover, [aria-expanded="true"]) {
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+.tip-box {
+  position: fixed;
+  z-index: 5;
+  display: block;
+  width: max-content;
+  max-width: min(310px, calc(100% - 16px));
+  padding: 8px 11px;
+  border: 1px solid var(--rail);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.18);
+  font: 400 13.5px/1.45 var(--sans);
+  letter-spacing: normal;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: auto;
+}
+/* Covers the gap to the phrase, so that a slow mouse keeps the box open. */
+.tip-box::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -7px 0;
+}

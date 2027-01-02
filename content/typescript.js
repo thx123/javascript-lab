@@ -48,7 +48,7 @@ greet(42); // Error: 42 is not text`,
   {
     topic: "document",
     title: "Check that an element is there",
-    known: "querySelector() finds an element, or gives you null.",
+    known: "`querySelector()` finds an element, or gives you `null`.",
     adds: "An element might not be on the page, so TypeScript asks you to check before you use it.",
     code: `const box = document.querySelector("textarea");
 
@@ -63,7 +63,7 @@ if (box) box.value = "Hi";`,
     topic: "async",
     title: "Say what a promise will give you",
     known: "A promise stands for a result you’ll get later.",
-    adds: "Say what type a promise will give you, and TypeScript can catch a forgotten await.",
+    adds: "Say what type a promise will give you, and TypeScript can catch a forgotten `await`.",
     code: `async function getCount(): Promise<number> {
   return 3;
 }
@@ -83,7 +83,7 @@ show();`,
   {
     topic: "error-handling",
     title: "Check what you caught",
-    known: "catch gives you whatever was thrown, which is usually an Error.",
+    known: "`catch` gives you whatever was thrown, which is usually an `Error`.",
     adds: "A caught error could be anything, so TypeScript asks you to check it before you use it.",
     code: `try {
   JSON.parse("oops");
@@ -96,7 +96,7 @@ show();`,
   {
     topic: "classes",
     title: "List a class’s fields",
-    known: "In JavaScript, a constructor can put any property on this.",
+    known: "In JavaScript, a constructor can put any property on `this`.",
     adds: "List the fields a class has, and TypeScript points out any you misspell or forget to list.",
     code: `class Clock {
   seconds: number;
@@ -123,7 +123,7 @@ const user: User = { name: 42 }; // Error: name is text`,
     topic: "generators-iterators",
     title: "Say what each yield gives you",
     known: "A generator hands out one value at a time.",
-    adds: "Name the type a generator yields, and TypeScript checks every yield.",
+    adds: "Name the type a generator yields, and TypeScript checks every `yield`.",
     code: `function* countdown(): Generator<number> {
   yield 3;
   yield 2;

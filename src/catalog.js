@@ -2,8 +2,8 @@
 import { lessonsByTopic } from "../content/lessons.js";
 import { searchWords } from "../content/search-words.js";
 import { topics } from "../content/topics.js";
-import { escapeHtml } from "./dom.js";
 import { arrowRight, externalIcon } from "./icons.js";
+import { escapeHtml } from "./text.js";
 
 const parts = ["language", "browser", "more"];
 export const partNames = ["The language", "The browser", "Additional topics"];
@@ -43,8 +43,19 @@ export const partOfLesson = slug => partOf(findEntry(slug).topic);
 
 export const lessonUrl = slug => `https://javascript.info/${slug}`;
 
+const linkTo = (slug, html) =>
+  `<a href="${lessonUrl(slug)}" target="_blank" rel="noopener noreferrer">${html}</a>`;
+
 export const lessonLink = (slug, label, iconSize = 11) =>
-  `<a href="${lessonUrl(slug)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}${iconSize ? externalIcon(iconSize) : ""}</a>`;
+  linkTo(slug, escapeHtml(label) + externalIcon(iconSize));
+
+// A label is words, code and bold. A tip is a button, so it can't be in a link.
+const linkOrCode =
+  /<code>[^<]*<\/code>|\[((?:<code>[^<]*<\/code>|<\/?strong>|[^[\]|<])+)\|([a-z-]+)\]/g;
+
+// Turns [label|slug] into a link, in HTML that paragraphs() made. Code keeps its brackets.
+export const withLinks = html =>
+  html.replace(linkOrCode, (found, label, slug) => (slug ? linkTo(slug, label) : found));
 
 export const topicButton = (topic, className = "morelink", label = topics[topic].label) =>
   `<button class="${className}" data-go="${topic}" data-part="${partOf(topic)}">${escapeHtml(label)} ${arrowRight}</button>`;

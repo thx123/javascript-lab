@@ -6,6 +6,8 @@ import { projects } from "../content/projects.js";
 import { searchWords } from "../content/search-words.js";
 import { steps } from "../content/steps/index.js";
 import { columns, topics, topRow } from "../content/topics.js";
+import { withLinks } from "../src/catalog.js";
+import { paragraphs } from "../src/text.js";
 
 const topicSlugs = topics.map(topic => topic.slug);
 const lessonSlugs = lessonsByTopic.flatMap(topic => topic.lessons.map(lesson => lesson.slug));
@@ -37,7 +39,8 @@ for (const topic of topics) {
     assert.ok(["language", "browser", "more"].includes(topic.part));
     if (topic.parent !== null) assert.ok(topicSlugs.includes(topic.parent), topic.parent);
     for (const slug of topic.related) assert.ok(topicSlugs.includes(slug), slug);
-    for (const [, slug] of topic.summary.matchAll(/\[[^\]|]+\|([^\]]+)\]/g)) {
+    const summary = withLinks(paragraphs(topic.summary));
+    for (const [, slug] of summary.matchAll(/<a href="https:\/\/javascript\.info\/([^"]+)"/g)) {
       assertKnown(slug, "summary");
     }
     const { lessons, task, step, project } = topic.studyTogether;

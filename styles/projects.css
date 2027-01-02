@@ -96,7 +96,7 @@
 .steps li:last-child .step:before {
   height: 24px;
 }
-.step b {
+.step > b {
   position: absolute;
   left: 9px;
   top: 12px;
@@ -110,15 +110,15 @@
   width: 24px;
   height: 24px;
 }
-.step[aria-pressed="true"] b {
+.step[aria-pressed="true"] > b {
   background: var(--tone);
   color: var(--paper);
 }
-.step strong {
+.step > strong {
   display: block;
   font-size: 15px;
 }
-.step span {
+.step > span {
   display: block;
   font-size: 13px;
   color: var(--faint);
@@ -211,7 +211,7 @@
   .step {
     padding: 9px 8px 9px 39px;
   }
-  .step b {
+  .step > b {
     left: 6px;
     top: 8px;
   }
@@ -221,7 +221,7 @@
   .project-grid {
     gap: 10px;
   }
-  .step strong {
+  .step > strong {
     font-size: 14px;
   }
 }

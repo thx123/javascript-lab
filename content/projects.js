@@ -7,9 +7,9 @@ export const projects = [
     id: "fetch-data",
     name: "Fetch data",
     title: "Show a name from an API",
-    goal: "The first await gives you the response. The second reads the JSON. This example assumes /api/me returns a user with a name.",
+    goal: 'First, `await fetch("/api/me")` gives you the response. Then `await res.json()` reads its body as JSON. This example assumes `/api/me` returns a user with a name.',
     fromLab:
-      "In Learn together, a timer stood in for the server. Here, fetch makes the request. The await and catch work the same way.",
+      "In Learn together, a timer stood in for the server. Here, `fetch` makes the request. `await` and `catch` work the same way.",
     code: `async function showName(output) {
   try {
     const res = await fetch("/api/me");
@@ -36,13 +36,13 @@ export const projects = [
       {
         lesson: "try-catch",
         title: "Handle a failed request",
-        why: "A 404 still produces a response. Throw on a bad status so the catch block can display it.",
+        why: "A 404 still produces a response. Throw on a bad status so the `catch` block can display it.",
         lines: [2, 4, 7, 8, 9],
       },
       {
         lesson: "json",
         title: "Read the response body",
-        why: "The second await waits for the body to be read and parsed as JSON.",
+        why: "The second `await` waits for the body to be read and parsed as JSON.",
         lines: [5],
       },
       {
@@ -72,13 +72,13 @@ export const projects = [
       {
         lesson: "closure",
         title: "Keep the list in scope",
-        why: "The listener still has access to the outer function’s arguments after wire returns.",
+        why: "The listener still has access to the outer function’s arguments after `wire` returns.",
         lines: [1, 2, 8],
       },
       {
         lesson: "events-change-input",
         title: "Listen for edits",
-        why: "Run the handler on every input event, including paste.",
+        why: "Run the handler on every `input` event, including paste.",
         lines: [2, 3],
       },
       {
@@ -90,7 +90,7 @@ export const projects = [
       {
         lesson: "array-methods",
         title: "Keep only matches",
-        why: "filter creates a new array, so clearing the search can show the full list again.",
+        why: "`filter` creates a new array, so clearing the search can show the full list again.",
         lines: [4, 5, 6],
       },
       {
@@ -106,7 +106,7 @@ export const projects = [
     id: "save-a-draft",
     name: "Save a draft",
     title: "Restore a draft after a reload",
-    goal: "Keep a note in this browser. Use a text area with the ID draft on a page where local storage is available.",
+    goal: "Keep a note in this browser. Use a text area with the ID `draft` on a page where local storage is available.",
     code: `const box = document.querySelector("#draft");
 const key = "note";
 box.value = localStorage.getItem(key) ?? "";
@@ -129,13 +129,13 @@ box.addEventListener("input", () => {
       {
         lesson: "nullish-coalescing-operator",
         title: "Handle the first visit",
-        why: "getItem returns null for a missing key. Use an empty string in that case.",
+        why: "`getItem` returns `null` for a missing key. Use an empty string in that case.",
         lines: [3],
       },
       {
         lesson: "events-change-input",
         title: "Save each change",
-        why: "The input handler writes the latest text to the same storage key.",
+        why: "The `input` handler writes the latest text to the same storage key.",
         lines: [4, 5, 6],
       },
     ],
@@ -145,7 +145,7 @@ box.addEventListener("input", () => {
     id: "live-messages",
     name: "Live messages",
     title: "Append messages as they arrive",
-    goal: "Start with a WebSocket URL that sends JSON messages with a text field. Pass in a list element for the feed.",
+    goal: "Start with a WebSocket URL that sends JSON messages with a `text` field. Pass in a list element for the feed.",
     code: `function connect(url, list) {
   const socket = new WebSocket(url);
   socket.addEventListener("message", event => {
@@ -172,19 +172,19 @@ box.addEventListener("input", () => {
       {
         lesson: "json",
         title: "Decode a message",
-        why: "Turn the incoming JSON string into an object and read its text property.",
+        why: "Turn the incoming JSON string into an object and read its `text` property.",
         lines: [4],
       },
       {
         lesson: "modifying-document",
         title: "Add a row",
-        why: "Create one list item per message. textContent treats the message as plain text.",
+        why: "Create one list item per message. `textContent` treats the message as plain text.",
         lines: [5, 6, 7],
       },
       {
         lesson: "closure",
         title: "Keep track of the feed",
-        why: "Each handler remembers its own list, even after connect finishes.",
+        why: "Each handler remembers its own list, even after `connect` finishes.",
         lines: [1, 3, 7, 8],
       },
     ],
@@ -194,7 +194,7 @@ box.addEventListener("input", () => {
     id: "custom-element",
     name: "Custom element",
     title: "Build a reusable clock",
-    goal: "Define a <live-clock> element. Watch how the browser starts and stops its timer as the element enters and leaves the page.",
+    goal: "Define a `<live-clock>` element. Watch how the browser starts and stops its timer as the element enters and leaves the page.",
     code: `class LiveClock extends HTMLElement {
   connectedCallback() {
     const tick = () => {
@@ -225,13 +225,13 @@ customElements.define("live-clock", LiveClock);`,
       {
         lesson: "arrow-functions",
         title: "Keep the right receiver",
-        why: "An arrow function uses the surrounding method’s this, which points to this clock.",
+        why: "An arrow function uses the surrounding method’s `this`, which points to this clock.",
         lines: [3, 5, 6],
       },
       {
         lesson: "date",
         title: "Read the current time",
-        why: "Create a fresh Date each time the display updates.",
+        why: "Create a fresh `Date` each time the display updates.",
         lines: [4, 5],
       },
       {

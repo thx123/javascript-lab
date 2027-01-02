@@ -4,13 +4,8 @@ export default {
   browser: "Cancel button",
   title: "How do you stop work that has started?",
   intro:
-    "Clicking Cancel can’t stop a promise directly. Instead, the click calls <b>abort()</b> on an <b>AbortController</b>. We gave the controller’s <b>signal</b> to <b>getGreeting()</b> when it started, so it hears the request and stops its own timer.",
-  flow: [
-    "Cancel click",
-    "<code>controller.abort()</code>",
-    "<code>signal</code>",
-    "<code>getGreeting()</code> stops",
-  ],
+    "Clicking Cancel can’t stop a promise directly. It sends a request, and `getGreeting()` stops its own timer.\n\n* `AbortController` :: sends the request when you call its `abort()`\n* `signal` :: carries the request to `getGreeting()`, which was given this signal when it started",
+  flow: ["Cancel click", "`controller.abort()`", "`signal`", "`getGreeting()` stops"],
   tip: "Click Greet, then Cancel within two seconds. Click Greet again and let it finish.",
   readTogether: [
     { slug: "fetch-abort", label: "Abort" },
@@ -20,14 +15,14 @@ export default {
   quiz: {
     question: "Why make a new controller for every click?",
     answer:
-      "A signal can be aborted only once, and it stays aborted. Reusing it would mean the next greeting starts with a signal that has already been cancelled. fetch accepts the same kind of signal, so this pattern works for real requests too.",
+      "A signal can be aborted only once, and it stays aborted. If you reused it, Cancel would do nothing the next time, because the abort event doesn’t come twice. `fetch` accepts the same kind of signal, and refuses to start with an aborted one.",
   },
   trace: ["Listener ready", "New controller", "Waiting at await", "Done or cancelled"],
   helper: {
-    summary: "How getGreeting() listens for the signal",
-    note: "On abort, it stops the timer and rejects the promise. signal.reason is the AbortError. fetch does this part for you.",
+    summary: "How `getGreeting()` listens for the signal",
+    note: "On abort, it stops the timer and rejects the promise. `signal.reason` is the `AbortError`. `fetch` does this part for you.",
   },
-  note: "After a cancel, the promise rejects with an <code>AbortError</code>. <code>await</code> throws it, and <code>catch</code> shows “Cancelled”. Any other error is a real failure, so it’s thrown again.",
+  note: "After a cancel, `await` throws an `AbortError`, and `catch` shows “Cancelled”. Any other error is a real failure, so it’s thrown again.",
   foldSetup: true,
   hasCounter: true,
   hasCancel: true,

@@ -4,17 +4,17 @@ export default {
   browser: "Timers",
   title: "What runs now, and what runs later?",
   intro:
-    "There are two callbacks now. A click runs <b>start</b>. It changes the paragraph right away and asks the browser to call <b>greet</b> after at least two seconds. The browser can handle other clicks in the meantime.",
-  tip: "Click Greet, then click the counter while the message says “Waiting…”. It still counts, because the browser is free until the timer ends.",
+    "There are two callbacks now. A click runs `start`, which changes the paragraph and sets a timer. After [[at least two seconds | If the browser is busy when the time is up, `greet` waits for its turn.]], the browser calls `greet`. It can handle other clicks in the meantime.",
+  tip: "Click Greet, then the counter while the message says “Waiting…”. It still counts, because the browser is free until the timer ends.",
   readTogether: [
     { slug: "callbacks", label: "Callbacks" },
     { slug: "settimeout-setinterval", label: "Timers" },
     { slug: "event-loop", label: "Event loop" },
   ],
   quiz: {
-    question: "Does setTimeout pause the whole page?",
+    question: "Does `setTimeout` pause the whole page?",
     answer:
-      "No. It schedules greet and returns. The click handler finishes, so the browser can show “Waiting…” and handle the counter before the timer callback runs.",
+      "No. It schedules `greet` and returns. The click handler finishes, so the browser can show “Waiting…” and handle the counter before `greet` runs.",
   },
   trace: ["Listener ready", "Click → start()", "Timer pending", "Timer → greet()"],
   foldSetup: true,

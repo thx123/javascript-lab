@@ -10,11 +10,13 @@ import {
   partOfLesson,
   topicButton,
   topicIndex,
+  withLinks,
 } from "./catalog.js";
 import { $, announce, count, escapeHtml } from "./dom.js";
 import { mountFeedback } from "./feedback.js";
 import { arrowLeft, arrowRight, arrowUp, book, chevronDown, externalIcon } from "./icons.js";
 import { state } from "./state.js";
+import { inline, paragraphs } from "./text.js";
 import { nextInTypescript } from "./typescript.js";
 
 export function renderTopicDetails(openComments = false) {
@@ -35,7 +37,7 @@ export function renderTopicDetails(openComments = false) {
       <button data-top>${arrowUp} Back to map</button>
     </div>
     <h2>${lessonLink(slug, heading, 17)}</h2>
-    <p class="explain">${withLinks(topic.summary)}</p>
+    <div class="explain">${withLinks(paragraphs(topic.summary))}</div>
     <div class="related">
       <span>Related</span>
       ${topic.related.map(related => topicButton(topicIndex(related))).join("")}
@@ -60,10 +62,6 @@ export function renderTopicDetails(openComments = false) {
 const backLabel = () =>
   `${arrowLeft} Back to ${escapeHtml(projects[state.project].name)}, step ${state.projectStep + 1}`;
 
-// Turns [label|slug] into a link.
-const withLinks = text =>
-  text.replace(/\[([^\]|]+)\|([a-z-]+)\]/g, (_, label, slug) => lessonLink(slug, label, 0));
-
 function studyPair({ lessons, task, step, project }) {
   const [first, second] = lessons.map(
     ({ slug, label }) =>
@@ -79,7 +77,7 @@ function studyPair({ lessons, task, step, project }) {
     <div class="pairing">
       <div class="pair-title"><span class="mono">Study together</span>${action}</div>
       <div class="pair-links">${first} <i>+</i> ${second}</div>
-      <p>${escapeHtml(task)}</p>
+      <p>${inline(task)}</p>
     </div>`;
 }
 

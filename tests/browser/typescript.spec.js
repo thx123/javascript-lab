@@ -1,7 +1,7 @@
 import { test, expect } from "./fixture.js";
 
 const tab = page => page.getByRole("navigation").getByRole("button", { name: "TypeScript" });
-const stops = page => page.locator(".stops li");
+const stops = page => page.locator(".stops > li");
 
 test("each stop links to the Handbook, its topic and its own code", async ({ page }) => {
   await page.goto("./#typescript");

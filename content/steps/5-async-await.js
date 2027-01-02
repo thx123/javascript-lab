@@ -4,8 +4,21 @@ export default {
   browser: "Button state",
   title: "What exactly does await pause?",
   intro:
-    "Use the same promise with <b>await</b>. It suspends this <b>async</b> function until the result is ready. We disable Greet while it waits and enable it again when the greeting arrives. The rest of the page stays responsive.",
-  tip: "Click Greet, then the counter. await pauses only start(), so the counter still works. Greet is off because the code disabled it.",
+    "`await` is another way to wait for the same promise. It pauses this `async` function, and the rest of the page keeps working. Our code turns Greet off until the greeting arrives.",
+  compare: [
+    {
+      label: "With `.then`",
+      code: `getGreeting().then(text => {
+  message.textContent = text;
+});`,
+    },
+    {
+      label: "With `await`",
+      code: `const text = await getGreeting();
+message.textContent = text;`,
+    },
+  ],
+  tip: "Click Greet, then the counter. `await` pauses only `start()`, so the counter still works. Greet is off because the code disabled it.",
   readTogether: [
     { slug: "async-await", label: "Async/await" },
     { slug: "dom-attributes-and-properties", label: "DOM properties" },
@@ -14,10 +27,10 @@ export default {
   quiz: {
     question: "What would change if the result came from a server?",
     answer:
-      "You could replace getGreeting() with a function that fetches the text. A real request can fail. Handle the error with try…catch and enable the button in finally so it always works again.",
+      "You could replace `getGreeting()` with a function that fetches the text. A real request can fail, so put the `await` in a `try`.\n\n* `catch` :: handles the error\n* `finally` :: enables the button, so it always works again",
   },
   typescript: {
-    title: "Try this in TypeScript: what if you forget await?",
+    title: "Try this in TypeScript: what if you forget `await`?",
     intro:
       "TypeScript is JavaScript with types added. It looks for mistakes before your code runs. Your browser still runs the JavaScript above.",
     code: `function getGreeting() {
@@ -32,16 +45,16 @@ async function start() {
 }
 
 start();`,
-    note: "<code>Promise&lt;string&gt;</code> means this promise will give you text.",
-    question: "Predict first. If you delete <code>await</code>, will toUpperCase() still work?",
+    note: "`Promise<string>` means this promise will give you text.",
+    question: "Predict first. If you delete `await`, will `toUpperCase()` still work?",
     mistake: {
       from: "await getGreeting()",
       to: "getGreeting()",
       error: "Property 'toUpperCase' does not exist on type 'Promise<string>'.",
     },
     answer:
-      "No. Without await, text is the promise itself, and a promise has no toUpperCase(). JavaScript only fails when you run it. TypeScript tells you before that:",
-    tryNext: "Put await back and press Run. After two seconds you’ll see HELLO! in the logs.",
+      "No. Without `await`, `text` is the promise itself, and a promise has no `toUpperCase()`. JavaScript only fails when you run it. TypeScript tells you before that:",
+    tryNext: "Put `await` back and press Run. After two seconds you’ll see `HELLO!` in the logs.",
     handbook: {
       path: "2/everyday-types.html#functions-which-return-promises",
       label: "Functions that return promises",
@@ -49,8 +62,8 @@ start();`,
   },
   trace: ["Listener ready", "Disable Greet", "Waiting at await", "Update & enable"],
   helper: {
-    summary: "How getGreeting() makes the promise",
-    note: "resolve gives the promise a result. The arrow creates a function that the timer runs after two seconds.",
+    summary: "How `getGreeting()` makes the promise",
+    note: "`resolve` gives the promise a result. The arrow creates a function that the timer runs after two seconds.",
   },
   foldSetup: true,
   hasCounter: true,
