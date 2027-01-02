@@ -7,6 +7,7 @@ import { activeTerm, mountFeedback, topicUrl, updateFeedbackTarget } from "./fee
 import { siteUrl } from "./feedback-config.js";
 import { arrowRight } from "./icons.js";
 import { state } from "./state.js";
+import { inline, paragraphs } from "./text.js";
 
 export function renderProject(openComments = false) {
   const project = projects[state.project];
@@ -24,7 +25,7 @@ export function renderProject(openComments = false) {
   }
   $("#project").innerHTML = `
     <h2>${escapeHtml(project.title)}</h2>
-    <p class="goal">${escapeHtml(project.goal)}</p>
+    <div class="goal">${paragraphs(project.goal)}</div>
     ${project.fromLab ? linkToLab(project.fromLab) : ""}
     <div class="project-grid">
       <ol class="steps">${project.steps.map(projectStep).join("")}</ol>
@@ -51,13 +52,13 @@ export function renderProject(openComments = false) {
 const nextButton = `<button class="jumpPair" data-view="typescript">Next: TypeScript ${arrowRight}</button>`;
 
 const linkToLab = text => `
-  <p class="goal">${escapeHtml(text)}</p>
+  <p class="goal">${inline(text)}</p>
   <button class="jumpPair" data-stage="${labSteps.length - 1}">Back to Learn together, step ${labSteps.length}</button>`;
 
 const projectStep = ({ lesson, title, why }, index) => `
   <li>
     <button class="step" data-step="${index}" data-part="${partOfLesson(lesson)}" aria-controls="example">
-      <b>${index + 1}</b><strong>${escapeHtml(title)}</strong><span>${escapeHtml(why)}</span>
+      <b>${index + 1}</b><strong>${escapeHtml(title)}</strong><span>${inline(why)}</span>
     </button>
   </li>`;
 

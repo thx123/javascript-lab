@@ -15,6 +15,7 @@ import { $, announce, count, escapeHtml } from "./dom.js";
 import { mountFeedback } from "./feedback.js";
 import { arrowLeft, arrowRight, arrowUp, book, chevronDown, externalIcon } from "./icons.js";
 import { state } from "./state.js";
+import { inline, paragraphs } from "./text.js";
 import { nextInTypescript } from "./typescript.js";
 
 export function renderTopicDetails(openComments = false) {
@@ -35,7 +36,7 @@ export function renderTopicDetails(openComments = false) {
       <button data-top>${arrowUp} Back to map</button>
     </div>
     <h2>${lessonLink(slug, heading, 17)}</h2>
-    <p class="explain">${withLinks(topic.summary)}</p>
+    <div class="explain">${withLinks(paragraphs(topic.summary))}</div>
     <div class="related">
       <span>Related</span>
       ${topic.related.map(related => topicButton(topicIndex(related))).join("")}
@@ -79,7 +80,7 @@ function studyPair({ lessons, task, step, project }) {
     <div class="pairing">
       <div class="pair-title"><span class="mono">Study together</span>${action}</div>
       <div class="pair-links">${first} <i>+</i> ${second}</div>
-      <p>${escapeHtml(task)}</p>
+      <p>${inline(task)}</p>
     </div>`;
 }
 

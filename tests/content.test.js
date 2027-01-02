@@ -37,7 +37,7 @@ for (const topic of topics) {
     assert.ok(["language", "browser", "more"].includes(topic.part));
     if (topic.parent !== null) assert.ok(topicSlugs.includes(topic.parent), topic.parent);
     for (const slug of topic.related) assert.ok(topicSlugs.includes(slug), slug);
-    for (const [, slug] of topic.summary.matchAll(/\[[^\]|]+\|([^\]]+)\]/g)) {
+    for (const [, slug] of topic.summary.matchAll(/\[[^\]|]+\|([^\]\s]+)\]/g)) {
       assertKnown(slug, "summary");
     }
     const { lessons, task, step, project } = topic.studyTogether;

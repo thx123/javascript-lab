@@ -4,7 +4,7 @@ export default {
   browser: "Document",
   title: "How does JavaScript change a page?",
   intro:
-    "The browser turns HTML into a tree of objects called the <b>DOM</b>. The <b>document</b> object lets you find things in that tree. Here, the variable <b>message</b> points to a paragraph on the page.",
+    "JavaScript can change a page after it loads.\n\n* **DOM** :: the tree of objects that the browser makes from your HTML\n* `document` :: finds things in that tree\n* `message` :: a variable that points to what was found, here a paragraph",
   tip: "Run the two lines. The first finds the paragraph by its ID. The second changes its text.",
   readTogether: [
     { slug: "variables", label: "Variables" },
@@ -14,10 +14,10 @@ export default {
   quiz: {
     question: "Why does the page change if we never edit the HTML file?",
     answer:
-      "The variable points to the live paragraph in the browser. Setting its textContent changes that object. Reloading the original page would bring back “Ready”.",
+      "`message` points to the live paragraph in the browser. Setting its `textContent` changes that object, not the file. Reload the page and “Ready” is back.",
   },
   trace: ["HTML loaded", "Find #message", "Set textContent", "Hello! appears"],
-  note: '<code>#message</code> means “find the element with <code>id="message"</code>”. Its <code>textContent</code> starts as “Ready”.',
+  note: '`#message` means “find the element with `id="message"`”. Its `textContent` starts as “Ready”.',
   runButton: true,
   run(trace) {
     const message = document.querySelector("#message");

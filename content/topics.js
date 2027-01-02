@@ -1,7 +1,7 @@
 // The topics on the map, in the same order as lessons.js.
 //   part          "language", "browser" or "more". Sets the color.
 //   parent        The topic it builds on.
-//   summary       [label|slug] becomes a link to that lesson.
+//   summary       [label|slug] becomes a link to that lesson. README.md lists the other marks.
 //   studyTogether Two lessons to combine, with a small task. It can lead to a lab step or a project.
 export const topics = [
   {
@@ -26,7 +26,7 @@ export const topics = [
     part: "language",
     parent: "getting-started",
     summary:
-      "[Variables|variables] hold values. [Conditions|ifelse] decide what happens, loops repeat it, and [functions|function-basics] give the whole procedure a name. From here you can work with data or change a page.",
+      "* [Variables|variables] :: hold values\n* [Conditions|ifelse] :: decide what happens\n* [Loops|while-for] :: repeat it\n* [Functions|function-basics] :: give the whole procedure a name\n\nFrom here you can work with data or change a page.",
     related: ["object-basics", "advanced-functions", "document"],
     studyTogether: {
       lessons: [
@@ -75,7 +75,7 @@ export const topics = [
     part: "language",
     parent: "object-basics",
     summary:
-      "[Arrays|array] keep values in order. [Maps|map-set] look them up by key. Use [JSON|json] to turn suitable data into text for storage or a network request.",
+      "* [Arrays|array] :: keep values in order\n* [Maps|map-set] :: look them up by key\n* [JSON|json] :: turns [[most kinds of data | In an object, functions and `undefined` are left out. A `Map` turns into `{}`.]] into text, for storage or a network request",
     related: ["data-storage", "network", "generators-iterators"],
     studyTogether: {
       lessons: [
@@ -109,14 +109,14 @@ export const topics = [
     part: "language",
     parent: "object-basics",
     summary:
-      "[Property descriptors|property-descriptors] control whether a value can change or appear in a loop. A [getter|property-accessors] goes further and computes the value each time you read it.",
+      "* [Property descriptors|property-descriptors] :: control whether a value can change or appear in a loop\n* A [getter|property-accessors] :: computes the value each time you read it",
     related: ["prototypes", "classes"],
     studyTogether: {
       lessons: [
         { slug: "property-accessors", label: "Getters" },
         { slug: "class", label: "Classes" },
       ],
-      task: "Give a class a fullName getter computed from two fields.",
+      task: "Give a class a `fullName` getter computed from two fields.",
     },
   },
   {
@@ -141,14 +141,14 @@ export const topics = [
     part: "language",
     parent: "prototypes",
     summary:
-      "A [class|class] sets up instances and shared methods. [Inheritance|class-inheritance] adds behavior to an existing type, like extending HTMLElement to make a [custom element|custom-elements].",
+      "* A [class|class] :: sets up instances and shared methods\n* [Inheritance|class-inheritance] :: adds behavior to an existing type, like extending `HTMLElement` to make a [custom element|custom-elements]",
     related: ["web-components", "error-handling"],
     studyTogether: {
       lessons: [
         { slug: "class-inheritance", label: "Inheritance" },
         { slug: "custom-elements", label: "Custom elements" },
       ],
-      task: "Extend HTMLElement to turn a clock into a reusable tag.",
+      task: "Extend `HTMLElement` to turn a clock into a reusable tag.",
       project: 5,
     },
   },
@@ -158,14 +158,14 @@ export const topics = [
     part: "language",
     parent: "advanced-functions",
     summary:
-      "A thrown error interrupts a function. [try…catch|try-catch] gives you a place to recover. It also handles a rejected promise when you [await it|async-await] inside the try block.",
+      "A thrown error interrupts a function. [try…catch|try-catch] gives you a place to recover. It also handles a rejected promise when you [await it|async-await] inside the `try` block.",
     related: ["async", "network"],
     studyTogether: {
       lessons: [
         { slug: "try-catch", label: "Error handling" },
         { slug: "fetch", label: "Fetch" },
       ],
-      task: "Check response.ok and make a missing profile produce a useful message.",
+      task: "Check `response.ok` and make a missing profile produce a useful message.",
       project: 1,
     },
   },
@@ -175,7 +175,7 @@ export const topics = [
     part: "language",
     parent: "advanced-functions",
     summary:
-      "A [promise|promise-basics] represents a result you’ll get later. [fetch()|fetch] returns one for the response. Use [await|async-await] to read it and [try…catch|try-catch] to handle a rejection.",
+      "* A [promise|promise-basics] :: represents a result you’ll get later\n* [fetch()|fetch] :: returns one for the response\n* [await|async-await] :: waits for the result\n* [try…catch|try-catch] :: handles a rejection",
     related: ["network", "ui-misc", "error-handling"],
     studyTogether: {
       lessons: [
@@ -192,7 +192,7 @@ export const topics = [
     part: "language",
     parent: "async",
     summary:
-      "A [generator|generators] produces values on demand through the [iteration protocol|iterable]. An [async generator|async-iterators-generators] can wait for each new page of results before yielding more values.",
+      "* A [generator|generators] :: produces values on demand, through the [iteration protocol|iterable]\n* An [async generator|async-iterators-generators] :: can also wait before a value, for example for a new page of results",
     related: ["data-types", "network"],
     studyTogether: {
       lessons: [
@@ -208,7 +208,7 @@ export const topics = [
     part: "language",
     parent: "advanced-functions",
     summary:
-      "Each [module|modules-intro] has its own scope. [Export|import-export] the functions other files need. When you load code on demand with [import()|modules-dynamic-imports], you get a promise.",
+      "Each [module|modules-intro] has its own scope.\n\n* [export|import-export] :: shares the functions other files need\n* [import()|modules-dynamic-imports] :: loads code on demand, and gives you a promise",
     related: ["async", "loading"],
     studyTogether: {
       lessons: [
@@ -225,14 +225,14 @@ export const topics = [
     part: "language",
     parent: "advanced-functions",
     summary:
-      "Use [currying|currying-partials] to specialize a function or a [Proxy|proxy] to intercept an object’s operations. The other lessons cover independent topics like [Unicode|unicode] and [BigInt|bigint].",
+      "* [Currying|currying-partials] :: specializes a function\n* A [Proxy|proxy] :: intercepts an object’s operations\n\nThe other lessons cover independent topics, like [Unicode|unicode] and [BigInt|bigint].",
     related: ["object-basics", "data-types"],
     studyTogether: {
       lessons: [
         { slug: "currying-partials", label: "Currying" },
         { slug: "array-methods", label: "Array methods" },
       ],
-      task: "Make a function that takes a minimum price and returns a test for filter().",
+      task: "Make a function that takes a minimum price and returns a test for `filter()`.",
     },
   },
   {
@@ -275,7 +275,7 @@ export const topics = [
     part: "browser",
     parent: "events",
     summary:
-      "[Pointer events|pointer-events] cover mouse, touch and pen input. Combine them with [element coordinates|coordinates] for dragging, or listen for [keyboard events|keyboard-events] to offer another way to interact.",
+      "* [Pointer events|pointer-events] :: cover mouse, touch and pen input\n* [Coordinates|coordinates] :: say where an element is, which you need for dragging\n* [Keyboard events|keyboard-events] :: offer another way to interact",
     related: ["animation", "forms-controls"],
     studyTogether: {
       lessons: [
@@ -291,7 +291,7 @@ export const topics = [
     part: "browser",
     parent: "events",
     summary:
-      "Use [input events|events-change-input] to react while someone types. On [submit|forms-submit], you can prevent navigation and pass a [FormData|formdata] object to fetch.",
+      "* [Input events|events-change-input] :: let you react while someone types\n* [Submit|forms-submit] :: lets you prevent navigation and pass a [FormData|formdata] object to `fetch`",
     related: ["network", "data-storage"],
     studyTogether: {
       lessons: [
@@ -308,7 +308,7 @@ export const topics = [
     part: "browser",
     parent: "document",
     summary:
-      "A script can run before its target element exists. Compare [defer and async|script-async-defer] with [DOMContentLoaded|onload-ondomcontentloaded] to decide when it’s safe to query the DOM.",
+      "A script can run before its target element exists. Compare when each of these runs your code.\n\n* [defer|script-async-defer] :: after the HTML has been read\n* [async|script-async-defer] :: as soon as the script has downloaded, ready or not\n* [DOMContentLoaded|onload-ondomcontentloaded] :: when the DOM is safe to query",
     related: ["modules", "events"],
     studyTogether: {
       lessons: [
@@ -332,7 +332,7 @@ export const topics = [
         { slug: "event-loop", label: "Event loop" },
         { slug: "microtask-queue", label: "Microtasks" },
       ],
-      task: "Make a timer fulfill a promise and trace when its .then callback runs.",
+      task: "Make a timer fulfill a promise and trace when its `.then` callback runs.",
       step: 4,
     },
   },
@@ -358,7 +358,7 @@ export const topics = [
     part: "more",
     parent: "data-types",
     summary:
-      "[Typed arrays|arraybuffer-binary-arrays] expose bytes. A [Blob|blob] groups binary data, and a [File|file] adds a name and metadata. You can upload these with a network request.",
+      "* [Typed arrays|arraybuffer-binary-arrays] :: expose bytes\n* A [Blob|blob] :: groups binary data\n* A [File|file] :: is a Blob with a name and metadata\n\nYou can upload these with a network request.",
     related: ["network", "forms-controls"],
     studyTogether: {
       lessons: [
@@ -374,7 +374,7 @@ export const topics = [
     part: "more",
     parent: "async",
     summary:
-      "[Fetch|fetch] returns a promise for a response. Reading the body as JSON is a second asynchronous step. For an ongoing stream of updates, compare [WebSocket|websocket] with [server-sent events|server-sent-events].",
+      "* [fetch|fetch] :: returns a promise for one response. Reading its JSON is a second wait\n* [WebSocket|websocket] :: keeps a stream of messages open in both directions\n* [Server-sent events|server-sent-events] :: keep a stream open from the server to the page",
     related: ["async", "binary", "forms-controls"],
     studyTogether: {
       lessons: [
@@ -391,7 +391,7 @@ export const topics = [
     part: "more",
     parent: "data-types",
     summary:
-      "[Web Storage|localstorage] stores strings. Convert a list or object with [JSON.stringify|json] and read it back with JSON.parse. [IndexedDB|indexeddb] can store structured data directly.",
+      "* [Web Storage|localstorage] :: stores strings in [[one of two places | `localStorage` is still there when the browser opens again. `sessionStorage` lasts as long as the tab.]]. Convert a list or object with [JSON.stringify|json], and read it back with `JSON.parse`\n* [IndexedDB|indexeddb] :: can store structured data directly",
     related: ["forms-controls", "network"],
     studyTogether: {
       lessons: [
@@ -408,7 +408,7 @@ export const topics = [
     part: "more",
     parent: "events",
     summary:
-      "Change a [CSS class|styles-and-classes] in an event handler to start a [transition|css-animations]. Use [requestAnimationFrame|js-animation] when JavaScript needs to calculate each frame.",
+      "* [Transitions|css-animations] :: start when an event handler changes a [CSS class|styles-and-classes]\n* [Frames|js-animation] :: are calculated by JavaScript, one at a time, with `requestAnimationFrame`",
     related: ["event-details", "ui-misc"],
     studyTogether: {
       lessons: [
@@ -424,7 +424,7 @@ export const topics = [
     part: "more",
     parent: "events",
     summary:
-      "A [custom element|custom-elements] extends a browser class. Its [shadow DOM|shadow-dom] can keep markup and styles local, while [events|shadow-dom-events] let it communicate with the page.",
+      "* A [custom element|custom-elements] :: extends a browser class\n* Its [shadow DOM|shadow-dom] :: can keep markup and styles local\n* Its [events|shadow-dom-events] :: let it communicate with the page",
     related: ["classes", "document", "modules"],
     studyTogether: {
       lessons: [
@@ -441,7 +441,7 @@ export const topics = [
     part: "more",
     parent: "data-types",
     summary:
-      "Start with a [string|string] and a [pattern|regexp-introduction]. [Capture groups|regexp-groups] extract parts of a match, while [string methods|regexp-methods] let you search or replace the text.",
+      "Start with a [string|string] and a [pattern|regexp-introduction].\n\n* [Capture groups|regexp-groups] :: extract parts of a match\n* [String methods|regexp-methods] :: search or replace the text",
     related: ["forms-controls", "js-misc"],
     studyTogether: {
       lessons: [

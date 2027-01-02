@@ -5,6 +5,7 @@ import { $, $$, announce, count, escapeHtml, focusQuietly, highlight } from "./d
 import { mountFeedback } from "./feedback.js";
 import { arrowLeft, arrowRight, play, restart } from "./icons.js";
 import { state } from "./state.js";
+import { inline, paragraphs } from "./text.js";
 import { typescriptExercise } from "./typescript.js";
 
 export function renderLab(openComments = false) {
@@ -16,13 +17,13 @@ export function renderLab(openComments = false) {
       ${sourcePanel(step)}
       <div class="live-side">
         <div id="sandbox"></div>
-        <p class="hint">${step.tip}</p>
+        <p class="hint">${inline(step.tip)}</p>
         <ol class="trace" aria-label="What happens in order">
           ${step.trace.map(label => `<li><i></i>${escapeHtml(label)}</li>`).join("")}
         </ol>
       </div>
     </div>
-    <details class="quiz"><summary>${step.quiz.question}</summary><p>${step.quiz.answer}</p></details>
+    <details class="quiz"><summary>${inline(step.quiz.question)}</summary>${paragraphs(step.quiz.answer)}</details>
     ${step.typescript ? typescriptExercise(step.typescript) : ""}
     <div class="sources">
       <span>Read together</span>
@@ -58,7 +59,7 @@ function renderLadder() {
 function stepHeader(step) {
   const isFirst = state.step === 0;
   const isLast = state.step === steps.length - 1;
-  const flow = step.flow?.map(item => `<li>${item}</li>`).join("");
+  const flow = step.flow?.map(item => `<li>${inline(item)}</li>`).join("");
   return `
     <div class="lab-actions">
       <span class="mono">Step ${state.step + 1} of ${steps.length}</span>
@@ -68,9 +69,19 @@ function stepHeader(step) {
       </div>
     </div>
     <h2>${step.title}</h2>
-    <p class="intro">${step.intro}</p>
+    <div class="intro">${paragraphs(step.intro)}</div>
+    ${step.compare ? comparison(step.compare) : ""}
     ${flow ? `<ol class="flow">${flow}</ol>` : ""}`;
 }
+
+// The same idea written two ways, side by side.
+const comparison = sides => `
+  <div class="compare">${sides
+    .map(
+      ({ label, code }) =>
+        `<div><div class="compare-head">${inline(label)}</div><pre>${showCode([code])}</pre></div>`,
+    )
+    .join("")}</div>`;
 
 // Shows the source of the step's run() function, without its trace() calls.
 function sourcePanel(step) {
@@ -80,7 +91,7 @@ function sourcePanel(step) {
     ? `<details><summary>Find the paragraph and button${step.hasCancel ? "s" : ""}</summary><pre>${takeBlock()}</pre></details>`
     : "";
   const helper = step.helper
-    ? `<details><summary>${step.helper.summary}</summary><pre>${takeBlock()}</pre><p>${step.helper.note}</p></details>`
+    ? `<details><summary>${inline(step.helper.summary)}</summary><pre>${takeBlock()}</pre><p>${inline(step.helper.note)}</p></details>`
     : "";
   return `
     <div class="source">
@@ -89,7 +100,7 @@ function sourcePanel(step) {
       <div class="source-head js-head">JavaScript</div>
       ${setup}${helper}
       <pre>${showCode(lines)}</pre>
-      ${step.note ? `<p class="notation">${step.note}</p>` : ""}
+      ${step.note ? `<p class="notation">${inline(step.note)}</p>` : ""}
     </div>`;
 }
 

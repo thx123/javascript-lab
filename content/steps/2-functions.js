@@ -4,20 +4,20 @@ export default {
   browser: "Click events",
   title: "Who calls the function?",
   intro:
-    "A <b>function</b> is code you can run by name. A <b>click event</b> is the browser’s signal that a button was clicked. Give the browser a function to call when it gets that signal. That function is a <b>callback</b>.",
-  tip: "Click Greet. The browser calls greet, which changes the same paragraph as before.",
+    "You write the function, and the browser calls it.\n\n* **Function** :: code you can run by name\n* **Click event** :: the browser’s signal that a button was clicked\n* **Callback** :: a function you give the browser to call when it gets that signal",
+  tip: "Click Greet. The browser calls `greet`, which changes the same paragraph as before.",
   readTogether: [
     { slug: "function-basics", label: "Functions" },
     { slug: "introduction-browser-events", label: "Browser events" },
     { slug: "callbacks", label: "Callbacks" },
   ],
   quiz: {
-    question: "Why pass greet without parentheses?",
+    question: "Why pass `greet` without parentheses?",
     answer:
-      "greet passes the function itself, so the browser can call it later. Writing greet() would run it during setup and pass its return value, which here is undefined.",
+      "Parentheses call a function right away.\n\n* `greet` :: passes the function itself, so the browser can call it later\n* `greet()` :: runs it during setup and passes its return value, here `undefined`",
   },
   trace: ["Listener ready", "Click", "Call greet()", "Hello! appears"],
-  note: "<code>addEventListener</code> connects two things, the event to watch for and the function to call.",
+  note: "`addEventListener` connects two things: the event to watch for and the function to call.",
   run(trace) {
     const message = document.querySelector("#message");
     const button = document.querySelector("#go");

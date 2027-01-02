@@ -4,22 +4,22 @@ export default {
   browser: "Event loop",
   title: "How does the result get back to the page?",
   intro:
-    "A <b>promise</b> represents a future result. Here a timer supplies “Hello!” after two seconds. <b>.then(show)</b> registers a callback to receive it. The <b>event loop</b> runs that callback after the timer code finishes, before the next task.",
-  tip: "Click Greet, then the counter. A pending promise doesn’t block the page. When it resolves, show puts the text there.",
+    "A **promise** represents a future result. Here a timer supplies “Hello!” after two seconds.\n\n* `.then(show)` :: registers a callback to receive the result\n* **Event loop** :: runs that callback after the timer code finishes, before the next task",
+  tip: "Click Greet, then the counter. A pending promise doesn’t block the page. When it resolves, `show` puts the text there.",
   readTogether: [
     { slug: "promise-basics", label: "Promises" },
     { slug: "microtask-queue", label: "Microtasks" },
     { slug: "event-loop", label: "Event loop" },
   ],
   quiz: {
-    question: "If the promise already had a value, would show run immediately?",
+    question: "If the promise already had a value, would `show` run immediately?",
     answer:
-      "It would still wait until the current code finishes. Promise callbacks join a queue of small jobs called microtasks. The event loop drains that queue before it starts the next task.",
+      "No, it would still wait until the current code finishes. Promise callbacks join a queue of small jobs called **microtasks**. The event loop empties that queue before it starts the next task.",
   },
   trace: ["Listener ready", "Click → start()", "Promise pending", ".then → show()"],
   helper: {
-    summary: "How getGreeting() makes the promise",
-    note: "resolve gives the promise a result. The arrow creates a function that the timer runs after two seconds.",
+    summary: "How `getGreeting()` makes the promise",
+    note: "`resolve` gives the promise a result. The arrow creates a function that the timer runs after two seconds.",
   },
   foldSetup: true,
   hasCounter: true,

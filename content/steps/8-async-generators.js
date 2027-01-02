@@ -4,7 +4,7 @@ export default {
   browser: "Streaming text",
   title: "How can a result arrive piece by piece?",
   intro:
-    "A promise delivers one result. An <b>async generator</b> can deliver many, with a wait before each one. <b>yield</b> hands over a word, and <b>for await</b> adds it to the page as it arrives. AI chat apps show their replies in much the same way.",
+    "A promise delivers one result. An **async generator** can deliver many, with a wait before each one. AI chat apps show their replies in much the same way.\n\n* `yield` :: hands over a word\n* `for await` :: adds it to the page as it arrives",
   tip: "Click Greet and watch the words arrive. Try again and cancel halfway: the words you already have stay.",
   readTogether: [
     { slug: "async-iterators-generators", label: "Async generators" },
@@ -14,11 +14,11 @@ export default {
   quiz: {
     question: "Does the generator prepare every word before the loop starts?",
     answer:
-      "No. It runs until yield, hands over one word and pauses. The loop asks for the next word after it has added this one to the page. If the loop stops asking, the generator does no more work.",
+      "No. It runs until `yield`, hands over one word and pauses. The loop asks for the next word after it has added this one. If the loop stops asking, the generator does no more work.",
   },
   trace: ["Listener ready", "Start the loop", "Words arriving", "Done or cancelled"],
   helper: {
-    summary: "How wait() pauses and listens for the signal",
+    summary: "How `wait()` pauses and listens for the signal",
     note: "This is the cancellable timer from the last step, with the greeting taken out.",
   },
   foldSetup: true,

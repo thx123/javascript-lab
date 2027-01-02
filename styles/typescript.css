@@ -14,10 +14,6 @@
   border-radius: var(--corner);
   background: color-mix(in srgb, var(--ink) 4%, var(--paper));
 }
-.typescript code {
-  font: 600 12px var(--mono);
-  color: var(--ink);
-}
 .typescript a {
   color: var(--lang);
   font-weight: 570;
@@ -59,14 +55,14 @@
   padding: 0;
   list-style: none;
 }
-.stops li {
+.stops > li {
   display: grid;
   grid-template-columns: 26px minmax(0, 1fr) minmax(0, 1.25fr);
   gap: 14px;
   padding: 18px 0;
   border-top: 1px solid var(--line);
 }
-.stops li > b {
+.stops > li > b {
   display: grid;
   place-items: center;
   width: 26px;
@@ -81,7 +77,7 @@
   line-height: 1.6;
   margin: 0;
 }
-.stops p {
+.stops :is(p, .pairs) {
   font-size: 14px;
   line-height: 1.55;
   margin: 6px 0 0;
@@ -105,10 +101,10 @@
 }
 
 @media (max-width: 680px) {
-  .stops li {
+  .stops > li {
     grid-template-columns: 26px minmax(0, 1fr);
   }
-  .stops li > div:last-child {
+  .stops > li > div:last-child {
     grid-column: 1 / -1;
   }
   .typescript pre {

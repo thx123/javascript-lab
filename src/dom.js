@@ -1,10 +1,11 @@
+import { escapeHtml } from "./text.js";
+
+export { escapeHtml };
+
 const page = document.getElementById("atlas");
 
 export const $ = selector => page.querySelector(selector);
 export const $$ = selector => [...page.querySelectorAll(selector)];
-
-export const escapeHtml = text =>
-  String(text).replace(/[&<>"']/g, character => `&#${character.charCodeAt(0)};`);
 
 export const count = (number, noun) => `${number} ${noun}${number === 1 ? "" : "s"}`;
 
